@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Symulator drzewka klas</title>
+<style>
+/* Czcionka: Mac's Minecraft (Main/Regular, podzbiór znaków, szerszy znak spacji), © 2024 macimas, SIL Open Font License 1.1 – pełny tekst licencji na końcu pliku. Wbudowana, więc działa bez internetu. */
+@font-face{font-family:"MC";src:url(data:font/woff;base64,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) format("woff");font-weight:400;font-style:normal;font-display:swap}
+/* VOICE: kosmiczna mapa rozwoju z gry, spokojna i czytelna
+   IDEA: drzewko umiejętności MMORPG wyłaniające się z gwiezdnego pyłu
+   PICTURE: koło klas, pierścień synergii, gwiazdy klas alternatywnych
+   COLOUR+TYPE: granat nocy, kolory klas jako akcenty; Mac's Minecraft (wbudowana) + system-ui
+   LAYOUT: drzewko u góry/po lewej, panel węzła i podsumowanie obok/pod spodem */
+:root{color-scheme:dark;--bg:#07070f;--panel:#11111f;--line:#262640;--ink:#e8e8f0;--mut:#a3a3b8;--acc:#a797ff}
+*{box-sizing:border-box;min-width:0}
+html,body{overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;z-index:-1;background:radial-gradient(ellipse at 50% 30%,#1a1440 0%,#07070f 60%);pointer-events:none}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+h1,h2,.px{font-family:"MC",ui-monospace,monospace;font-weight:400!important;letter-spacing:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.tree svg,.tree svg *{-webkit-tap-highlight-color:transparent}
+.tree svg g.n,.tree svg g.n:focus,.tree svg g.n:focus-visible{outline:none}
+.still *{animation:none!important}
+</style>
+</head>
+<body>
+<style>
+.wrap{max-width:1240px;margin:0 auto;padding:20px max(4vw,14px) 40px}
+@media(min-width:861px){.wrap{max-width:max(1000px,calc((100vh - var(--hx))*1.2203 + var(--px) + 20px + 2*max(4vw,14px)));padding-top:14px;padding-bottom:16px}header .sub{max-width:none}header>div:first-child{flex:1 1 300px;min-width:0}}
+:root{--hx:180px;--px:420px}
+header{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 24px;margin-bottom:12px}
+h1{margin:0;font-size:clamp(28px,5.5vw,48px);line-height:1.15}
+.sub{margin:4px 0 0;color:var(--mut);font-size:15px;max-width:62ch}
+.ctl{display:flex;flex-wrap:wrap;gap:10px}
+.step{display:flex;align-items:center;gap:4px;background:var(--panel);border:1px solid var(--line);padding:4px 6px}
+.step span{font-size:13px;color:var(--mut);padding:0 6px}
+.step b{min-width:2.2ch;text-align:center;font-size:18px}
+.sq{width:40px;height:40px;background:#1b1b30;border:1px solid var(--line);font-size:20px;line-height:1}
+.sq:disabled{opacity:.35;cursor:default}
+.reset{height:50px;padding:0 16px;background:transparent;border:1px solid #5a2a34;color:#ff9aa6}
+.reset.anim{border-color:#3a3460;color:#c9c3ff}
+.tools{display:flex;gap:6px}
+.ib{width:40px;min-width:40px;padding:0;display:grid;place-items:center}
+.ib svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:square;stroke-linejoin:miter;overflow:visible}
+.zb.rs{color:#ff9aa6;border-color:#5a2a34}
+.ib .slash{display:none;stroke-width:2.4}
+.ib.off{color:var(--mut)}
+.ib.off .slash{display:inline}
+.ib .gap{stroke:#11111f;stroke-width:6}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(340px,var(--px));grid-template-areas:"tree side";gap:16px 20px;align-items:start}
+.tcol{grid-area:tree}#panel{grid-area:panel}#sum{grid-area:sum}#note{grid-area:note;margin:0 2px}
+.scol{grid-area:side;display:flex;flex-direction:column;gap:16px;height:0;min-height:100%;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#3a3460 transparent;padding-right:2px}.scol>*{flex:0 0 auto}
+@media(max-width:860px){.scol{display:contents}.grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"tree" "note" "panel" "sum";grid-template-rows:auto}
+#panel{position:sticky;bottom:0;z-index:2;box-shadow:0 -12px 30px rgba(0,0,0,.6);padding:12px 14px}
+#panel .desc,#panel .chips{display:none}#panel h2{font-size:22px}
+.tree,.tbar{margin:0 calc(-1*max(4vw,14px)) 0;border-left:0;border-right:0}.tbar{padding:6px 4px}}
+</style>
+<div class="wrap">
+<header>
+<div>
+<h1>Symulator drzewka klas</h1>
+<p class="sub">Wybierz klasę startową na kole, potem wydawaj punkty i zobacz, gdzie trafia postać. Dotknij węzła, a w panelu dodasz lub odejmiesz punkt.</p>
+</div>
+<div class="ctl">
+<div class="step"><span>Pula</span><button class="sq" id="poolM" aria-label="Mniej punktów w puli">−</button><b id="pool">20</b><button class="sq" id="poolP" aria-label="Więcej punktów w puli">+</button></div>
+<div class="step"><span>Próg przejścia</span><button class="sq" id="thM" aria-label="Niższy próg">−</button><b id="th">3</b><button class="sq" id="thP" aria-label="Wyższy próg">+</button></div>
+</div>
+</header>
+
+<style>
+.tree{position:relative;background:rgba(10,10,24,.55);border:1px solid var(--line);aspect-ratio:1440/1180;overflow:hidden}
+.tbar{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:6px 8px;background:rgba(10,10,24,.7);border:1px solid var(--line);border-bottom:0}
+.zoom{display:flex;gap:6px}
+.sharebar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;margin-bottom:10px;background:#16123a;border:1px solid #3a3460;color:#d9d3ff;font-size:15px}.sharebar[hidden]{display:none}
+.zb{min-width:40px;height:40px;padding:0 10px;background:rgba(17,17,31,.85);border:1px solid var(--line);color:var(--ink);font-size:20px;line-height:1}
+.zb.fit{font-size:13px}.zb:disabled{opacity:.35;cursor:default}
+#svg.zoomed{touch-action:none;cursor:grab}
+#svg:focus,#svg:focus-visible{outline:none}
+.tree>svg{position:absolute;inset:0;width:100%;height:100%;touch-action:manipulation;transform:translateZ(0);backface-visibility:hidden}
+#bgsvg{pointer-events:none}
+.tree svg g.n{cursor:pointer}
+.lab{font-family:"MC",ui-monospace,monospace;font-size:18px;font-weight:400;fill:#e8e8f0;paint-order:stroke;stroke:#07070f;stroke-width:6px}
+.lab.dim{fill:#6c6c85}
+.tw{animation:tw 5s ease-in-out infinite}@keyframes tw{0%,100%{opacity:0}45%,55%{opacity:.95}}
+.zod{font:700 28px "Segoe UI Symbol","Noto Sans Symbols",serif;fill:#ffe7a3;text-anchor:middle;dominant-baseline:central;paint-order:stroke;stroke:#07070f;stroke-width:4px}
+.pop,.suck,.shrink{transform-box:view-box}
+.pop{animation:pop .45s ease-out both}@keyframes pop{from{opacity:0;transform:scale(.2)}to{opacity:1;transform:scale(1)}}
+.suck{animation:suck 1.25s ease-in forwards}@keyframes suck{to{transform:rotate(540deg) scale(0);opacity:0}}
+.shrink{animation:shrink 1.25s ease-in forwards}@keyframes shrink{60%{transform:scale(1.3)}to{transform:scale(0);opacity:0}}
+.stk{transform-box:fill-box;transform-origin:0% 50%}
+.note{font-size:13px;color:var(--mut);margin:8px 2px 0}
+</style>
+<div class="grid">
+<div class="tcol">
+<div class="sharebar" id="shareBar" hidden><span>Oglądasz build z udostępnionego linku. Twój zapis jest nietknięty.</span><span class="ctl"><button class="reset anim" id="shKeep">Zachowaj jako mój</button><button class="reset" id="shBack">Wróć do mojego</button></span></div>
+<div class="tbar"><div class="tools">
+<button class="zb ib" id="anim" aria-pressed="true" aria-label="Animacje: włączone" title="Animacje: włączone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2z"/><path class="slash gap" d="M4 20L20 4"/><path class="slash" d="M4 20L20 4"/></svg></button>
+<button class="zb ib" id="expB" aria-label="Eksport" title="Eksport"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15v5h16v-5"/><path d="M12 16V4M7 9l5-5 5 5"/></svg></button>
+<button class="zb ib" id="impB" aria-label="Import" title="Import"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15v5h16v-5"/><path d="M12 4v12M7 11l5 5 5-5"/></svg></button>
+<button class="zb ib rs" id="reset" aria-label="Od nowa" title="Od nowa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.4 14.5A8 8 0 1 1 17.7 6.3"/><path d="M19 3v5h-5"/></svg></button>
+</div><div class="zoom"><button class="zb" id="zIn" aria-label="Przybliż" title="Przybliż">+</button><button class="zb" id="zOut" aria-label="Oddal" title="Oddal">−</button><button class="zb ib" id="zFit" aria-label="Pokaż całość" title="Pokaż całość"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button></div></div>
+<div class="tree"><svg id="bgsvg" viewBox="-220 -90 1440 1180" aria-hidden="true"></svg><svg id="svg" viewBox="-220 -90 1440 1180" role="group" aria-label="Drzewko klas"></svg>
+</div>
+</div>
+
+<style>
+.card{background:var(--panel);border:1px solid var(--line);padding:18px}
+.kind{font-size:12px;color:var(--mut);letter-spacing:.04em}
+.card h2{margin:2px 0 6px;font-size:24px;line-height:1.2}
+.req{font-size:14px;margin:0 0 8px}
+.req.ok{color:#8fe3b3}.req.no{color:#ff9aa6}
+.desc{margin:0 0 10px;color:#cfcfe0;font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.chip{font-size:13px;padding:3px 8px;border:1px solid var(--line);background:#16162a}
+.inv{display:flex;align-items:center;gap:12px}
+.inv .sq{width:52px;height:52px;font-size:24px}
+.pips{display:flex;gap:6px}
+.pips i{width:16px;height:16px;border:2px solid #4a4a66;display:block}
+.pips i.on{background:var(--c);border-color:var(--c);box-shadow:0 0 8px var(--c)}
+.big{font-size:clamp(40px,7vw,56px);line-height:1;font-weight:700}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.dest{margin:10px 0 4px;font-size:24px;line-height:1.2}
+.path{margin:6px 0 0;padding:0;list-style:none;font-size:14px;color:#cfcfe0}
+.path li{display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-top:1px solid var(--line)}
+.path li span:last-child{white-space:nowrap;color:var(--mut)}
+.bars{display:grid;gap:7px;margin-top:6px}
+.bar{display:grid;grid-template-columns:7.5em minmax(0,1fr) 2.5em;align-items:center;gap:8px;font-size:14px}
+.bar div{height:10px;background:#1b1b30}.bar div i{display:block;height:100%}
+.bar b{text-align:right;font-weight:600}
+.empty{color:var(--mut);font-size:15px;margin:0}
+.emb{display:flex;flex-direction:column;align-items:center;gap:8px;margin:14px 0 6px;padding:14px 4px;background:#0d0d1a;border:1px solid var(--line)}
+.emb svg{width:132px;height:132px;display:block}
+.emb .cap{font-size:13px;color:var(--mut);text-align:center}
+.synrow{display:flex;align-items:flex-start;justify-content:center;flex-wrap:nowrap;gap:2px;margin-top:4px;width:100%}
+.syn{display:flex;flex-direction:column;align-items:center;gap:2px;flex:1 1 0;max-width:80px;text-align:center;font-size:11px;line-height:1.2;color:#cfcfe0;overflow-wrap:anywhere}
+.syn svg{width:36px;height:36px}
+.bonus{list-style:none;margin:0;padding:0;display:grid;gap:6px;width:100%;max-width:300px}
+.bonus li{display:flex;align-items:center;gap:10px;padding:6px 10px;background:#13132a;border:1px solid var(--line);border-left-color:var(--line)}
+.bonus li>b{color:var(--c);font-size:24px;line-height:1;width:18px;text-align:center}
+.bonus strong{color:var(--c);font-size:14px}.bonus .src{font-size:12px;color:var(--mut)}
+</style>
+<div class="scol"><section class="card" id="panel" aria-live="polite"></section>
+<section class="card" id="sum"></section>
+<p class="note" id="note">Przybliżasz przyciskami + i − albo dwoma palcami; przybliżone drzewko przesuwasz palcem lub myszą. Zasady: węzeł przyjmuje maks. 5 pkt. Z klasy startowej po pierścieniu synergii dojdziesz do 2 pozycji w każdą stronę; dalej jest zablokowane. Klasę alternatywną bierzesz z osiągniętej hybrydy, tylko jedną. Mistrzostwo odblokowuje klasa 5/5. Mistrzostwo i klasa alternatywna wykluczają się: wybierasz jedno z nich. Dwie sąsiednie hybrydy z punktami tworzą rezonans i wzmacniają wspólny atrybut.</p></div>
+</div>
+</div>
+
+<style>
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center;z-index:20;padding:16px}
+.modal[hidden]{display:none}
+.box{background:var(--panel);border:1px solid var(--line);padding:18px;width:min(560px,100%);display:grid;gap:12px;max-height:100%;overflow:auto}
+.box textarea{width:100%;min-height:120px;background:#0b0b16;color:var(--ink);border:1px solid var(--line);font:14px/1.4 ui-monospace,monospace;padding:8px;resize:vertical}
+.box input[type=file]{color:var(--mut);font-size:15px;max-width:100%}
+.box .desc{margin:0}.msg{margin:0;font-size:15px;min-height:1.4em}.msg.ok{color:#8fe3b3}.msg.no{color:#ff9aa6}
+</style>
+<div class="modal" id="dlg" hidden role="dialog" aria-modal="true" aria-labelledby="dlgT">
+<div class="box">
+<div class="row"><h2 id="dlgT" class="px" style="margin:0">Eksport</h2><button class="sq" id="dlgX" aria-label="Zamknij">×</button></div>
+<div id="expPane" style="display:grid;gap:10px">
+<p class="desc">Skopiuj tekst albo pobierz plik. Wczytasz go później przyciskiem importu (strzałka w dół), także na innym urządzeniu.</p>
+<textarea id="expTxt" readonly aria-label="Zapis buildu"></textarea>
+<label class="kind" for="shTxt">Link do udostępnienia</label>
+<textarea id="shTxt" readonly aria-label="Link do udostępnienia" style="min-height:56px"></textarea>
+<p class="desc" id="shNote" style="font-size:13px;color:var(--mut)"></p>
+<div class="ctl"><button class="reset anim" id="cpB">Kopiuj tekst</button><button class="reset anim" id="cpL">Kopiuj link</button><button class="reset anim" id="dlB">Pobierz plik</button></div>
+</div>
+<div id="impPane" style="display:grid;gap:10px">
+<p class="desc">Wybierz plik .json z eksportu albo wklej jego tekst.</p>
+<input type="file" id="impFile" accept=".json,application/json,text/plain" aria-label="Plik z buildem">
+<textarea id="impTxt" maxlength="20000" aria-label="Tekst eksportu" placeholder='{"format":"drzewko-klas","v":1, …}'></textarea>
+<div class="ctl"><button class="reset anim" id="impGo">Wczytaj</button></div>
+</div>
+<p class="msg" id="dlgMsg" aria-live="polite"></p>
+</div>
+</div>
+
+<script>
+{
+const MAXP=5;
+const ICON={
+Wojownik:'<path d="M14.5 17.5 3 6V3h3l11.5 11.5"/><path d="m13 19 6-6"/><path d="m16 16 4 4"/><path d="m19 21 2-2"/>',
+Mag:'<path d="M3 21 14 10"/><path d="M17 2l1.2 3.8L22 7l-3.8 1.2L17 12l-1.2-3.8L12 7l3.8-1.2Z"/><path d="M7 3v3M5.5 4.5h3"/>',
+'Łucznik':'<path d="M6 3c8 3 8 15 0 18"/><path d="M6 3v18"/><path d="M3 12h17"/><path d="m17 9 3 3-3 3"/>',
+'Zabójca':'<path d="M12 2l2 3v9h-4V5Z"/><path d="M7 14h10"/><path d="M12 14v5"/><circle cx="12" cy="20.5" r="1.5"/>',
+Kleryk:'<path d="M12 3v18M7 8h10"/><path d="M4.5 4.5l2 2M19.5 4.5l-2 2M4 13h1.5M18.5 13H20"/>',
+'Obrońca':'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6Z"/><path d="M12 3v18"/>',
+Mnich:'<path d="M7 11V7.5a1.5 1.5 0 0 1 3 0V11"/><path d="M10 10V6.5a1.5 1.5 0 0 1 3 0V10"/><path d="M13 10V7a1.5 1.5 0 0 1 3 0v3"/><path d="M16 10V8.5a1.5 1.5 0 0 1 3 0V14a7 7 0 0 1-7 7h-1a5 5 0 0 1-5-5v-2.5A2.5 2.5 0 0 1 8.5 11H11a2 2 0 0 1 0 4H9"/>',
+Technomanta:'<circle cx="12" cy="12" r="5.5"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/>',
+Artylerysta:'<path d="M3 14 16 7l2 4-13 7Z"/><circle cx="8" cy="18" r="3"/><path d="M18 9l3-2"/>',
+Druid:'<path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>',
+Nekromanta:'<path d="M12 3c-5 0-8 3.5-8 7.5 0 2.5 1.2 4.5 3 5.5v3h10v-3c1.8-1 3-3 3-5.5C20 6.5 17 3 12 3Z"/><circle cx="9" cy="11" r="1.6"/><circle cx="15" cy="11" r="1.6"/><path d="M10 16v3M14 16v3"/>',
+Muzyk:'<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>',
+merge:'<circle cx="9" cy="12" r="5"/><circle cx="15" cy="12" r="5"/>',
+crown:'<path d="M3 19h18"/><path d="M4 16 3 7l5 4 4-7 4 7 5-4-1 9Z"/>',
+star:'<path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2Z"/>',
+lock:'<rect x="6" y="11" width="12" height="9" rx="1"/><path d="M8.5 11V8a3.5 3.5 0 0 1 7 0v3"/>'};
+const ATTRC={'Siła':'#F0753A','Zręczność':'#F2D23A','Inteligencja':'#7FD4F0','Duch':'#A797FF','Wytrzymałość':'#4FD18B'};
+const CL=[
+{n:'Wojownik',a:-90,c:'#F0753A',at:['Siła'],el:'Ogień',d:'Obrażenia fizyczne cięte i obuchowe. Przełamuje pancerz, podpala.'},
+{n:'Mag',a:-30,c:'#7FD4F0',at:['Inteligencja'],el:'Wszystkie 4 żywioły',d:'Obrażenia magiczne. Wywołuje reakcje, kontroluje Lodem.'},
+{n:'Łucznik',a:30,c:'#F2D23A',at:['Zręczność'],el:'Elektryczność',d:'Obrażenia fizyczne kłute. Statusy z dystansu, łańcuchy.'},
+{n:'Obrońca',a:90,c:'#4FD18B',at:['Wytrzymałość'],el:'Dźwięk',d:'Obrażenia fizyczne obuchowe. Przerywa casty, prowokuje.'},
+{n:'Kleryk',a:150,c:'#A797FF',at:['Duch'],el:'Kosmos, Światło/Mrok',d:'Obrażenia magiczne. Wzmacnia drużynę, leczy.'},
+{n:'Zabójca',a:210,c:'#FF5CA8',at:['Zręczność'],el:'Antymateria',d:'Obrażenia fizyczne kłute i cięte. Egzekutor: zużywa statusy.'}];
+const HY=[['Ostrze żywiołów','Zgruchotanie + Podpalenie'],['Arkanista','Czaruje przez łuk: strzały niosą żywioły maga'],['Wartownik','Trzyma pozycję: Naładowanie + Rezonans → Grzmot'],['Paladyn','Rezonans → Pulsar, leczenie'],['Rozpruwacz','Znamię gwiazd → Singularność'],['Gladiator','Podpalenie → Wypalenie, dobija rannych']];
+const ALT=[
+{n:'Mnich',c:'#A8B4C4',at:['Zręczność'],d:'Zamiast broni: walka wręcz, serie ciosów i uniki.'},
+{n:'Druid',c:'#A3E635',at:['Siła'],d:'Zamiast zbroi i broni: przemiana w bestie żywiołów.'},
+{n:'Technomanta',c:'#2DD4BF',at:['Inteligencja'],d:'Zamiast zaklęć: konstrukty i wieżyczki zasilane energią.'},
+{n:'Artylerysta',c:'#F43F5E',at:['Siła'],d:'Ciężkie pociski obszarowe z dystansu.'},
+{n:'Muzyk',c:'#4C8DFF',at:['Duch'],d:'Melodie i Rezonans wzmacniają drużynę.'},
+{n:'Nekromanta',c:'#9D5CF0',at:['Duch'],d:'Zamiast leczyć: drenaż życia i przywołania nieumarłych.'}];
+const MAST=['Czempion','Arcymag','Sokole oko','Strażnik','Arcykapłan','Mistrz cieni'];
+const m6=i=>((i%6)+6)%6;
+const CX=500,CY=500,R1=175,R2=295,R3=450;
+const pos=(r,a)=>[CX+r*Math.cos(a*Math.PI/180),CY+r*Math.sin(a*Math.PI/180)];
+const esc=s=>String(s).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+
+// węzły
+const N={};
+CL.forEach((c,i)=>{
+  N['c'+i]={id:'c'+i,t:'class',i,ang:c.a,n:c.n,c:c.c,at:c.at,p:pos(R1,c.a),ic:c.n,kind:'Klasa startowa',d:c.d,el:c.el};
+  N['m'+i]={id:'m'+i,t:'mast',i,ang:c.a,n:MAST[i],c:c.c,at:c.at,p:pos(R3,c.a),ic:'crown',kind:'Mistrzostwo klasy: '+c.n,d:'Rozwija bazowe mocne strony klasy bez synergii.'};
+  const j=m6(i+1);
+  N['h'+i]={id:'h'+i,t:'hyb',i,ang:c.a+30,n:HY[i][0],c:'#E6E6EC',c2:[c.c,CL[j].c],at:[...new Set([...c.at,...CL[j].at])],p:pos(R2,c.a+30),ic:'merge',kind:'Hybryda: '+c.n+' + '+CL[j].n,d:HY[i][1]};
+  N['a'+i]={id:'a'+i,t:'alt',i,ang:c.a-30,n:ALT[i].n,c:ALT[i].c,at:ALT[i].at,p:pos(R3,c.a-30),ic:ALT[i].n,kind:'Klasa alternatywna (z hybrydy '+HY[m6(i-1)][0]+')',d:ALT[i].d,hy:'h'+m6(i-1)};
+});
+
+let S={pool:20,th:3,start:null,pts:{},sel:null};
+// ---------- walidacja zapisu (import i pamięć przeglądarki) ----------
+// Dane z zewnątrz traktujemy jako niezaufane: tylko JSON.parse (nigdy eval), limit rozmiaru,
+// biała lista pól i wartości, żadnych nazw ani tekstów z pliku w HTML.
+const FMT='drzewko-klas',MAXLEN=20000;
+const isInt=(v,a,b)=>Number.isInteger(v)&&v>=a&&v<=b;
+const own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
+function sanitizeBuild(o){
+  if(!o||typeof o!=='object'||Array.isArray(o)) throw 'To nie jest zapis buildu.';
+  const pool=own(o,'pool')?o.pool:20,th=own(o,'th')?o.th:3,start=own(o,'start')?o.start:null;
+  if(!isInt(pool,5,60)) throw 'Pula musi być liczbą całkowitą od 5 do 60.';
+  if(!isInt(th,1,MAXP)) throw 'Próg przejścia musi być liczbą od 1 do 5.';
+  if(start!==null&&!isInt(start,0,5)) throw 'Nieprawidłowa klasa startowa.';
+  const src=own(o,'pts')?o.pts:{};
+  if(!src||typeof src!=='object'||Array.isArray(src)) throw 'Nieprawidłowa lista punktów.';
+  const keys=Object.keys(src);
+  if(keys.length>30) throw 'Za dużo pozycji w zapisie.';
+  const pts={};let sum=0;
+  for(const k of keys){
+    if(!own(N,k)) throw 'Zapis zawiera nieznaną pozycję drzewka.';   // także __proto__, constructor itp.
+    const v=src[k];
+    if(!isInt(v,0,MAXP)) throw 'Liczba punktów w węźle musi być od 0 do 5.';
+    if(v>0){pts[k]=v;sum+=v}
+  }
+  if(start===null&&sum>0) throw 'Zapis ma punkty, ale nie ma klasy startowej.';
+  if(sum>pool) throw 'Zapis wydaje więcej punktów, niż jest w puli.';
+  return {pool,th,start,pts};
+}
+try{
+  const raw=localStorage.getItem('symKlas1');
+  if(raw&&raw.length<=MAXLEN){const v=JSON.parse(raw),b=sanitizeBuild(v);
+    S.pool=b.pool;S.th=b.th;S.start=b.start;S.pts=b.pts;
+    S.anim=v.anim!==false;S.bh=v.bh===true;S.sel=(typeof v.sel==='string'&&own(N,v.sel))?v.sel:null}
+}catch(e){}
+const clean=()=>{let ch=true;while(ch){ch=false;for(const k of Object.keys(S.pts)){if(!met(k,S.pts)){delete S.pts[k];ch=true}}}};
+let shareView=null;   // kopia własnego buildu, gdy oglądamy build z linku (wtedy nic nie zapisujemy)
+const save=()=>{if(shareView)return;try{localStorage.setItem('symKlas1',JSON.stringify(S))}catch(e){}};
+const P=id=>S.pts[id]||0;
+const spent=()=>Object.values(S.pts).reduce((a,b)=>a+b,0);
+
+// wymagania: {ok:dostępny w ogóle, req:id węzła, need:ile pkt, why:powód blokady}
+function rule(id,pts){
+  const n=N[id],s=S.start,th=S.th,g=k=>(pts[k]||0);
+  if(s===null) return n.t==='class'?{ok:true}:{ok:false,why:'Najpierw wybierz klasę startową.'};
+  if(n.t==='class') return n.i===s?{ok:true}:{ok:false,why:'To nie jest Twoja klasa startowa.'};
+  if(n.t==='mast'){
+    if(n.i!==s) return {ok:false,why:'Mistrzostwo tylko dla klasy startowej.'};
+    const alt=Object.keys(pts).find(k=>k[0]==='a'&&pts[k]>0);
+    if(alt) return {ok:false,why:'Wybrałeś klasę alternatywną ('+N[alt].n+'), więc mistrzostwo jest zamknięte.'};
+    return {ok:true,req:'c'+s,need:MAXP};
+  }
+  if(n.t==='hyb'){
+    const d=m6(n.i-s);
+    if(d===0||d===5) return {ok:true,req:'c'+s,need:th};
+    if(d===1) return {ok:true,req:'h'+s,need:th};
+    if(d===4) return {ok:true,req:'h'+m6(s-1),need:th};
+    return {ok:false,why:'Poza zasięgiem: maks. 2 pozycje od klasy startowej.'};
+  }
+  if(n.t==='alt'){
+    const hr=rule(n.hy,pts);
+    if(!hr.ok) return {ok:false,why:'Hybryda '+N[n.hy].n+' jest poza zasięgiem.'};
+    const ms=Object.keys(pts).find(k=>k[0]==='m'&&pts[k]>0);
+    if(ms) return {ok:false,why:'Wybrałeś mistrzostwo ('+N[ms].n+'), więc klasy alternatywne są zamknięte.'};
+    const other=Object.keys(pts).find(k=>k[0]==='a'&&k!==id&&pts[k]>0);
+    if(other) return {ok:false,why:'Masz już klasę alternatywną: '+N[other].n+'.'};
+    return {ok:true,req:n.hy,need:th};
+  }
+}
+const met=(id,pts)=>{const r=rule(id,pts);return r.ok&&(!r.req||(pts[r.req]||0)>=r.need)};
+function canAdd(id){return met(id,S.pts)&&P(id)<MAXP&&spent()<S.pool}
+function canSub(id){
+  if(P(id)<=0) return false;
+  const t=Object.assign({},S.pts);t[id]--; if(!t[id]) delete t[id];
+  return Object.keys(t).every(k=>met(k,t));
+}
+function add(id){if(S.start===null&&N[id].t==='class'){S.start=N[id].i}if(canAdd(id)){S.pts[id]=P(id)+1}S.sel=id;draw()}
+function sub(id){if(canSub(id)){S.pts[id]--;if(!S.pts[id])delete S.pts[id]}draw()}
+
+// ---------- rysowanie drzewka ----------
+const NS='http://www.w3.org/2000/svg',TAU=Math.PI*2;
+function icon(name,x,y,size,col){const k=size/24;return `<g transform="translate(${x-size/2},${y-size/2}) scale(${k})" fill="none" stroke="${col}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICON[name]}</g>`}
+function hexA(h,a){const v=parseInt(h.slice(1),16);return `rgba(${v>>16},${(v>>8)&255},${v&255},${a})`}
+const f1=v=>v.toFixed(1);
+const starPath=(x,y)=>{let d='';for(let k=0;k<16;k++){const rr=k%2?40:50,a=(-90+k*22.5)*Math.PI/180;d+=(k?'L':'M')+f1(x+rr*Math.cos(a))+' '+f1(y+rr*Math.sin(a))}return d+'Z'};
+const nodeR=n=>n.t==='class'?46:n.t==='mast'?36:n.t==='hyb'?40:50;
+const posOf=id=>id==='core'?[CX,CY]:N[id].p;
+const at=(x,y)=>`data-ox="${f1(x)}" data-oy="${f1(y)}"`;
+// nieprzezroczysty podkład: linie znikają pod węzłem
+function backing(n){const [x,y]=n.p,r=nodeR(n);
+  if(n.t==='hyb') return `<path d="M${x} ${y-r-3}L${x+r+3} ${y}L${x} ${y+r+3}L${x-r-3} ${y}Z" fill="#0b0b16"/>`;
+  return `<circle cx="${x}" cy="${y}" r="${r+(n.t==='mast'?9:3)}" fill="#0b0b16"/>`}
+function shape(n,col,fill,sw,s){
+  const [x,y]=n.p,r=nodeR(n);
+  if(n.t==='class'||n.t==='mast') return `<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" stroke="${col}" stroke-width="${sw}"/>`+(n.t==='mast'?`<circle cx="${x}" cy="${y}" r="${r+7}" fill="none" stroke="${col}" stroke-width="1.5" opacity=".6"/>`:'');
+  if(n.t==='hyb') return `<path d="M${x} ${y-r}L${x+r} ${y}L${x} ${y+r}L${x-r} ${y}Z" fill="${fill}" stroke="${col}" stroke-width="${sw}"/>`;
+  const spin=s==='on'?` data-spin="18" ${at(x,y)}`:'';   // gwiazda kręci się dopiero po wybraniu
+  return `<g${spin}><path d="${starPath(x,y)}" fill="${fill}" stroke="${col}" stroke-width="${sw}"/></g><circle cx="${x}" cy="${y}" r="30" fill="#0b0b16" stroke="${col}" stroke-width="1.5"/>`;
+}
+// miękka, zanikająca fala: rysowana raz na kanwie z rozmyciem i wstawiana jako obrazek.
+// Obrazek przesuwa się i obraca bez przeliczania filtra, więc nic nie miga przy ruchu.
+const WCACHE={};
+function waveImg(cols,r,w,N2,step){
+  const key=cols.join()+'|'+r+'|'+w+'|'+N2+'|'+step;if(WCACHE[key])return WCACHE[key];
+  const size=Math.ceil((r+w+14)*2),k=2,cv=document.createElement('canvas');cv.width=cv.height=size*k;
+  const g=cv.getContext('2d'),c=size/2,blur=typeof g.filter==='string';
+  g.scale(k,k);if(blur)g.filter='blur(4px)';
+  const passes=blur?[[1,1]]:[[2,.18],[1.4,.35],[1,.8]];   // bez filtra kanwy: kilka warstw udaje rozmycie
+  for(let arm=0;arm<cols.length;arm++){const a0=arm*360/cols.length,v=parseInt(cols[arm].slice(1),16),rgb=`${v>>16},${(v>>8)&255},${v&255}`;
+    for(let i=0;i<N2;i++){const s0=(a0+i*step)*Math.PI/180,s1=(a0+i*step+step*1.06)*Math.PI/180,op=0.85*(i+1)/N2;
+      for(const [wm,om] of passes){g.strokeStyle=`rgba(${rgb},${(op*om).toFixed(3)})`;g.lineWidth=w*wm;g.beginPath();g.arc(c,c,r,s0,s1);g.stroke()}}}
+  return WCACHE[key]={url:cv.toDataURL('image/png'),size};
+}
+function wave(x,y,r,cols,w,N2=18,step=10){const im=waveImg(cols,r,w,N2,step);
+  return `<image href="${im.url}" x="${f1(x-im.size/2)}" y="${f1(y-im.size/2)}" width="${im.size}" height="${im.size}"/>`}
+// efekty: puls (klasa, mistrzostwo), fala-wir (hybryda)
+function fx(n,s){
+  const [x,y]=n.p,r=nodeR(n);
+  if(s==='avail'&&(n.t==='class'||n.t==='mast')) return `<circle data-pulse="3.6,0,1.35,.28" ${at(x,y)} cx="${x}" cy="${y}" r="${r}" fill="none" stroke="${n.c}" stroke-width="2" opacity="0"/>`;
+  if(s!=='on') return '';
+  if(n.t==='class'||n.t==='mast') return `<circle data-pulse="2.4,0,1.6,.75" ${at(x,y)} cx="${x}" cy="${y}" r="${r}" fill="none" stroke="${n.c}" stroke-width="4" opacity="0"/><circle data-pulse="2.4,.5,1.6,.75" ${at(x,y)} cx="${x}" cy="${y}" r="${r}" fill="none" stroke="${n.c}" stroke-width="3" opacity="0"/>`;
+  if(n.t==='hyb') return `<g data-spin="3" ${at(x,y)}>${wave(x,y,54,n.c2,14)}</g>`;
+  return '';
+}
+function state(id){if(P(id)>0)return 'on';if(S.start===null&&N[id].t==='class')return 'avail';return canAdd(id)?'avail':(rule(id,S.pts).ok?'wait':'lock')}
+const LOP={on:.95,avail:.55,wait:.3,lock:.12};
+function line(ia,ib,col,st,dash){
+  const [x1,y1]=posOf(ia),[x2,y2]=posOf(ib);
+  return `<line data-a="${ia}" data-b="${ib}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${col}" stroke-width="${st==='on'?5:2.5}" stroke-opacity="${LOP[st]}"${dash?' stroke-dasharray="10 8"':''} stroke-linecap="round"/>`;
+}
+const edgeSt=(a,b)=>{const sa=state(a),sb=state(b);return (sa==='on'&&sb==='on')?'on':(sa==='on'&&sb==='avail')||(sb==='on'&&sa==='avail')?'avail':(sa==='lock'||sb==='lock')?'lock':'wait'};
+// tło: większość gwiazd świeci stale, część pojawia się i znika (tylko opacity – najtańsza animacja)
+const starsBg=(()=>{let s=7,o='';const R=()=>(s=(Math.imul(s,1664525)+1013904223)>>>0)/4294967296;
+  for(let i=0;i<240;i++){const cx=(R()*1440-220).toFixed(0),cy=(R()*1180-90).toFixed(0),r=(R()*1.6+.4).toFixed(1),op=(R()*.5+.15).toFixed(2),tw=R()<.18,du=(3+R()*5).toFixed(1),de=(R()*8).toFixed(1);
+    o+=tw?`<circle class="tw" cx="${cx}" cy="${cy}" r="${(+r+.5).toFixed(1)}" fill="#fff" style="animation-duration:${du}s;animation-delay:-${de}s"/>`:`<circle cx="${cx}" cy="${cy}" r="${r}" fill="#fff" opacity="${op}"/>`}
+  return o})();
+
+// --- easter egg: 12 kliknięć w START = 12 znaków zodiaku, potem czarna dziura ---
+const ZOD=['♈','♉','♊','♋','♌','♍','♎','♏','♐','♑','♒','♓'].map(z=>z+'︎');
+const egg={n:0,t:null,collapse:false};
+let bhBorn=0;   // chwila powstania czarnej dziury (0 = istniała już przy otwarciu)
+function core(){
+  const hit=`<circle data-core="1" cx="${CX}" cy="${CY}" r="${S.bh?66:44}" fill="transparent" style="cursor:pointer"/>`;
+  if(S.bh){
+    return `<g data-grow="1">
+      <circle data-breath="6,.16,1" ${at(CX,CY)} cx="${CX}" cy="${CY}" r="96" fill="url(#bhGlow)"/>
+      <g data-spin="5" ${at(CX,CY)}>${wave(CX,CY,51,['#ffb066','#b78cff'],15,24,7.5)}</g>
+      <g data-breath="6,.05,0" ${at(CX,CY)}><circle cx="${CX}" cy="${CY}" r="35" fill="#000"/>
+      <circle cx="${CX}" cy="${CY}" r="36" fill="none" stroke="#ffd9a8" stroke-width="2" stroke-opacity=".8"/></g></g>`+hit;
+  }
+  const n=egg.n,o=`transform-origin:${CX}px ${CY}px;`;
+  let z='';
+  for(let i=0;i<n;i++){const a=(-90+i*30)*Math.PI/180,x=CX+70*Math.cos(a),y=CY+70*Math.sin(a);
+    z+=`<text class="zod${i===n-1&&!egg.collapse?' pop':''}" x="${x.toFixed(0)}" y="${y.toFixed(0)}" style="transform-origin:${x.toFixed(0)}px ${y.toFixed(0)}px">${ZOD[i]}</text>`}
+  const glow=n?`<circle cx="${CX}" cy="${CY}" r="${30+n*3}" fill="url(#chargeG)" opacity="${(0.25+n*0.06).toFixed(2)}"/>`:'';
+  const dia=`<path d="M${CX} ${CY-30}L${CX+30} ${CY}L${CX} ${CY+30}L${CX-30} ${CY}Z" fill="#0b0b16"/><path d="M${CX} ${CY-26}L${CX+26} ${CY}L${CX} ${CY+26}L${CX-26} ${CY}Z" fill="${n?'#3a2a10':'#1d1640'}" stroke="${n?'#ffe7a3':'#fff'}" stroke-width="2"/>`+icon('star',CX,CY,22,n?'#ffe7a3':'#fff');
+  return glow+`<g class="${egg.collapse?'suck':''}" style="${o}">${z}</g><g class="${egg.collapse?'shrink':''}" style="${o}">${dia}</g>`+hit;
+}
+function eggClick(){
+  if(S.bh||egg.collapse) return;
+  egg.n++;clearTimeout(egg.t);
+  if(egg.n>=12){egg.collapse=true;draw();
+    setTimeout(()=>{S.bh=true;egg.n=0;egg.collapse=false;bhBorn=performance.now();draw();
+      setTimeout(drawConst,1700)},S.anim===false?0:1300);return}
+  egg.t=setTimeout(()=>{egg.n=0;draw()},2600);   // przerwa w klikaniu = reset
+  draw();
+}
+
+let fgL=null,fxL=null,cache=null;
+// smuga: kolor odblokowanego węzła rozciąga się do czarnej dziury i zostaje wciągnięty
+const FX=[];   // aktywne efekty jednorazowe: {el,t0,dur,step(p)}
+const addFX=(el,delay,dur,step)=>{step(0);FX.push({el,t0:performance.now()+delay,dur,step})};
+function runFX(now){for(let i=FX.length-1;i>=0;i--){const f=FX[i],p=(now-f.t0)/f.dur;if(p<0)continue;if(p>=1){f.el.remove();FX.splice(i,1)}else f.step(p)}}
+// Rezonans synergii: dwie sąsiednie hybrydy z punktami wzmacniają wspólny atrybut
+// (wspólny jest atrybut klasy, która leży między nimi na kole).
+const ATTR_SHORT={'Siła':'SIŁA','Zręczność':'ZRĘCZNOŚĆ','Inteligencja':'INTELIGENCJA','Duch':'DUCH','Wytrzymałość':'WYTRZYMAŁOŚĆ'};
+function synergyPairs(){const out=[];for(let i=0;i<6;i++){const a='h'+i,b='h'+m6(i+1);if(P(a)>0&&P(b)>0){const j=m6(i+1),at=CL[j].at[0];out.push({i,a,b,at,col:ATTRC[at],bonus:Math.min(P(a),P(b))*0.5})}}return out}
+function synergyFx(){
+  let o='',bd='';
+  for(const s of synergyPairs()){
+    const A0=CL[s.i].a+30,[x1,y1]=N[s.a].p,[x2,y2]=N[s.b].p,d=`M${x1} ${y1}A${R2} ${R2} 0 0 1 ${x2} ${y2}`;
+    o+=`<path data-a="${s.a}" data-b="${s.b}" d="${d}" fill="none" stroke="${s.col}" stroke-width="24" stroke-opacity=".14" stroke-linecap="round"/>`;
+    o+=`<path data-a="${s.a}" data-b="${s.b}" d="${d}" fill="none" stroke="${s.col}" stroke-width="11" stroke-opacity=".35" stroke-linecap="round"/>`;
+    o+=`<path data-a="${s.a}" data-b="${s.b}" d="${d}" fill="none" stroke="${s.col}" stroke-width="4" stroke-opacity=".95" stroke-linecap="round"/>`;
+    for(let k=0;k<4;k++) o+=`<circle data-synp="${A0},${k%2?-1:1},${(k>>1)*0.5},${s.a},${s.b}" r="8" fill="${s.col}" stroke="#fff" stroke-width="2" opacity="0"/>`;
+    const [mx,my]=pos(R2,A0+30),[bx,by]=pos(R2+46,A0+30),lab='+'+ATTR_SHORT[s.at];
+    o+=`<circle data-pulse="2,0,2.2,.6" ${at(mx,my)} cx="${f1(mx)}" cy="${f1(my)}" r="14" fill="none" stroke="${s.col}" stroke-width="3" opacity="0"/>`;
+    bd+=`<g data-synb="${s.a},${s.b}"><circle cx="${f1(mx)}" cy="${f1(my)}" r="11" fill="${s.col}" stroke="#fff" stroke-width="2"/><text class="lab" x="${f1(bx)}" y="${f1(by+8)}" text-anchor="middle" style="fill:${s.col};font-size:17px">${lab}</text></g>`;
+  }
+  return [o,bd];
+}
+// Drzewko budujemy raz. Przy każdej zmianie aktualizujemy tylko to, co się zmieniło:
+// linie dostają nowe atrybuty, a węzeł przerysowuje się tylko, gdy zmienił się jego wygląd.
+let linesL=null,effL=null,coreL=null,nodesL=null,labelsL=null,badgeL=null,LINES=[],lastCore='',lastEff='',lastBadge='';const lastNode={},nodeEl={},lastLab={},labEl={};
+function nodeInner(id){
+  const n=N[id],s=state(id),[x,y]=n.p,col=s==='lock'?'#4a4a62':n.c;
+  const fill=s==='on'?hexA(n.t==='hyb'?n.c2[0]:n.c,.28):'#0b0b16';
+  const sw=S.sel===id?5:(s==='on'?3.5:s==='avail'?2.5:2);
+  let o=fx(n,s);
+  if(S.sel===id) o+=`<circle cx="${x}" cy="${y}" r="${nodeR(n)+16}" fill="none" stroke="${n.t==='hyb'?'#C9C3FF':n.c}" stroke-width="2.5" stroke-opacity=".7"/>`;
+  o+=backing(n)+`<g opacity="${s==='lock'?.4:s==='wait'?.55:s==='avail'?.85:1}">`;
+  o+=shape(n,n.t==='hyb'&&s!=='lock'?`url(#gr${n.i})`:col,fill,sw,s);
+  o+=icon(s==='lock'?'lock':n.ic,x,y,n.t==='class'?44:34,s==='lock'?'#6c6c85':(n.t==='hyb'?'#E6E6EC':n.c));
+  const ux=Math.cos(n.ang*Math.PI/180),uy=Math.sin(n.ang*Math.PI/180);
+  let lx,ly,an='middle';
+  if(n.t==='class'){lx=x;ly=y+88}
+  else if(n.t==='hyb'){lx=x;ly=y+64}
+  else if(Math.abs(ux)>.5){lx=x+ux*62;ly=y+uy*40+8;an=ux>0?'start':'end'}
+  else{lx=x;ly=y+uy*84+(uy<0?-8:8)}
+  o+='</g>';
+  // napis i punkty idą do osobnej warstwy nad wszystkimi węzłami, więc nic ich nie zasłoni
+  let L=`<g opacity="${s==='lock'?.55:s==='wait'?.75:1}"><text class="lab${s==='lock'?' dim':''}" x="${lx.toFixed(0)}" y="${ly.toFixed(0)}" text-anchor="${an}">${esc(n.n)}</text>`;
+  const p0=an==='start'?lx:an==='end'?lx-76:lx-38;
+  if(P(id)>0||s==='avail'||s==='wait'){const py=n.t==='class'?y+50:ly+10;for(let k=0;k<MAXP;k++){const px=(n.t==='class'?lx-38:p0)+k*16;L+=`<rect x="${px.toFixed(0)}" y="${py.toFixed(0)}" width="11" height="11" fill="${k<P(id)?(n.t==='hyb'?'#E6E6EC':n.c):'#22223a'}" stroke="#3a3a55"/>`}}
+  return [o,L+'</g>'];
+}
+function buildOnce(){
+  let defs='<defs>';
+  defs+='<radialGradient id="bhGlow"><stop offset=".3" stop-color="#ff9a4d" stop-opacity=".45"/><stop offset=".6" stop-color="#7a4dff" stop-opacity=".25"/><stop offset="1" stop-color="#7a4dff" stop-opacity="0"/></radialGradient><radialGradient id="chargeG"><stop offset="0" stop-color="#ffe7a3" stop-opacity=".9"/><stop offset="1" stop-color="#ffe7a3" stop-opacity="0"/></radialGradient>';
+  for(let i=0;i<6;i++){const h=N['h'+i];defs+=`<linearGradient id="gr${i}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${h.c2[0]}"/><stop offset="1" stop-color="${h.c2[1]}"/></linearGradient>`}
+  document.getElementById('bgsvg').innerHTML='<defs><linearGradient id="cometG" gradientUnits="userSpaceOnUse" x1="-110" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".85"/></linearGradient></defs><g id="bgL">'+starsBg+'</g>';
+  svg.innerHTML=defs+'</defs><g id="fgL"><g id="linesL"></g><g id="effL"></g><g id="coreL"></g><g id="nodesL"></g><g id="labelsL" style="pointer-events:none"></g><g id="badgeL" style="pointer-events:none"></g></g><g id="fxL" style="pointer-events:none"></g>';
+  fgL=svg.querySelector('#fgL');fxL=svg.querySelector('#fxL');linesL=svg.querySelector('#linesL');coreL=svg.querySelector('#coreL');effL=svg.querySelector('#effL');nodesL=svg.querySelector('#nodesL');labelsL=svg.querySelector('#labelsL');badgeL=svg.querySelector('#badgeL');
+  // linie: tworzone raz
+  const spec=[];
+  for(let i=0;i<6;i++){const ci='c'+i,a=N['a'+i];
+    spec.push(['core',ci,CL[i].c,0,'center'],[ci,'m'+i,CL[i].c,0],[ci,'h'+i,CL[i].c,0],[ci,'h'+m6(i-1),CL[i].c,0],[a.hy,'a'+i,a.c,1])}
+  let o=`<circle cx="${CX}" cy="${CY}" r="${R1}" fill="none" stroke="#fff" stroke-opacity=".06" stroke-dasharray="3 10"/>`;
+  for(const [ia,ib,col,dash] of spec){const [x1,y1]=posOf(ia),[x2,y2]=posOf(ib);o+=`<line data-a="${ia}" data-b="${ib}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${col}" stroke-linecap="round"${dash?' stroke-dasharray="10 8"':''}/>`}
+  for(let i=0;i<6;i++){const h1='h'+i,h2='h'+m6(i+1),[x1,y1]=N[h1].p,[x2,y2]=N[h2].p;o+=`<path data-a="${h1}" data-b="${h2}" data-arc="1" d="M${x1} ${y1}A${R2} ${R2} 0 0 1 ${x2} ${y2}" fill="none" stroke="#C9C3FF"/>`}
+  linesL.innerHTML=o;
+  LINES=[...linesL.querySelectorAll('[data-a]')];
+  // węzły: kontenery tworzone raz, przechowują przesunięcie grawitacji
+  for(const id in N){const g=document.createElementNS(NS,'g');g.setAttribute('class','n');g.setAttribute('data-id',id);g.setAttribute('tabindex','0');g.setAttribute('role','button');nodesL.appendChild(g);nodeEl[id]=g;const l=document.createElementNS(NS,'g');l.setAttribute('class','nl');l.setAttribute('data-id',id);labelsL.appendChild(l);labEl[id]=l}
+}
+function drawTree(){
+  if(!fgL) buildOnce();
+  let dirty=false;
+  for(const el of LINES){
+    const ia=el.dataset.a,ib=el.dataset.b;
+    const st=ia==='core'?(S.start===N[ib].i?(P(ib)>0?'on':'avail'):(S.start===null?'avail':'lock')):edgeSt(ia,ib);
+    const w=st==='on'?5:2.5,op=el.dataset.arc&&st==='on'?.9:LOP[st];
+    if(el.getAttribute('stroke-width')!=w) el.setAttribute('stroke-width',w);
+    if(el.getAttribute('stroke-opacity')!=op) el.setAttribute('stroke-opacity',op);
+  }
+  const c=core();
+  if(c!==lastCore){coreL.innerHTML=c;lastCore=c;dirty=true}
+  const [ef,eb]=synergyFx();
+  if(ef!==lastEff){effL.innerHTML=ef;lastEff=ef;dirty=true}
+  if(eb!==lastBadge){badgeL.innerHTML=eb;lastBadge=eb;dirty=true}
+  for(const id in N){
+    const [html,lab]=nodeInner(id);
+    if(html!==lastNode[id]){nodeEl[id].innerHTML=html;lastNode[id]=html;nodeEl[id].setAttribute('aria-label',`${N[id].n}, ${P(id)} z ${MAXP} punktów`);dirty=true}
+    if(lab!==lastLab[id]){labEl[id].innerHTML=lab;lastLab[id]=lab}
+  }
+  if(dirty) cache=null;   // tylko gdy przybyły lub zniknęły animowane elementy
+}
+
+// ---------- jedna pętla animacji ----------
+// Wszystko, co się rusza w drzewku, liczy ta pętla z jednego zegara i ustawia atrybut transform.
+// Dzięki temu przerysowanie drzewka nie restartuje animacji, nic nie mignie na końcu cyklu,
+// a linie zawsze idą razem z węzłami.
+const gvec=id=>{if(id==='core')return [0,0];const [x,y]=N[id].p,dx=CX-x,dy=CY-y,d=Math.hypot(dx,dy)||1,amp=Math.min(20,Math.max(8,3500/d));return [dx/d*amp,dy/d*amp]};
+const num=el=>[+el.dataset.ox,+el.dataset.oy];
+function buildCache(){
+  const q=sel=>[...fgL.querySelectorAll(sel)];
+  cache={
+    spin:q('[data-spin]').map(el=>[el,+el.dataset.spin,...num(el)]),
+    pulse:q('[data-pulse]').map(el=>[el,...el.dataset.pulse.split(',').map(Number),...num(el)]),
+    breath:q('[data-breath]').map(el=>[el,...el.dataset.breath.split(',').map(Number),...num(el)]),
+    grow:fgL.querySelector('[data-grow]'),
+    synp:q('[data-synp]').map(el=>{const v=el.dataset.synp.split(',');return [el,+v[0],+v[1],+v[2],gvec(v[3]),gvec(v[4])]}),
+    synb:q('[data-synb]').map(el=>{const v=el.dataset.synb.split(',');const a=gvec(v[0]),b=gvec(v[1]);return [el,[(a[0]+b[0])/2,(a[1]+b[1])/2]]}),
+    nodes:[...q('g.n'),...q('g.nl')].map(g=>[g,gvec(g.dataset.id)]),
+    lines:q('line[data-a]').map(l=>[l,posOf(l.dataset.a),posOf(l.dataset.b),gvec(l.dataset.a),gvec(l.dataset.b)]),
+    arcs:q('path[data-a]').map(a=>[a,posOf(a.dataset.a),posOf(a.dataset.b),gvec(a.dataset.a),gvec(a.dataset.b)]),
+    still:false,moved:false,g:-1};
+}
+const sc=(s,ox,oy)=>`matrix(${s.toFixed(4)} 0 0 ${s.toFixed(4)} ${(ox*(1-s)).toFixed(2)} ${(oy*(1-s)).toFixed(2)})`;
+function gravity(f){
+  for(const [g,v] of cache.nodes) g.setAttribute('transform',f?`translate(${(v[0]*f).toFixed(2)} ${(v[1]*f).toFixed(2)})`:'');
+  for(const [l,a,b,va,vb] of cache.lines){l.setAttribute('x1',(a[0]+va[0]*f).toFixed(2));l.setAttribute('y1',(a[1]+va[1]*f).toFixed(2));l.setAttribute('x2',(b[0]+vb[0]*f).toFixed(2));l.setAttribute('y2',(b[1]+vb[1]*f).toFixed(2))}
+  for(const [p,a,b,va,vb] of cache.arcs) p.setAttribute('d',`M${(a[0]+va[0]*f).toFixed(2)} ${(a[1]+va[1]*f).toFixed(2)}A${R2} ${R2} 0 0 1 ${(b[0]+vb[0]*f).toFixed(2)} ${(b[1]+vb[1]*f).toFixed(2)}`);
+}
+const BHP=6;   // okres pulsu i przyciągania czarnej dziury (s)
+let lastT=0,treeVisible=true;
+try{new IntersectionObserver(e=>{treeVisible=e[0].isIntersecting}).observe(document.querySelector('.tree'))}catch(e){}
+function tick(now){
+  requestAnimationFrame(tick);
+  if(!fgL||!treeVisible||now-lastT<32) return;   // ruch jest wolny, 30 klatek/s w zupełności wystarcza
+  lastT=now;
+  if(!cache) buildCache();
+  if(S.anim===false&&FX.length){for(const f of FX)f.el.remove();FX.length=0}
+  if(S.anim!==false) runFX(now);
+  if(S.anim===false){   // animacje wyłączone: jeden statyczny stan i nic więcej nie liczymy
+    if(!cache.still){
+      for(const [el] of cache.spin) el.removeAttribute('transform');
+      for(const [el] of cache.pulse) el.setAttribute('opacity','0');
+      for(const [el] of cache.breath) el.removeAttribute('transform');
+      if(cache.grow) cache.grow.removeAttribute('transform');
+      for(const [el] of cache.synp) el.setAttribute('opacity','0');
+      for(const [el] of cache.synb) el.removeAttribute('transform');
+      if(cache.moved){gravity(0);cache.g=-1}
+      fgL.removeAttribute('transform');fxL.removeAttribute('transform');
+      cache.still=true;cache.moved=false;
+    }
+    return;
+  }
+  cache.still=false;
+  const t=now/1000;
+  for(const [el,p,ox,oy] of cache.spin) el.setAttribute('transform',`rotate(${(360*((t/p)%1)).toFixed(2)} ${ox} ${oy})`);
+  for(const [el,p,off,mx,op0,ox,oy] of cache.pulse){const fr=((t/p)+off)%1,e=1-(1-fr)*(1-fr);el.setAttribute('transform',sc(1+(mx-1)*e,ox,oy));el.setAttribute('opacity',(op0*(1-fr)).toFixed(3))}
+  let gNow=0;
+  if(S.bh){
+    const born=bhBorn?Math.min(1,(now-bhBorn)/1500):1,grow=1-Math.pow(1-born,3);
+    const f=(1-Math.cos(TAU*((t%BHP)/BHP)))/2;   // rytm pulsu czarnej dziury
+    if(cache.grow) cache.grow.setAttribute('transform',grow<1?sc(grow,CX,CY):'');
+    for(const [el,p,amp,withOp,ox,oy] of cache.breath){el.setAttribute('transform',sc(1+amp*f,ox,oy));if(withOp)el.setAttribute('opacity',(.75+.25*f).toFixed(3))}
+    const g=f*grow;gNow=g;if(Math.abs(g-cache.g)>.01){gravity(g);cache.g=g;cache.moved=true}
+  }else{if(cache.moved){gravity(0);cache.moved=false;cache.g=0}if(fgL.hasAttribute('transform')){fgL.removeAttribute('transform');fxL.removeAttribute('transform')}}
+  for(const [el,A0,dir,off,va,vb] of cache.synp){
+    const fr=((t/1.6)+off)%1,tt=dir>0?fr*0.5:1-fr*0.5,[x,y]=pos(R2,A0+60*tt);
+    el.setAttribute('cx',(x+(va[0]+(vb[0]-va[0])*tt)*gNow).toFixed(1));el.setAttribute('cy',(y+(va[1]+(vb[1]-va[1])*tt)*gNow).toFixed(1));
+    el.setAttribute('opacity',Math.sin(Math.PI*fr).toFixed(3));
+  }
+  for(const [el,v] of cache.synb) el.setAttribute('transform',gNow?`translate(${(v[0]*gNow).toFixed(1)} ${(v[1]*gNow).toFixed(1)})`:'');
+}
+requestAnimationFrame(tick);
+
+// panel wybranego węzła
+function drawPanel(){
+  const id=S.sel;
+  if(!id){panel.innerHTML=`<div class="kind">Start</div><h2>Wybierz klasę</h2><p class="desc">Dotknij jednej z sześciu klas na wewnętrznym kole. Ona stanie się klasą startową i od niej liczy się zasięg na pierścieniu synergii.</p>`;return}
+  const n=N[id],r=rule(id,S.pts);
+  let req;
+  if(!r.ok) req=`<p class="req no">${esc(r.why)}</p>`;
+  else if(r.req&&P(r.req)<r.need) req=`<p class="req no">Wymaga ${r.need} pkt w: ${esc(N[r.req].n)} (masz ${P(r.req)}).</p>`;
+  else if(spent()>=S.pool&&P(id)<MAXP) req=`<p class="req no">Pula wyczerpana.</p>`;
+  else req=`<p class="req ok">${P(id)>=MAXP?'Węzeł wypełniony.':'Dostępny.'}</p>`;
+  const col=n.t==='hyb'?'#E6E6EC':n.c;
+  panel.innerHTML=`<div class="kind">${esc(n.kind)}</div><h2 style="color:${col}">${esc(n.n)}</h2>${req}<p class="desc">${esc(n.d)}</p>
+  <div class="chips">${n.el?`<span class="chip">Żywioł: ${esc(n.el)}</span>`:''}${n.at.map(a=>`<span class="chip">Atrybut: ${esc(a)}</span>`).join('')}</div>
+  <div class="inv"><button class="sq" id="bSub" aria-label="Odejmij punkt" ${canSub(id)?'':'disabled'}>−</button>
+  <div class="pips" style="--c:${col}">${Array.from({length:MAXP},(_,k)=>`<i class="${k<P(id)?'on':''}"></i>`).join('')}</div>
+  <button class="sq" id="bAdd" aria-label="Dodaj punkt" ${(canAdd(id)||(S.start===null&&n.t==='class'))?'':'disabled'}>+</button><span class="px" style="font-size:20px">${P(id)}/${MAXP}</span></div>`;
+  document.getElementById("bSub").onclick=()=>sub(id);document.getElementById("bAdd").onclick=()=>add(id);
+}
+
+// podsumowanie
+// emblemat postaci: ikona klasy startowej, z nałożoną klasą alternatywną albo w oprawie mistrzostwa,
+// a pod nim rząd posiadanych synergii z rezonansami (+) między sąsiednimi
+function emblem(syn){
+  if(S.start===null) return '';
+  const s=S.start,c=CL[s],ids=Object.keys(S.pts).filter(k=>S.pts[k]>0);
+  const alt=ids.find(k=>k[0]==='a'),mast=ids.find(k=>k[0]==='m');
+  let g=`<defs><radialGradient id="embG" cx="50%" cy="40%"><stop offset="0" stop-color="${c.c}" stop-opacity=".35"/><stop offset="1" stop-color="#0b0b16"/></radialGradient></defs>`,cap=esc(c.n);
+  if(alt){const a=N[alt];
+    g+=`<path d="${starPath(70,70)}" fill="#120a14" stroke="${a.c}" stroke-width="3"/>`;
+    g+=`<circle cx="70" cy="70" r="34" fill="url(#embG)" stroke="${c.c}" stroke-width="3"/>`+icon(c.n,70,70,38,c.c);
+    g+=`<circle cx="108" cy="106" r="20" fill="#0b0b16" stroke="${a.c}" stroke-width="2.5"/>`+icon(a.ic,108,106,24,a.c);
+    cap=`${esc(c.n)} <span style="color:${a.c}">→ ${esc(a.n)}</span>`;
+  }else if(mast){const m=N[mast];
+    g+=`<circle cx="70" cy="74" r="52" fill="none" stroke="${c.c}" stroke-width="2" opacity=".6"/>`;
+    g+=`<circle cx="70" cy="74" r="44" fill="url(#embG)" stroke="${c.c}" stroke-width="3.5"/>`+icon(c.n,70,74,46,c.c);
+    g+=`<circle cx="70" cy="20" r="15" fill="#0b0b16" stroke="${c.c}" stroke-width="2"/>`+icon('crown',70,20,20,c.c);
+    cap=`${esc(c.n)} <span style="color:${c.c}">· ${esc(m.n)}</span>`;
+  }else{
+    g+=`<circle cx="70" cy="70" r="44" fill="url(#embG)" stroke="${c.c}" stroke-width="3"/>`+icon(c.n,70,70,46,c.c);
+  }
+  // synergie w kolejności na pierścieniu (z klasy startowej osiągalne są 4 kolejne hybrydy)
+  const ring=[m6(s-2),m6(s-1),s,m6(s+1)].filter(i=>P('h'+i)>0);
+  let row='';
+  ring.forEach(i=>{
+    const h=N['h'+i];
+    row+=`<div class="syn"><svg viewBox="0 0 44 44" aria-hidden="true"><defs><linearGradient id="sg${i}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${h.c2[0]}"/><stop offset="1" stop-color="${h.c2[1]}"/></linearGradient></defs><path d="M22 3L41 22L22 41L3 22Z" fill="${hexA(h.c2[0],.25)}" stroke="url(#sg${i})" stroke-width="2.5"/>${icon('merge',22,22,20,'#E6E6EC')}</svg><span>${esc(h.n)}</span><span style="color:var(--mut)">${S.pts['h'+i]}/${MAXP}</span></div>`;
+  });
+  // bonusy z rezonansu: osobna lista pod ikonami synergii
+  const bon=ring.slice(1).map((i,k)=>syn.find(x=>x.a==='h'+ring[k]&&x.b==='h'+i)).filter(Boolean);
+  const list=bon.map(r=>`<li style="--c:${r.col}"><b>+</b><span><strong>${esc(r.at)} +${String(r.bonus).replace('.',',')}</strong><br><span class="src">${esc(N[r.a].n)} + ${esc(N[r.b].n)}</span></span></li>`).join('');
+  return `<div class="emb"><svg viewBox="0 0 140 140" role="img" aria-label="Emblemat postaci">${g}</svg><div class="cap">${cap}</div>${row?`<div class="kind">Synergie</div><div class="synrow">${row}</div>`:''}${list?`<div class="kind" style="margin-top:4px">Bonusy z rezonansu</div><ul class="bonus">${list}</ul>`:''}</div>`;
+}
+function drawSum(){
+  const left=S.pool-spent(),ids=Object.keys(S.pts).filter(k=>S.pts[k]>0);
+  const tier={alt:4,mast:3,hyb:2,class:1};
+  let dest='Jeszcze nigdzie',dk='';
+  if(ids.length){
+    const alt=ids.find(k=>k[0]==='a'),mast=ids.find(k=>k[0]==='m');
+    if(alt){dest=N[alt].n;dk='Klasa alternatywna'}
+    else if(mast){dest=N[mast].n;dk='Mistrzostwo klasy'}
+    else{const hy=ids.filter(k=>k[0]==='h').sort((a,b)=>S.pts[b]-S.pts[a])[0];
+      if(hy&&S.pts[hy]>=S.th){dest=N[hy].n;dk='Hybryda'}else{dest=N['c'+S.start].n;dk='Klasa startowa'}}
+  }
+  const order=ids.sort((a,b)=>tier[N[a].t]-tier[N[b].t]);
+  const attr={};ids.forEach(k=>{const n=N[k];n.at.forEach(a=>attr[a]=(attr[a]||0)+S.pts[k]/n.at.length)});
+  const syn=synergyPairs();syn.forEach(x=>attr[x.at]=(attr[x.at]||0)+x.bonus);
+  const tot=Object.values(attr).reduce((a,b)=>a+b,0)||1;
+  sum.innerHTML=`<div class="row"><div><div class="kind">Pozostało punktów</div><div class="big px" style="color:${left?'#e8e8f0':'#ff9aa6'}">${left}</div></div><div style="text-align:right"><div class="kind">Wydane</div><div class="px" style="font-size:26px">${spent()} / ${S.pool}</div></div></div>
+  <div class="kind" style="margin-top:14px">Gdzie trafiasz${dk?' · '+esc(dk):''}</div><h2 class="dest">${esc(dest)}</h2>
+  ${emblem(syn)}
+  ${order.length?`<ul class="path">${order.map(k=>`<li><span>${esc(N[k].n)}</span><span>${S.pts[k]}/${MAXP}</span></li>`).join('')}</ul>`:'<p class="empty">Ścieżka pojawi się po wydaniu pierwszego punktu.</p>'}
+  ${order.length?`<div class="kind" style="margin-top:14px">Profil atrybutów</div><div class="bars">${Object.keys(ATTRC).map(a=>`<div class="bar"><span>${a}</span><div><i style="width:${((attr[a]||0)/tot*100).toFixed(0)}%;background:${ATTRC[a]}"></i></div><b>${Math.round((attr[a]||0)/tot*100)}%</b></div>`).join('')}</div>`:''}`;
+}
+function draw(){document.body.classList.toggle('still',S.anim===false);const ab=document.getElementById('anim'),al='Animacje: '+(S.anim===false?'wyłączone':'włączone');ab.classList.toggle('off',S.anim===false);ab.setAttribute('aria-label',al);ab.title=al;ab.setAttribute('aria-pressed',S.anim!==false);pool.textContent=S.pool;th.textContent=S.th;poolM.disabled=S.pool<=Math.max(5,spent());thM.disabled=S.th<=1;thP.disabled=S.th>=MAXP;drawTree();drawPanel();drawSum();save()}
+
+const svg=document.getElementById('svg'),panel=document.getElementById('panel'),sum=document.getElementById('sum');
+const pool=document.getElementById('pool'),th=document.getElementById('th');
+const poolM=document.getElementById('poolM'),poolP=document.getElementById('poolP'),thM=document.getElementById('thM'),thP=document.getElementById('thP');
+svg.addEventListener('click',e=>{if(e.target.closest('[data-core]')){eggClick();return}const g=e.target.closest('g.n');if(!g)return;const id=g.dataset.id;
+  if(S.start===null&&N[id].t==='class'){S.start=N[id].i}S.sel=id;draw()});
+svg.addEventListener('focusin',e=>{const g=e.target.closest('g.n');if(g&&g.matches(':focus-visible')&&S.sel!==g.dataset.id){S.sel=g.dataset.id;draw()}});
+svg.addEventListener('keydown',e=>{const g=e.target.closest('g.n');if(!g)return;if(e.key==='Enter'||e.key===' '){e.preventDefault();g.dispatchEvent(new MouseEvent('click',{bubbles:true}))}if(e.key==='+')add(g.dataset.id);if(e.key==='-')sub(g.dataset.id)});
+poolM.onclick=()=>{S.pool=Math.max(5,spent(),S.pool-1);draw()};
+poolP.onclick=()=>{S.pool=Math.min(60,S.pool+1);draw()};
+// zmiana progu: punkty zostają tylko tam, gdzie nadal spełniają wymagania
+thM.onclick=()=>{S.th=Math.max(1,S.th-1);draw()};
+thP.onclick=()=>{S.th=Math.min(MAXP,S.th+1);let ch=true;while(ch){ch=false;for(const k of Object.keys(S.pts)){if(!met(k,S.pts)){delete S.pts[k];ch=true}}}draw()};
+// ---------- eksport / import ----------
+const $=id=>document.getElementById(id);
+const dlg=$('dlg'),dlgMsg=$('dlgMsg');
+const say=(t,ok)=>{dlgMsg.textContent=t;dlgMsg.className='msg '+(ok?'ok':'no')};
+const exportText=()=>JSON.stringify({format:FMT,v:1,pool:S.pool,th:S.th,start:S.start,pts:S.pts});
+let lastFocus=null;
+function openDlg(mode){
+  lastFocus=document.activeElement;
+  $('dlgT').textContent=mode==='exp'?'Eksport':'Import';
+  $('expPane').style.display=mode==='exp'?'grid':'none';$('impPane').style.display=mode==='imp'?'grid':'none';
+  dlgMsg.textContent='';dlgMsg.className='msg';
+  if(mode==='exp'){$('expTxt').value=exportText();$('shTxt').value=shareLink();
+    $('shNote').textContent=location.protocol==='file:'?'Plik jest otwarty z pamięci urządzenia, więc link zadziała na tym urządzeniu (albo u kogoś, kto ma plik w tym samym miejscu). Żeby wysyłać linki innym, umieść plik na stronie lub serwerze.':'Link otwiera ten build u każdego, kto go dostanie.'}
+  else{$('impTxt').value='';$('impFile').value=''}
+  dlg.hidden=false;(mode==='exp'?$('cpB'):$('impFile')).focus();
+}
+function closeDlg(){dlg.hidden=true;if(lastFocus&&lastFocus.focus)lastFocus.focus()}
+$('expB').onclick=()=>openDlg('exp');
+$('impB').onclick=()=>openDlg('imp');
+$('dlgX').onclick=closeDlg;
+dlg.addEventListener('click',e=>{if(e.target===dlg)closeDlg()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!dlg.hidden)closeDlg()});
+$('cpB').onclick=()=>{const t=$('expTxt').value;
+  const fb=()=>{try{$('expTxt').select();document.execCommand('copy');say('Skopiowano.',true)}catch(e){say('Nie udało się skopiować. Zaznacz tekst i skopiuj ręcznie.',false)}};
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(()=>say('Skopiowano.',true),fb);else fb()};
+$('dlB').onclick=()=>{try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([$('expTxt').value],{type:'application/json'}));a.download='drzewko-klas.json';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);say('Plik zapisany jako drzewko-klas.json.',true)}catch(e){say('Przeglądarka nie pozwoliła zapisać pliku. Użyj przycisku Kopiuj.',false)}};
+// tekst zapisu -> sprawdzony build (rzuca komunikat po polsku); niczego nie zmienia w stanie
+function parseBuildText(txt){
+  if(typeof txt!=='string'||!txt.trim()) throw 'Wybierz plik albo wklej tekst eksportu.';
+  if(txt.length>MAXLEN) throw 'Zapis jest za duży (maks. 20 KB).';
+  let o;try{o=JSON.parse(txt)}catch(e){throw 'To nie jest poprawny zapis (błędny JSON).'}
+  if(!o||typeof o!=='object'||Array.isArray(o)||o.format!==FMT||o.v!==1) throw 'To nie jest zapis z tego symulatora.';
+  return checkBuild(sanitizeBuild(o));
+}
+// sprawdzenie zasad drzewka dla już oczyszczonego buildu
+function checkBuild(b){
+  const old={pool:S.pool,th:S.th,start:S.start,pts:S.pts};
+  S.pool=b.pool;S.th=b.th;S.start=b.start;S.pts=b.pts;
+  const ok=Object.keys(b.pts).every(k=>met(k,b.pts));
+  Object.assign(S,old);
+  if(!ok) throw 'Ten build łamie zasady drzewka (zasięg, próg albo mistrzostwo razem z klasą alternatywną).';
+  return b;
+}
+const applyBuild=b=>{S.pool=b.pool;S.th=b.th;S.start=b.start;S.pts=b.pts;S.sel=null};
+const buildInfo=b=>b.start===null?'pusty build':`${N['c'+b.start].n}, ${Object.values(b.pts).reduce((a,c)=>a+c,0)} pkt`;
+function doImport(txt){
+  let b;try{b=parseBuildText(txt)}catch(err){return say(typeof err==='string'?err:'Nieprawidłowy zapis.',false)}
+  if(shareView) shareView=null,$('shareBar').hidden=true,clearHash();
+  applyBuild(b);draw();say('Wczytano build: '+buildInfo(b)+'.',true);
+}
+// ---------- udostępnianie linkiem: #b=<base64url z zapisu> ----------
+const SHARE_MAX=4000;
+function b64urlEncode(str){const by=new TextEncoder().encode(str);let bin='';for(const x of by)bin+=String.fromCharCode(x);return btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+function b64urlDecode(s){
+  if(s.length>SHARE_MAX||!/^[A-Za-z0-9_-]+$/.test(s)) throw 'Link jest uszkodzony.';
+  const b=s.replace(/-/g,'+').replace(/_/g,'/')+'==='.slice((s.length+3)%4);
+  let bin;try{bin=atob(b)}catch(e){throw 'Link jest uszkodzony.'}
+  const by=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)by[i]=bin.charCodeAt(i);
+  try{return new TextDecoder('utf-8',{fatal:true}).decode(by)}catch(e){throw 'Link jest uszkodzony.'}
+}
+const baseUrl=()=>location.href.split('#')[0];
+// Krótki link: cały build mieści się w 11 bajtach = 15 znaków base64url.
+// Układ bitów: wersja(4) | pula-5 (6) | próg-1 (3) | klasa startowa (3, 7 = brak) | 24 węzły po 3 bity (0–5 pkt).
+const ORDER=['c','m','h','a'].flatMap(t=>[0,1,2,3,4,5].map(i=>t+i));
+const SHORT_LEN=15;
+function bytesToB64url(by){let bin='';for(const x of by)bin+=String.fromCharCode(x);return btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+function encodeShort(){
+  const by=new Uint8Array(11);let pos=0;
+  const put=(v,n)=>{for(let i=n-1;i>=0;i--){if((v>>i)&1)by[pos>>3]|=0x80>>(pos&7);pos++}};
+  put(1,4);put(S.pool-5,6);put(S.th-1,3);put(S.start===null?7:S.start,3);
+  for(const k of ORDER) put(S.pts[k]||0,3);
+  return bytesToB64url(by);
+}
+function decodeShort(code){
+  if(code.length!==SHORT_LEN||!/^[A-Za-z0-9_-]+$/.test(code)) throw 'Link jest uszkodzony.';
+  let bin;try{bin=atob(code.replace(/-/g,'+').replace(/_/g,'/')+'=')}catch(e){throw 'Link jest uszkodzony.'}
+  if(bin.length!==11) throw 'Link jest uszkodzony.';
+  let pos=0;const get=n=>{let v=0;for(let i=0;i<n;i++){v=(v<<1)|((bin.charCodeAt(pos>>3)>>(7-(pos&7)))&1);pos++}return v};
+  if(get(4)!==1) throw 'Link pochodzi z innej wersji symulatora.';
+  const pool=get(6)+5,th=get(3)+1,st=get(3),pts={};
+  if(st===6) throw 'Link jest uszkodzony.';
+  for(const k of ORDER){const v=get(3);if(v>MAXP) throw 'Link jest uszkodzony.';if(v)pts[k]=v}
+  return checkBuild(sanitizeBuild({pool,th,start:st===7?null:st,pts}));
+}
+const shareLink=()=>baseUrl()+'#b='+encodeShort();
+function clearHash(){try{history.replaceState(null,'',baseUrl())}catch(e){try{location.hash=''}catch(_){}}}
+let shareErr='';
+function readShareHash(){
+  const h=location.hash||'';
+  if(!h.startsWith('#b=')) return;
+  const code=h.slice(3);
+  let b;try{b=code.length===SHORT_LEN?decodeShort(code):parseBuildText(b64urlDecode(code))}catch(err){shareErr=typeof err==='string'?err:'Link jest uszkodzony.';clearHash();showShareErr();return}
+  if(!shareView) shareView={pool:S.pool,th:S.th,start:S.start,pts:S.pts,sel:S.sel};
+  applyBuild(b);$('shareBar').hidden=false;$('shKeep').hidden=false;$('shBack').textContent='Wróć do mojego';
+  $('shareBar').firstElementChild.textContent='Oglądasz build z linku ('+buildInfo(b)+'). Twój zapis jest nietknięty.';
+  draw();
+}
+function showShareErr(){const bar=$('shareBar');bar.hidden=false;bar.firstElementChild.textContent='Nie udało się otworzyć linku: '+shareErr;$('shKeep').hidden=true;$('shBack').textContent='Zamknij'}
+$('shKeep').onclick=()=>{shareView=null;$('shareBar').hidden=true;clearHash();draw()};
+$('shBack').onclick=()=>{if(shareView){Object.assign(S,shareView);shareView=null}$('shareBar').hidden=true;$('shKeep').hidden=false;$('shBack').textContent='Wróć do mojego';clearHash();draw()};
+window.addEventListener('hashchange',readShareHash);
+$('cpL').onclick=()=>{const t=$('shTxt').value;
+  const fb=()=>{try{$('shTxt').select();document.execCommand('copy');say('Link skopiowany.',true)}catch(e){say('Nie udało się skopiować. Zaznacz link i skopiuj ręcznie.',false)}};
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(()=>say('Link skopiowany.',true),fb);else fb()};
+$('impGo').onclick=()=>doImport($('impTxt').value);
+$('impFile').onchange=e=>{const f=e.target.files&&e.target.files[0];if(!f)return;
+  if(f.size>MAXLEN){e.target.value='';return say('Plik jest za duży (maks. 20 KB).',false)}
+  const r=new FileReader();r.onerror=()=>say('Nie udało się odczytać pliku.',false);
+  r.onload=()=>{const t=typeof r.result==='string'?r.result:'';$('impTxt').value=t.slice(0,MAXLEN);doImport(t)};
+  r.readAsText(f)};
+document.getElementById('anim').onclick=()=>{S.anim=S.anim===false;draw()};
+document.getElementById('reset').onclick=()=>{S.start=null;S.pts={};S.sel=null;S.bh=false;bhBorn=0;egg.n=0;egg.collapse=false;clearTimeout(egg.t);draw()};
+clean();draw();readShareHash();
+// komety: co losowy czas pojedyncza albo rój kilku, jedna po drugiej w tym samym kierunku
+function spawn(bg,x0,y0,ang,dist,delay){
+  const L=(50+Math.random()*60).toFixed(0),hr=(1.3+Math.random()*1.3).toFixed(1),rad=ang*Math.PI/180;
+  const x1=x0+Math.cos(rad)*dist,y1=y0+Math.sin(rad)*dist,a=ang.toFixed(0);
+  const g=document.createElementNS(NS,'g');
+  g.innerHTML=`<line x1="-${L}" y1="0" x2="0" y2="0" stroke="url(#cometG)" stroke-width="${(hr*1.1).toFixed(1)}" stroke-linecap="round"/><circle r="${(hr*2.6).toFixed(1)}" fill="#cfe4ff" opacity=".25"/><circle r="${hr}" fill="#fff"/>`;
+  bg.appendChild(g);
+  addFX(g,delay,1100+Math.random()*900,p=>{const e=p*p;
+    g.setAttribute('transform',`translate(${(x0+(x1-x0)*e).toFixed(1)} ${(y0+(y1-y0)*e).toFixed(1)}) rotate(${a})`);
+    g.setAttribute('opacity',(p<.2?p/.2:p>.7?(1-p)/.3:1).toFixed(3))});
+}
+function comet(){
+  setTimeout(comet,3500+Math.random()*7500);
+  const bg=document.getElementById('bgL');
+  if(!bg||S.anim===false||document.hidden||!treeVisible) return;
+  const x0=-200+Math.random()*1400,y0=-80+Math.random()*1150,ang=Math.random()*360,dist=260+Math.random()*320;
+  const n=Math.random()<.4?2+Math.floor(Math.random()*4):1;   // 40% szans na rój 2–5 komet
+  const rad=ang*Math.PI/180,px=-Math.sin(rad),py=Math.cos(rad);
+  let delay=0;
+  for(let k=0;k<n;k++){
+    const side=k?(Math.random()*2-1)*45:0,back=k?-Math.random()*40:0;
+    spawn(bg,x0+px*side+Math.cos(rad)*back,y0+py*side+Math.sin(rad)*back,ang+(k?(Math.random()*6-3):0),dist*(0.85+Math.random()*.3),delay);
+    delay+=150+Math.random()*350;
+  }
+}
+setTimeout(comet,1500);
+// po czarnej dziurze: w tle pojawiają się konstelacje
+function constellation(){
+  setTimeout(constellation,5000+Math.random()*6000);drawConst()}
+function drawConst(){
+  const bg=document.getElementById('bgL');
+  if(!S.bh||!bg||S.anim===false||document.hidden||!treeVisible) return;
+  const k=4+Math.floor(Math.random()*4);let x=-150+Math.random()*1300,y=-50+Math.random()*1100,ang=Math.random()*360;const pts=[[x,y]];
+  for(let i=1;i<k;i++){ang+=Math.random()*120-60;const st=45+Math.random()*55;x+=Math.cos(ang*Math.PI/180)*st;y+=Math.sin(ang*Math.PI/180)*st;pts.push([x,y])}
+  if(Math.random()<.4&&k>4){const j=1+Math.floor(Math.random()*(k-2));pts.push(pts[j])}   // czasem gałąź wraca do wcześniejszej gwiazdy
+  const g=document.createElementNS(NS,'g');
+  const pl=pts.map(p=>p[0].toFixed(0)+','+p[1].toFixed(0)).join(' ');
+  g.innerHTML=`<polyline points="${pl}" pathLength="1" fill="none" stroke="#bcd3ff" stroke-width="1.2" stroke-opacity=".45" stroke-dasharray="1" stroke-dashoffset="1"/>`+pts.slice(0,k).map(p=>`<circle cx="${p[0].toFixed(0)}" cy="${p[1].toFixed(0)}" r="7" fill="#cfe0ff" opacity=".15"/><circle cx="${p[0].toFixed(0)}" cy="${p[1].toFixed(0)}" r="${(2+Math.random()*1.4).toFixed(1)}" fill="#fff"/>`).join('');
+  bg.appendChild(g);
+  const pl2=g.firstElementChild,dur=8000+Math.random()*3000;
+  addFX(g,0,dur,p=>{const ms=p*dur,dp=Math.min(1,Math.max(0,(ms-600)/2200));
+    g.setAttribute('opacity',(p<.15?p/.15:p>.75?(1-p)/.25:1).toFixed(3));
+    pl2.setAttribute('stroke-dashoffset',(Math.pow(1-dp,2)).toFixed(3))});
+}
+setTimeout(constellation,2500);
+// ---------- przybliżanie i przesuwanie drzewka (tło z gwiazdami stoi w miejscu) ----------
+const VB=[-220,-90,1440,1180],Z={z:1,cx:VB[0]+VB[2]/2,cy:VB[1]+VB[3]/2};
+function applyZoom(){
+  Z.z=Math.min(4,Math.max(1,Z.z));
+  const w=VB[2]/Z.z,h=VB[3]/Z.z;
+  Z.cx=Math.min(VB[0]+VB[2]-w/2,Math.max(VB[0]+w/2,Z.cx));Z.cy=Math.min(VB[1]+VB[3]-h/2,Math.max(VB[1]+h/2,Z.cy));
+  svg.setAttribute('viewBox',`${(Z.cx-w/2).toFixed(1)} ${(Z.cy-h/2).toFixed(1)} ${w.toFixed(1)} ${h.toFixed(1)}`);
+  svg.classList.toggle('zoomed',Z.z>1.01);
+  document.getElementById('zOut').disabled=Z.z<=1.01;document.getElementById('zFit').disabled=Z.z<=1.01;document.getElementById('zIn').disabled=Z.z>=3.99;
+}
+// punkt ekranu -> współrzędne drzewka
+const toSvg=(clX,clY)=>{const r=svg.getBoundingClientRect(),w=VB[2]/Z.z,h=VB[3]/Z.z;return [Z.cx-w/2+(clX-r.left)/r.width*w,Z.cy-h/2+(clY-r.top)/r.height*h]};
+function zoomAt(nz,clX,clY){const [px,py]=toSvg(clX,clY),r=svg.getBoundingClientRect();Z.z=Math.min(4,Math.max(1,nz));const w=VB[2]/Z.z,h=VB[3]/Z.z;
+  Z.cx=px-((clX-r.left)/r.width-.5)*w;Z.cy=py-((clY-r.top)/r.height-.5)*h;applyZoom()}
+const centerOf=()=>{const r=svg.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]};
+document.getElementById('zIn').onclick=()=>zoomAt(Z.z*1.5,...centerOf());
+document.getElementById('zOut').onclick=()=>zoomAt(Z.z/1.5,...centerOf());
+document.getElementById('zFit').onclick=()=>{Z.z=1;applyZoom()};
+const ptr=new Map();let pinch=null,drag=null,moved=false;
+svg.addEventListener('pointerdown',e=>{ptr.set(e.pointerId,[e.clientX,e.clientY]);moved=false;
+  if(ptr.size===2){const [a,b]=[...ptr.values()];pinch={d:Math.hypot(a[0]-b[0],a[1]-b[1]),z:Z.z,p:toSvg((a[0]+b[0])/2,(a[1]+b[1])/2)};drag=null}
+  else if(ptr.size===1&&Z.z>1.01){drag={x:e.clientX,y:e.clientY,cx:Z.cx,cy:Z.cy}}});
+svg.addEventListener('pointermove',e=>{if(!ptr.has(e.pointerId))return;ptr.set(e.pointerId,[e.clientX,e.clientY]);
+  if(pinch&&ptr.size===2){const [a,b]=[...ptr.values()],mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2,r=svg.getBoundingClientRect();
+    Z.z=Math.min(4,Math.max(1,pinch.z*Math.hypot(a[0]-b[0],a[1]-b[1])/pinch.d));const w=VB[2]/Z.z,h=VB[3]/Z.z;
+    Z.cx=pinch.p[0]-((mx-r.left)/r.width-.5)*w;Z.cy=pinch.p[1]-((my-r.top)/r.height-.5)*h;applyZoom();moved=true;return}
+  if(drag){const r=svg.getBoundingClientRect(),dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+    if(!moved&&Math.hypot(dx,dy)<6)return;
+    if(!moved)svg.setPointerCapture(e.pointerId);
+    moved=true;Z.cx=drag.cx-dx/r.width*VB[2]/Z.z;Z.cy=drag.cy-dy/r.height*VB[3]/Z.z;applyZoom()}});
+const ptrEnd=e=>{ptr.delete(e.pointerId);if(ptr.size<2)pinch=null;if(!ptr.size)drag=null};
+svg.addEventListener('pointerup',ptrEnd);svg.addEventListener('pointercancel',ptrEnd);
+// po przesunięciu/przybliżeniu nie traktujemy puszczenia palca jako kliknięcia w węzeł
+svg.addEventListener('click',e=>{if(moved){e.stopImmediatePropagation();e.preventDefault();moved=false}},true);
+// myszka: kółko z Ctrl (oraz gest szczypania na touchpadzie) przybliża w miejscu kursora
+svg.addEventListener('wheel',e=>{if(!e.ctrlKey&&!e.metaKey)return;e.preventDefault();zoomAt(Z.z*Math.exp(-e.deltaY*0.002),e.clientX,e.clientY)},{passive:false});
+applyZoom();
+}
+
+// ---------- PC: dopasuj szerokość układu tak, aby drzewko mieściło się w wysokości okna ----------
+function fitH(){const t=document.querySelector('.tree');if(!t)return;if(innerWidth<861){document.documentElement.style.removeProperty('--hx');return}
+  for(let i=0;i<3;i++){const top=t.getBoundingClientRect().top+scrollY,v=Math.round(top+18)+'px';if(document.documentElement.style.getPropertyValue('--hx')===v)break;document.documentElement.style.setProperty('--hx',v)}}
+let fitT=0;addEventListener('resize',()=>{cancelAnimationFrame(fitT);fitT=requestAnimationFrame(fitH)});fitH();
+</script>
+</body>
+<!--
+Mac's Minecraft font – licencja:
+Copyright (c) 2024, macimas (https://macimas.github.io)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://openfontlicense.org
+ 
+
+-———————————————————————
+
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-———————————————————————
+
+ 
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide development of collaborative font projects, to support the font creation efforts of academic and linguistic communities, and to provide a free and open framework in which fonts may be shared and improved in partnership with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and redistributed freely as long as they are not sold by themselves. The fonts, including any derivative works, can be bundled, embedded, redistributed and/or sold with any software provided that any reserved names are not used by derivative works. The fonts and derivatives, however, cannot be released under any other type of license. The requirement for fonts to remain under this license does not apply to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+“Font Software” refers to the set of files released by the Copyright Holder(s) under this license and clearly marked as such. This may include source files, build scripts and documentation.
+
+“Reserved Font Name” refers to any names specified as such after the copyright statement(s).
+
+“Original Version” refers to the collection of Font Software components as distributed by the Copyright Holder(s).
+
+“Modified Version” refers to any derivative made by adding to, deleting, or substituting – in part or in whole – any of the components of the Original Version, by changing formats or by porting the Font Software to a new environment.
+
+“Author” refers to any designer, engineer, programmer, technical writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining a copy of the Font Software, to use, study, copy, merge, embed, modify, redistribute, and sell modified and unmodified copies of the Font Software, subject to the following conditions:
+
+Neither the Font Software nor any of its individual components, in Original or Modified Versions, may be sold by itself.
+
+Original or Modified Versions of the Font Software may be bundled, redistributed and/or sold with any software, provided that each copy contains the above copyright notice and this license. These can be included either as stand-alone text files, human-readable headers or in the appropriate machine-readable metadata fields within text or binary files as long as those fields can be easily viewed by the user.
+
+No Modified Version of the Font Software may use the Reserved Font Name(s) unless explicit written permission is granted by the corresponding Copyright Holder. This restriction only applies to the primary font name as presented to the users.
+
+The name(s) of the Copyright Holder(s) or the Author(s) of the Font Software shall not be used to promote, endorse or advertise any Modified Version, except to acknowledge the contribution(s) of the Copyright Holder(s) and the Author(s) or with their explicit written permission.
+
+The Font Software, modified or unmodified, in part or in whole, must be distributed entirely under this license, and must not be distributed under any other license. The requirement for fonts to remain under this license does not apply to any document created using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM OTHER DEALINGS IN THE FONT SOFTWARE.
+-->
+</html>
