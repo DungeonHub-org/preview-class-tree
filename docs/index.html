@@ -207,7 +207,7 @@ h1{margin:0;font-size:clamp(28px,5.5vw,48px);line-height:1.15}
 // Class tree simulator – a single offline HTML file (no server, no network).
 // UI text is Polish; code, comments and data formats are English.
 {
-const APP_VERSION='0.1.17';   // pre-release   // shown in the UI and written into exported builds
+const APP_VERSION='0.1.18';   // pre-release   // shown in the UI and written into exported builds
 const MAX_POINTS=5;          // synergies (and the threshold scale)
 const MAX_CLASS_POINTS=6;    // classes, masteries and alternative classes (they also hold an ultimate and its upgrade)
 const MASTERY_REQ=5;         // points in the start class needed to open its mastery
@@ -994,7 +994,7 @@ function doImport(txt){
   if(shareView) shareView=null,$('shareBar').hidden=true,clearHash();
   applyBuild(b);draw();say('Wczytano build: '+buildInfo(b)+'.',true);
 }
-// ---------- share links: #b=<base64url code> ----------
+// ---------- share links: #s=<base62 code> (v5), older #b=<base64url code> still read ----------
 const SHARE_MAX=4000;
 function b64urlEncode(str){const by=new TextEncoder().encode(str);let bin='';for(const x of by)bin+=String.fromCharCode(x);return btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
 function b64urlDecode(s){
@@ -1015,15 +1015,8 @@ const ORDER_BR=['c','h'].flatMap(t=>[0,1,2,3,4,5].map(i=>t+i)),ORDER_PT=['m','a'
 const SHORT_LEN2=22;
 // Short link v3, read only (27 characters, 20 bytes): version(4) | pool-5 (6) | threshold-1 (3) | start (3) | 24 nodes × 6-bit slot mask (c, h, m, a).
 const ORDER_ALL=['c','h','m','a'].flatMap(t=>[0,1,2,3,4,5].map(i=>t+i)),SHORT_LEN3=27;
-// Short link v4 (36 characters, 27 bytes): version(4) | pool-5 (6) | threshold-1 (3) | start (3) | per node a slot mask: 6 bits for synergies, 9 bits (slots + ultimate + 2 upgrades) for the rest.
+// Short link v4, read only (36 characters, 27 bytes): version(4) | pool-5 (6) | threshold-1 (3) | start (3) | per node a slot mask: 6 bits for synergies, 9 bits (slots + ultimate + 2 upgrades) for the rest.
 const SHORT_LEN4=36,maskBits=k=>k[0]==='h'?6:9;
-function encodeShort(){
-  const by=new Uint8Array(27);let pos=0;
-  const put=(v,n)=>{for(let i=n-1;i>=0;i--){if((v>>i)&1)by[pos>>3]|=0x80>>(pos&7);pos++}};
-  put(4,4);put(state.pool-5,6);put(state.th-1,3);put(state.start===null?7:state.start,3);
-  for(const k of ORDER_ALL) put(state.sk[k]||0,maskBits(k));
-  return bytesToB64url(by);
-}
 function decodeShort4(code){
   if(code.length!==SHORT_LEN4||!/^[A-Za-z0-9_-]+$/.test(code)) throw 'Link jest uszkodzony.';
   let bin;try{bin=atob(code.replace(/-/g,'+').replace(/_/g,'/'))}catch(e){throw 'Link jest uszkodzony.'}
@@ -1069,14 +1062,62 @@ function decodeShort(code){
   for(const k of ORDER){const v=get(3);if(v>MAX_POINTS) throw 'Link jest uszkodzony.';if(v)pts[k]=v}
   return checkBuild(sanitizeBuild({pool,th,start:st===7?null:st,pts}));
 }
-const shareLink=()=>baseUrl()+'#b='+encodeShort();
+// Short link v5 (base62: 0-9 A-Z a-z, #s=<code>, usually 8-12 characters, at most ~17).
+// The build is one big number in a mixed radix and only valid states are counted:
+//   version (radix 4) | default pool and threshold? (2) [pool-5 (56), threshold-1 (5)] | start class (7, 6 = none)
+//   then only the nodes reachable from the start class, in a fixed order:
+//   class and mastery: present? (2) + state (255); 4 synergies: present? (2) + slot mask (63);
+//   alternative classes only when the mastery is empty: which one (5, 0 = none) + state (255).
+//   Node state = regular slot mask (64) x ultimate (none, ultimate, + upgrade A, + upgrade B), 0 = empty.
+// The decoder reads the digits in the same order and rejects leftovers, then runs the usual validation.
+const B62='0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz',SHORT5_VER=1,SHORT5_MAX=24;
+const ULT_STATES=[0,1<<ULT,(1<<ULT)|(1<<UPA),(1<<ULT)|(1<<UPB)];
+function reachOrder(s){
+  const hy=[0,5,1,4].map(d=>'h'+m6(s+d));
+  return {cls:'c'+s,mast:'m'+s,hy,alts:['a0','a1','a2','a3','a4','a5'].filter(k=>hy.includes(NODES[k].hy))};
+}
+const classState=m=>{const u=ULT_STATES.indexOf(m&~REG);if(u<0)throw 'Nieprawidłowy wybór umiejętności w węźle.';return u*64+(m&REG)};
+const stateMask=v=>ULT_STATES[v>>6]|(v&REG);
+function encodeShort5(){
+  const d=[];const put=(v,r)=>d.push([v,r]);
+  put(SHORT5_VER,4);
+  const dflt=state.pool===DEFAULT_POOL&&state.th===3;put(dflt?1:0,2);
+  if(!dflt){put(state.pool-5,56);put(state.th-1,5)}
+  put(state.start===null?6:state.start,7);
+  if(state.start!==null){
+    const o=reachOrder(state.start),m=k=>state.sk[k]||0;
+    for(const k of [o.cls,o.mast]){const v=classState(m(k));put(v?1:0,2);if(v)put(v-1,255)}
+    for(const k of o.hy){put(m(k)?1:0,2);if(m(k))put(m(k)-1,63)}
+    if(!m(o.mast)){const ai=o.alts.findIndex(k=>m(k));put(ai+1,o.alts.length+1);if(ai>=0)put(classState(m(o.alts[ai]))-1,255)}
+  }
+  let n=0n;for(let i=d.length-1;i>=0;i--) n=n*BigInt(d[i][1])+BigInt(d[i][0]);
+  let out='';do{out=B62[Number(n%62n)]+out;n/=62n}while(n>0n);
+  return out;
+}
+function decodeShort5(code){
+  if(!code||code.length>SHORT5_MAX||!/^[0-9A-Za-z]+$/.test(code)) throw 'Link jest uszkodzony.';
+  let n=0n;for(const ch of code) n=n*62n+BigInt(B62.indexOf(ch));
+  const get=r=>{const v=Number(n%BigInt(r));n/=BigInt(r);return v};
+  if(get(4)!==SHORT5_VER) throw 'Link pochodzi z innej wersji symulatora.';
+  let pool=DEFAULT_POOL,th=3;if(!get(2)){pool=get(56)+5;th=get(5)+1}
+  const st=get(7),start=st===6?null:st,sk={};
+  if(start!==null){
+    const o=reachOrder(start);
+    for(const k of [o.cls,o.mast]) if(get(2)) sk[k]=stateMask(get(255)+1);
+    for(const k of o.hy) if(get(2)) sk[k]=get(63)+1;
+    if(!sk[o.mast]){const ai=get(o.alts.length+1);if(ai) sk[o.alts[ai-1]]=stateMask(get(255)+1)}
+  }
+  if(n!==0n) throw 'Link jest uszkodzony.';
+  return checkBuild(sanitizeBuild({pool,th,start,pts:{},sk}));
+}
+const shareLink=()=>baseUrl()+'#s='+encodeShort5();
 function clearHash(){try{history.replaceState(null,'',baseUrl())}catch(e){try{location.hash=''}catch(_){}}}
 let shareErr='';
 function readShareHash(){
   const h=location.hash||'';
-  if(!h.startsWith('#b=')) return;
+  if(!h.startsWith('#b=')&&!h.startsWith('#s=')) return;
   const code=h.slice(3);
-  let b;try{b=code.length===SHORT_LEN4?decodeShort4(code):code.length===SHORT_LEN3?decodeShort3(code):code.length===SHORT_LEN2?decodeShort2(code):code.length===SHORT_LEN?decodeShort(code):parseBuildText(b64urlDecode(code))}catch(err){shareErr=typeof err==='string'?err:'Link jest uszkodzony.';clearHash();showShareErr();return}
+  let b;try{b=h[1]==='s'?decodeShort5(code):code.length===SHORT_LEN4?decodeShort4(code):code.length===SHORT_LEN3?decodeShort3(code):code.length===SHORT_LEN2?decodeShort2(code):code.length===SHORT_LEN?decodeShort(code):parseBuildText(b64urlDecode(code))}catch(err){shareErr=typeof err==='string'?err:'Link jest uszkodzony.';clearHash();showShareErr();return}
   if(!shareView) shareView={pool:state.pool,th:state.th,start:state.start,pts:state.pts,sk:state.sk,sel:state.sel};
   applyBuild(b);$('shareBar').hidden=false;$('shKeep').hidden=false;$('shBack').textContent='Wróć do mojego';
   $('shareBar').firstElementChild.textContent='Oglądasz build z linku ('+buildInfo(b)+'). Twój zapis jest nietknięty.';
