@@ -86,7 +86,7 @@ h1{margin:0;font-size:clamp(28px,5.5vw,48px);line-height:1.15}
 #svg.zoomed{touch-action:none;cursor:grab}
 #svg:focus,#svg:focus-visible{outline:none}
 .tree>svg{position:absolute;inset:0;width:100%;height:100%;touch-action:manipulation;transform:translateZ(0);backface-visibility:hidden}
-#bgsvg{pointer-events:none}
+#bgsvg,#fxsvg{pointer-events:none}.tree>canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .tree svg g.n{cursor:pointer}
 .lab{font-family:"MC",ui-monospace,monospace;font-size:18px;font-weight:400;fill:#e8e8f0;paint-order:stroke;stroke:#07070f;stroke-width:6px}
 .lab.dim{fill:#6c6c85}
@@ -109,7 +109,7 @@ h1{margin:0;font-size:clamp(28px,5.5vw,48px);line-height:1.15}
 <button class="zb ib" id="impB" aria-label="Import" title="Import"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15v5h16v-5"/><path d="M12 4v12M7 11l5 5 5-5"/></svg></button>
 <button class="zb ib" id="shB" aria-label="Udostępnij linkiem" title="Udostępnij linkiem"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button><button class="zb ib rs" id="reset" aria-label="Od nowa" title="Od nowa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.4 14.5A8 8 0 1 1 17.7 6.3"/><path d="M19 3v5h-5"/></svg></button>
 </div><div class="zoom"><button class="zb" id="zIn" aria-label="Przybliż" title="Przybliż">+</button><button class="zb" id="zOut" aria-label="Oddal" title="Oddal">−</button><button class="zb ib" id="zFit" aria-label="Pokaż całość" title="Pokaż całość"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button></div></div>
-<div class="tree"><div class="ptsleft" id="ptsLeft" aria-live="polite"></div><svg id="bgsvg" viewBox="-220 -200 1440 1290" aria-hidden="true"></svg><svg id="svg" viewBox="-220 -200 1440 1290" role="group" aria-label="Drzewko klas"></svg>
+<div class="tree"><div class="ptsleft" id="ptsLeft" aria-live="polite"></div><svg id="bgsvg" viewBox="-220 -200 1440 1290" aria-hidden="true"></svg><canvas id="plcv" aria-hidden="true"></canvas><svg id="fxsvg" viewBox="-220 -200 1440 1290" aria-hidden="true"></svg><svg id="svg" viewBox="-220 -200 1440 1290" role="group" aria-label="Drzewko klas"></svg>
 </div>
 </div>
 
@@ -207,7 +207,7 @@ h1{margin:0;font-size:clamp(28px,5.5vw,48px);line-height:1.15}
 // Class tree simulator – a single offline HTML file (no server, no network).
 // UI text is Polish; code, comments and data formats are English.
 {
-const APP_VERSION='0.1.16';   // pre-release   // shown in the UI and written into exported builds
+const APP_VERSION='0.1.17';   // pre-release   // shown in the UI and written into exported builds
 const MAX_POINTS=5;          // synergies (and the threshold scale)
 const MAX_CLASS_POINTS=6;    // classes, masteries and alternative classes (they also hold an ultimate and its upgrade)
 const MASTERY_REQ=5;         // points in the start class needed to open its mastery
@@ -629,7 +629,7 @@ function buildOnce(){
   let defs='<defs><filter id="trailBlur" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="2.6"/></filter>';   // soft blur for the square swirl, same feel as the canvas-blurred round wave
   defs+='<radialGradient id="bhGlow"><stop offset=".3" stop-color="#ff9a4d" stop-opacity=".45"/><stop offset=".6" stop-color="#7a4dff" stop-opacity=".25"/><stop offset="1" stop-color="#7a4dff" stop-opacity="0"/></radialGradient><radialGradient id="chargeG"><stop offset="0" stop-color="#ffe7a3" stop-opacity=".9"/><stop offset="1" stop-color="#ffe7a3" stop-opacity="0"/></radialGradient>';
   for(let i=0;i<6;i++){const h=NODES['h'+i];defs+=`<linearGradient id="gr${i}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${h.c2[0]}"/><stop offset="1" stop-color="${h.c2[1]}"/></linearGradient>`}
-  document.getElementById('bgsvg').innerHTML='<defs><linearGradient id="cometG" gradientUnits="userSpaceOnUse" x1="-110" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".85"/></linearGradient></defs><g id="bgL">'+starsBg+'<g id="plL"></g></g>';
+  document.getElementById('fxsvg').innerHTML='<defs><linearGradient id="cometG" gradientUnits="userSpaceOnUse" x1="-110" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".85"/></linearGradient></defs><g id="cmL"></g>';document.getElementById('bgsvg').innerHTML='<g id="bgL">'+starsBg+'<g id="plL"></g></g>';
   svg.innerHTML=defs+'</defs><g id="fgL"><g id="linesL"></g><g id="effL"></g><g id="coreL"></g><g id="nodesL"></g><g id="labelsL" style="pointer-events:none"></g><g id="badgeL" style="pointer-events:none"></g><g id="brL"></g></g><g id="fxL" style="pointer-events:none"></g>';
   fgL=svg.querySelector('#fgL');fxL=svg.querySelector('#fxL');linesL=svg.querySelector('#linesL');coreL=svg.querySelector('#coreL');effL=svg.querySelector('#effL');nodesL=svg.querySelector('#nodesL');labelsL=svg.querySelector('#labelsL');badgeL=svg.querySelector('#badgeL');brL=svg.querySelector('#brL');
   // lines: created once
@@ -1148,7 +1148,7 @@ function spawnBent(bg,th,b,v0,delay){
 }
 function comet(){
   setTimeout(comet,3500+Math.random()*7500);
-  const bg=document.getElementById('bgL');
+  const bg=document.getElementById('cmL');   // comets fly in front of the drifting planets
   if(!bg||state.anim===false||document.hidden||!treeVisible) return;
   if(state.bh){   // with a black hole every comet (or shower) is bent by its gravity: some fall in, the rest fly past
     const n=Math.random()<.4?2+Math.floor(Math.random()*3):1,th=Math.random()*TAU,side=Math.random()<.5?-1:1,b0=420*Math.pow(Math.random(),1.3),v0=360+Math.random()*50;let delay=0;
@@ -1167,20 +1167,68 @@ function comet(){
 setTimeout(comet,1500);
 // ---------- drifting planets: rare, slow, behind comets and in front of the star field ----------
 // Each kind is painted once on a canvas (blurred gas cloud, glow flare, body) and reused as an image.
+// Each body is a real rotating sphere: an equirectangular surface map is projected onto a ball every frame
+// (orthographic view, tilted axis, fixed light), so features cross the disc the way they do on a real planet:
+// fast through the middle, squeezed near the limb, along latitude lines that follow the tilt of the axis.
+// psi: tilt of the axis on screen (rad), lat0: how far the north pole leans towards us (rad),
+// spin: seconds per turn, dir: 1 = prograde (surface moves left to right), diff: equator turns faster (+) or slower (−)
 const PLANETS={
-  jupiter:{r:44,glow:'#ffd9a0',gr:2.1,ga:.15,cloud:['#c98a4b','#8a6bd1','#d8b98a'],spin:26},
-  saturn:{r:32,glow:'#ffe7b0',gr:2.2,ga:.13,cloud:['#d9c27a','#7fb0d8','#c9a06a'],spin:30},
-  neptune:{r:30,glow:'#7fb4ff',gr:2.2,ga:.16,cloud:['#3a6fd8','#5fa8ff','#6a5ad0'],spin:22},
-  pluto:{r:14,glow:'#dfe9ff',gr:2.4,ga:.15,cloud:['#8fa8d8','#b8a0d0'],spin:40},
-  reddwarf:{r:24,glow:'#ff5a3a',gr:3,ga:.36,cloud:['#ff4d2e','#b0306a','#ff8a4a'],star:true},
-  sun:{r:40,glow:'#ffc24d',gr:3.1,ga:.4,cloud:['#ffb03a','#ff6a2a','#ffe08a'],star:true}};
-const PCACHE={};
+  jupiter:{r:44,glow:'#ffd9a0',gr:2.1,ga:.15,cloud:['#c98a4b','#8a6bd1','#d8b98a'],psi:-.05,lat0:.05,spin:24,dir:1,diff:.03},
+  saturn:{r:32,glow:'#ffe7b0',gr:2.2,ga:.13,cloud:['#d9c27a','#7fb0d8','#c9a06a'],psi:-.38,lat0:.263,spin:26,dir:1,diff:.04},
+  neptune:{r:30,glow:'#7fb4ff',gr:2.2,ga:.16,cloud:['#3a6fd8','#5fa8ff','#6a5ad0'],psi:.45,lat0:-.25,spin:30,dir:1,diff:-.06},
+  pluto:{r:14,glow:'#dfe9ff',gr:2.4,ga:.15,cloud:['#8fa8d8','#b8a0d0'],psi:1.15,lat0:.35,spin:42,dir:-1,diff:0},
+  reddwarf:{r:24,glow:'#ff5a3a',gr:3,ga:.36,cloud:['#ff4d2e','#b0306a','#ff8a4a'],star:true,psi:-.3,lat0:.2,spin:32,dir:1,diff:.1},
+  sun:{r:40,glow:'#ffc24d',gr:3.1,ga:.4,cloud:['#ffb03a','#ff6a2a','#ffe08a'],star:true,psi:.12,lat0:.12,spin:48,dir:1,diff:.15}};
+const PCACHE={},TEX_W=512,TEX_H=256;
 function seeded(n){let x=n*9301+49297;return()=>((x=(x*9301+49297)%233280)/233280)}
 const rgbaH=(h,a)=>{const v=parseInt(h.slice(1),16);return `rgba(${v>>16},${(v>>8)&255},${v&255},${a})`};
-// paint one layer on a canvas (w × h tree units at 3× resolution) and return it as an image URL
-function layer(w,h,paint){const k=3,cv=document.createElement('canvas');cv.width=Math.ceil(w*k);cv.height=Math.ceil(h*k);const g=cv.getContext('2d');g.scale(k,k);paint(g,typeof g.filter==='string');return cv.toDataURL('image/png')}
-// Each body is built from separate layers so it can move: the gas cloud turns and breathes, the glow pulses,
-// planet surfaces scroll behind a round mask (the planet appears to rotate), star surfaces and coronas turn.
+// paint one layer on a canvas (w × h tree units at 3× resolution)
+function layer(w,h,paint){const k=3,cv=document.createElement('canvas');cv.width=Math.ceil(w*k);cv.height=Math.ceil(h*k);const g=cv.getContext('2d');g.scale(k,k);paint(g,typeof g.filter==='string');return cv}
+// surface map: x = longitude (wraps), y = latitude from +90° (top) to −90°; returns raw RGBA pixels
+function surfaceMap(kind,rnd){
+  const W=TEX_W,H=TEX_H,cv=document.createElement('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d'),blur=typeof g.filter==='string';
+  const Y=lat=>(90-lat)/180*H,X=lon=>lon/360*W;
+  const wrap=f=>{for(const o of [-W,0,W]){g.save();g.translate(o,0);f();g.restore()}};   // draw across the seam so the map loops
+  const ell=(lon,lat,rx,ry,col,rot=0)=>wrap(()=>{g.fillStyle=col;g.beginPath();g.ellipse(X(lon),Y(lat),rx,ry,rot,0,Math.PI*2);g.fill()});
+  // latitude bands with wavy borders (whole numbers of waves, so the seam stays invisible)
+  const bands=(list,amp)=>{const edge=list.map((b,i)=>{const k=3+Math.floor(rnd()*6),ph=rnd()*6.28;return x=>Y(b[0])+(i?Math.sin(x/W*6.2832*k+ph)*amp:0)});
+    list.forEach((b,i)=>{g.fillStyle=b[2];g.beginPath();for(let x=0;x<=W;x+=4)g.lineTo(x,edge[i](x));
+      for(let x=W;x>=0;x-=4)g.lineTo(x,i+1<list.length?edge[i+1](x)+1:H+1);g.fill()})};
+  const soft=px=>{if(!blur)return;const t=document.createElement('canvas');t.width=W*3;t.height=H;const tg=t.getContext('2d');for(let i=0;i<3;i++)tg.drawImage(cv,i*W,0);
+    g.clearRect(0,0,W,H);g.filter=`blur(${px}px)`;g.drawImage(t,-W,0);g.filter='none'};
+  if(kind==='jupiter'){
+    bands([[90,0,'#a89478'],[45,0,'#d2bc98'],[32,0,'#b58660'],[24,0,'#e6d5b5'],[18,0,'#a8693f'],[7,0,'#efe2c4'],[-7,0,'#a86d45'],[-20,0,'#e9d8b6'],[-28,0,'#bd9068'],[-34,0,'#d0b894'],[-45,0,'#a28e74']],2.2);
+    soft(1.6);
+    for(let i=0;i<14;i++)ell(rnd()*360,(rnd()<.5?8:-8)+(rnd()-.5)*3,6+rnd()*10,1.6+rnd()*1.2,`rgba(${rnd()<.5?'245,235,215':'120,80,60'},${.35+rnd()*.3})`,(rnd()-.5)*.4);   // festoons and wisps at the belt edges
+    for(let i=0;i<5;i++)ell(rnd()*360,-31+rnd()*2,4,2.6,'rgba(246,240,226,.8)');   // white ovals
+    ell(125,-22,30,11,'rgba(236,214,186,.75)');ell(125,-22,25,8.5,'rgba(186,92,58,.95)');ell(125,-22,15,5,'rgba(206,112,72,.8)');   // Great Red Spot
+  }else if(kind==='saturn'){
+    bands([[90,0,'#a9a88c'],[72,0,'#c9b78a'],[45,0,'#e0cd9c'],[30,0,'#cdb27a'],[18,0,'#ecdcae'],[-18,0,'#cfb47c'],[-30,0,'#e0cd9c'],[-45,0,'#c3ae80']],1.4);
+    soft(2.2);
+    for(let i=0;i<6;i++)ell(rnd()*360,40+rnd()*8,8+rnd()*8,1.4,'rgba(245,235,205,.35)');
+  }else if(kind==='neptune'){
+    bands([[90,0,'#2f58bc'],[60,0,'#3360c4'],[35,0,'#4a7fe2'],[-15,0,'#3d70da'],[-30,0,'#4c84e6'],[-60,0,'#3765cc']],1.8);
+    soft(2.4);
+    ell(200,-20,22,9,'rgba(20,32,100,.85)',-.1);ell(214,-27,9,2.4,'rgba(236,244,255,.9)',-.1);   // Great Dark Spot with its bright companion
+    for(const [lon,lat,l] of [[30,25,40],[90,-40,30],[150,32,26],[260,-45,36],[320,18,24],[60,-55,22]])
+      for(const o of [-W,0,W]){g.strokeStyle='rgba(235,245,255,.8)';g.lineWidth=2;g.lineCap='round';g.beginPath();g.moveTo(X(lon)+o,Y(lat));g.quadraticCurveTo(X(lon+l/2)+o,Y(lat)-2,X(lon+l)+o,Y(lat));g.stroke()}
+  }else if(kind==='pluto'){
+    g.fillStyle='#c6b49e';g.fillRect(0,0,W,H);
+    for(let i=0;i<60;i++){const c=rnd()<.5?'120,92,74':'220,205,185';ell(rnd()*360,(rnd()-.5)*170,4+rnd()*14,3+rnd()*8,`rgba(${c},${.15+rnd()*.25})`)}
+    ell(250,-4,60,14,'rgba(92,58,44,.8)');ell(300,-8,30,12,'rgba(92,58,44,.7)');   // dark equatorial belt
+    ell(80,18,26,26,'rgba(246,240,230,.95)');ell(112,14,22,22,'rgba(246,240,230,.9)');ell(96,4,18,16,'rgba(246,240,230,.9)');   // the bright "heart"
+    g.fillStyle='rgba(150,118,96,.45)';g.fillRect(0,0,W,Y(62));
+    soft(1.2);
+  }else{   // stars: grey brightness map (128 = average) with granulation, sunspots and bright faculae
+    const hot=kind==='sun';g.fillStyle='#808080';g.fillRect(0,0,W,H);
+    for(let i=0;i<(hot?900:420);i++){const v=rnd()<.5?60:200,s=hot?2+rnd()*3:3+rnd()*5;ell(rnd()*360,Math.asin(rnd()*2-1)*57.3,s,s*.8,`rgba(${v},${v},${v},${.18+rnd()*.2})`)}
+    soft(1);
+    const spots=hot?[[60,18,6],[72,16,3.5],[190,-14,5],[205,-17,3],[300,22,4]]:[[40,30,14],[150,-20,10],[250,40,12],[320,-35,9]];
+    for(const [lon,lat,s] of spots){ell(lon,lat,s*2.2,s*1.6,'rgba(230,230,230,.5)');ell(lon,lat,s*1.4,s,'rgba(70,70,70,.95)');ell(lon,lat,s*.7,s*.5,'rgba(10,10,10,.95)')}
+  }
+  return g.getImageData(0,0,W,H).data;
+}
+// Each body is drawn on the background canvas: gas cloud, glow, then the turning sphere (rings around Saturn, corona and flare on stars).
 function planetLayers(kind){
   if(PCACHE[kind]) return PCACHE[kind];
   const P=PLANETS[kind],r=P.r,size=Math.ceil(Math.max(r*(kind==='saturn'?7.6:6.8),2*r*P.gr+24)),c=size/2,rnd=seeded(kind.length*17+r),L={size,r};
@@ -1189,29 +1237,11 @@ function planetLayers(kind){
       const gr=g.createRadialGradient(x,y,0,x,y,rr);gr.addColorStop(0,rgbaH(col,.16));gr.addColorStop(1,rgbaH(col,0));g.fillStyle=gr;g.beginPath();g.arc(x,y,rr,0,Math.PI*2);g.fill()}});
   L.glow=layer(size,size,(g)=>{const fl=g.createRadialGradient(c,c,r*.5,c,c,r*P.gr);fl.addColorStop(0,rgbaH(P.glow,P.ga));fl.addColorStop(.35,rgbaH(P.glow,P.ga*.35));fl.addColorStop(1,rgbaH(P.glow,0));
     g.fillStyle=fl;g.beginPath();g.arc(c,c,r*P.gr,0,Math.PI*2);g.fill()});
-  if(!P.star){
-    // surface strip: two identical 2r-wide copies side by side, so scrolling it by 2r loops seamlessly
-    const W=2*r,H=2*r,bandsOf={jupiter:['#d9bd92','#b98a5e','#efe2c6','#a8714b','#e6cfa6','#c29468'],saturn:['#e8d6a2','#d4bd84','#efe3bd','#c9ad72'],
-      neptune:['#3d6fd6','#4a82e6','#365fc4','#5591ee','#2f56b8'],pluto:['#c9b7a2','#c2ae98','#cdbca8']}[kind],bh={jupiter:.16,saturn:.22,neptune:.2,pluto:.5}[kind];
-    const heights=[];{let y=0;while(y<H){const h=r*bh*(.6+rnd()*.9);heights.push([y,h]);y+=h}}
-    const feats=[];
-    if(kind==='jupiter')feats.push(g=>{g.fillStyle='rgba(176,72,48,.9)';g.beginPath();g.ellipse(W*.35,H*.64,r*.26,r*.14,0,0,Math.PI*2);g.fill()});
-    if(kind==='neptune')feats.push(g=>{g.fillStyle='rgba(18,30,90,.75)';g.beginPath();g.ellipse(W*.6,H*.56,r*.24,r*.13,-.15,0,Math.PI*2);g.fill();
-      g.strokeStyle='rgba(235,245,255,.75)';g.lineCap='round';for(const [x,y,l,w] of [[.15,.5,.3,2.2],[.55,.2,.36,1.8],[.05,.33,.22,1.6],[.7,.78,.26,1.6]]){g.lineWidth=w;g.beginPath();g.moveTo(W*x,H*y);g.quadraticCurveTo(W*(x+l/2),H*y-2,W*(x+l),H*y);g.stroke()}});
-    if(kind==='pluto')feats.push(g=>{for(let i=0;i<6;i++){g.fillStyle=`rgba(120,92,74,${.25+rnd()*.3})`;g.beginPath();g.arc(rnd()*W,rnd()*H,r*(.18+rnd()*.3),0,Math.PI*2);g.fill()}
-      g.fillStyle='rgba(245,238,226,.85)';g.beginPath();g.arc(W*.45,H*.55,r*.34,0,Math.PI*2);g.arc(W*.6,H*.56,r*.3,0,Math.PI*2);g.fill()});
-    L.strip=layer(2*W,H,(g,blur)=>{
-      for(const off of [0,W]){g.save();g.translate(off,0);g.fillStyle=bandsOf[0];g.fillRect(0,0,W,H);if(blur)g.filter='blur(1.2px)';
-        heights.forEach(([y,h],i)=>{g.fillStyle=bandsOf[i%bandsOf.length];g.beginPath();g.moveTo(-2,y);
-          for(let x=0;x<=W+2;x+=4)g.lineTo(x,y+Math.sin(x/W*Math.PI*2*2+i)*r*.025);for(let x=W+2;x>=-2;x-=4)g.lineTo(x,y+h+1+Math.sin(x/W*Math.PI*2*2+i+1)*r*.025);g.fill()});
-        if(blur)g.filter='none';feats.forEach(f=>f(g));g.restore()}});
-    L.strip={url:L.strip,W,H};
-    L.shade=layer(size,size,(g)=>{const sh=g.createRadialGradient(c-r*.38,c-r*.38,r*.1,c,c,r*1.02);sh.addColorStop(0,'rgba(255,255,255,.2)');sh.addColorStop(.55,'rgba(0,0,0,0)');sh.addColorStop(1,'rgba(0,0,0,.62)');
-      g.fillStyle=sh;g.beginPath();g.arc(c,c,r,0,Math.PI*2);g.fill()});
-    if(kind==='saturn'){const tilt=-.38,rings=part=>layer(size,size,(g)=>{g.translate(c,c);g.rotate(tilt);g.beginPath();g.rect(-r*3,part?0:-r*3,r*6,r*3);g.clip();
-      for(const [rx,w,a] of [[2.05,.22,.55],[1.75,.3,.75],[1.45,.18,.45]]){g.strokeStyle=`rgba(226,205,150,${a})`;g.lineWidth=r*w;g.beginPath();g.ellipse(0,0,r*rx,r*rx*.26,0,0,Math.PI*2);g.stroke()}});
-      L.back=rings(0);L.front=rings(1)}
-  }else{
+  L.tex=surfaceMap(kind,rnd);
+  if(kind==='saturn'){const rings=part=>layer(size,size,(g)=>{g.translate(c,c);g.rotate(P.psi);g.beginPath();g.rect(-r*3,part?0:-r*3,r*6,r*3);g.clip();
+    for(const [rx,w,a] of [[2.05,.22,.55],[1.75,.3,.75],[1.45,.18,.45]]){g.strokeStyle=`rgba(226,205,150,${a})`;g.lineWidth=r*w;g.beginPath();g.ellipse(0,0,r*rx,r*rx*Math.sin(P.lat0),0,0,Math.PI*2);g.stroke()}});
+    L.back=rings(0);L.front=rings(1)}
+  if(P.star){
     const hot=kind==='sun';
     L.corona=layer(size,size,(g,blur)=>{if(!hot)return;if(blur)g.filter='blur(5px)';
       for(let i=0;i<10;i++){const a=rnd()*Math.PI,cr=g.createRadialGradient(c,c,r*.9,c,c,r*(1.35+rnd()*.35));cr.addColorStop(0,'rgba(255,190,70,.38)');cr.addColorStop(1,'rgba(255,150,40,0)');
@@ -1219,45 +1249,71 @@ function planetLayers(kind){
       g.filter=blur?'blur(2.4px)':'none';
       for(let i=0;i<5;i++){const a=rnd()*Math.PI*2,l=r*(.16+rnd()*.14),w=r*(.07+rnd()*.06);g.save();g.translate(c+Math.cos(a)*r*.98,c+Math.sin(a)*r*.98);g.rotate(a);
         const fg=g.createLinearGradient(0,0,l,0);fg.addColorStop(0,'rgba(255,140,40,.75)');fg.addColorStop(1,'rgba(255,90,30,0)');g.fillStyle=fg;g.beginPath();g.ellipse(l*.45,0,l*.6,w,0,0,Math.PI*2);g.fill();g.restore()}});
-    L.body=layer(size,size,(g,blur)=>{const body=g.createRadialGradient(c-r*.15,c-r*.15,0,c,c,r);
-      body.addColorStop(0,hot?'#fffdf0':'#fff0d8');body.addColorStop(.5,hot?'#ffe066':'#ffb070');body.addColorStop(.85,hot?'#ffa024':'#ff5a32');body.addColorStop(1,hot?'#f06a10':'#c2281f');
-      g.fillStyle=body;g.beginPath();g.arc(c,c,r,0,Math.PI*2);g.fill();
-      g.save();g.beginPath();g.arc(c,c,r,0,Math.PI*2);g.clip();if(blur)g.filter='blur(.8px)';
-      for(let i=0;i<(hot?50:18);i++){const a=rnd()*Math.PI*2,d=Math.sqrt(rnd())*r*.95;g.fillStyle=`rgba(255,250,225,${.05+rnd()*.07})`;g.beginPath();g.arc(c+Math.cos(a)*d,c+Math.sin(a)*d,r*(.05+rnd()*.07),0,Math.PI*2);g.fill()}
-      if(hot)for(const [x,y,q] of [[.28,-.2,.07],[.36,-.12,.045]]){g.fillStyle='rgba(170,70,10,.35)';g.beginPath();g.arc(c+r*x,c+r*y,r*q,0,Math.PI*2);g.fill()}
-      g.restore()});
     L.flare=layer(size,size,(g)=>{for(const [w,h,a] of [[r*3.6,r*.07,.26],[r*.07,r*2.1,.14]]){const lg=g.createLinearGradient(c-w/2,c-h/2,w>h?c+w/2:c-w/2,w>h?c-h/2:c+h/2);
       lg.addColorStop(0,rgbaH(P.glow,0));lg.addColorStop(.5,`rgba(255,255,240,${a})`);lg.addColorStop(1,rgbaH(P.glow,0));g.fillStyle=lg;g.fillRect(c-w/2,c-h/2,w,h)}});
   }
   return PCACHE[kind]=L;
 }
+// Per-pixel lookup for a sphere D pixels wide: where each pixel lands on the surface map and how bright it is.
+// Built once per size; every frame only shifts the longitude, so rotation stays cheap and perfectly smooth.
+const STAR_RAMP={sun:[[0,255,253,236],[.45,255,226,110],[.8,255,166,40],[1,236,100,16]],reddwarf:[[0,255,236,212],[.45,255,170,110],[.8,255,96,52],[1,194,40,31]]};
+function sphereMap(kind,D){
+  const P=PLANETS[kind],n=D*D,lon=new Float32Array(n),row=new Uint16Array(n),lit=new Float32Array(n*3),al=new Uint8ClampedArray(n),idx=[];
+  const cs=Math.cos(P.psi),sn=Math.sin(P.psi),cb=Math.cos(P.lat0),sb=Math.sin(P.lat0),px=2/D,ramp=STAR_RAMP[kind];
+  const Lx=-.5,Ly=.42,Lz=.757;   // light from the upper left, a little in front
+  for(let j=0;j<D;j++)for(let i=0;i<D;i++){
+    let sx=(i+.5)/D*2-1,sy=(j+.5)/D*2-1;const d=Math.hypot(sx,sy),a=Math.min(1,Math.max(0,(1-d)/px+.5));if(a<=0)continue;
+    if(d>.999){sx*=.999/d;sy*=.999/d}
+    const k=j*D+i,nz=Math.sqrt(Math.max(0,1-sx*sx-sy*sy)),X=sx*cs+sy*sn,Yu=-(-sx*sn+sy*cs);   // into the axis frame, y up
+    const lat=Math.asin(Math.max(-1,Math.min(1,Yu*cb+nz*sb))),lo=Math.atan2(X,-Yu*sb+nz*cb);
+    lon[k]=(lo/(2*Math.PI)+.5)*TEX_W;row[k]=Math.min(TEX_H-1,Math.floor((.5-lat/Math.PI)*TEX_H));al[k]=Math.round(a*255);idx.push(k);
+    if(ramp){const t=1-nz;let q=0;while(q<ramp.length-2&&t>ramp[q+1][0])q++;const A=ramp[q],B=ramp[q+1],f=Math.min(1,(t-A[0])/(B[0]-A[0]));
+      for(let ch=0;ch<3;ch++)lit[k*3+ch]=(A[ch+1]+(B[ch+1]-A[ch+1])*f)/255}
+    else{const dot=sx*Lx-sy*Ly+nz*Lz,day=Math.min(1,Math.max(0,(dot+.1)/1.1)),b=(.05+.95*Math.pow(day,1.15))*(.72+.28*Math.sqrt(nz)),hl=.14*Math.pow(Math.max(0,dot),10);
+      lit[k*3]=b+hl;lit[k*3+1]=b+hl;lit[k*3+2]=b+hl*.9}
+  }
+  const rowLat=new Float32Array(TEX_H);for(let y=0;y<TEX_H;y++){const la=(.5-(y+.5)/TEX_H)*Math.PI;rowLat[y]=1+P.diff*Math.cos(la)*Math.cos(la)}
+  return {D,lon,row,lit,al,idx:Int32Array.from(idx),rowLat,cv:Object.assign(document.createElement('canvas'),{width:D,height:D})};
+}
+function paintSphere(kind,M,turns){
+  const P=PLANETS[kind],T=PCACHE[kind].tex,W=TEX_W,star=!!P.star,g=M.cv.getContext('2d'),img=M.img||(M.img=g.createImageData(M.D,M.D)),o=img.data;
+  const off=M.off||(M.off=new Float32Array(TEX_H));for(let y=0;y<TEX_H;y++){const s=turns*M.rowLat[y]*W;off[y]=s-Math.floor(s/W)*W}   // equator and poles turn at slightly different speeds
+  for(const k of M.idx){
+    let u=M.lon[k]-off[M.row[k]];u-=Math.floor(u/W)*W;const i0=u|0,f=u-i0,i1=i0+1===W?0:i0+1,b=M.row[k]*W*4,p0=b+i0*4,p1=b+i1*4,q=k*4;
+    if(star){const v=(T[p0]*(1-f)+T[p1]*f)/255,m=.35+1.3*v;o[q]=M.lit[k*3]*m*255;o[q+1]=M.lit[k*3+1]*m*255;o[q+2]=M.lit[k*3+2]*m*255}
+    else{o[q]=(T[p0]*(1-f)+T[p1]*f)*M.lit[k*3];o[q+1]=(T[p0+1]*(1-f)+T[p1+1]*f)*M.lit[k*3+1];o[q+2]=(T[p0+2]*(1-f)+T[p1+2]*f)*M.lit[k*3+2]}
+    o[q+3]=M.al[k];
+  }
+  g.putImageData(img,0,0);return M.cv;
+}
 let planetSeq=0;
 function planet(){
   setTimeout(planet,50000+Math.random()*60000);
-  const LY=document.getElementById('plL');
-  if(!LY||LY.childElementCount||state.anim===false||document.hidden||!treeVisible) return;
-  const kinds=['jupiter','saturn','neptune','pluto','reddwarf','sun'],kind=kinds[Math.floor(Math.random()*kinds.length)],P=PLANETS[kind],L=planetLayers(kind),sc=.75+Math.random()*.4,S=L.size,h=S/2,r=L.r;
-  const img=(url,extra='')=>`<image href="${url}" x="${-h}" y="${-h}" width="${S}" height="${S}" ${extra}/>`;
-  const id='plc'+(++planetSeq);
-  let inner=`<g data-k="cloud">${img(L.cloud)}</g><g data-k="glow">${img(L.glow)}</g>`;
-  if(!P.star){
-    inner+=(L.back?img(L.back):'')+`<clipPath id="${id}"><circle r="${r}"/></clipPath><g clip-path="url(#${id})"><image data-k="strip" href="${L.strip.url}" x="${-r}" y="${-r}" width="${2*L.strip.W}" height="${L.strip.H}"/></g>`+img(L.shade)+(L.front?img(L.front):'');
-  }else inner+=`<g data-k="corona">${img(L.corona)}</g><g data-k="body">${img(L.body)}</g><g data-k="flare">${img(L.flare)}</g>`;
-  const el=document.createElementNS(NS,'g');el.innerHTML=`<g data-k="all">${inner}</g>`;el.setAttribute('opacity','0');LY.appendChild(el);
-  const q=k=>el.querySelector(`[data-k="${k}"]`),cloud=q('cloud'),glow=q('glow'),strip=q('strip'),corona=q('corona'),body=q('body'),flare=q('flare');
+  const LY=document.getElementById('plL'),cv=document.getElementById('plcv');
+  if(!LY||!cv||LY.childElementCount||state.anim===false||document.hidden||!treeVisible) return;
+  const kinds=['jupiter','saturn','neptune','pluto','reddwarf','sun'],kind=kinds[Math.floor(Math.random()*kinds.length)],P=PLANETS[kind],L=planetLayers(kind),sc=.75+Math.random()*.4,S=L.size,r=L.r;
   const [x0,y0,w,hh]=VIEWBOX,side=Math.floor(Math.random()*4),u=Math.random(),v=Math.random(),sz=S*sc;
-  // enter from one edge, leave through the opposite one
+  // enter from one edge, leave through the opposite one, in a straight, steady drift
   const pts=[[x0-sz/2,y0+hh*(.15+.7*u),x0+w+sz/2,y0+hh*(.15+.7*v)],[x0+w+sz/2,y0+hh*(.15+.7*u),x0-sz/2,y0+hh*(.15+.7*v)],
              [x0+w*(.15+.7*u),y0-sz/2,x0+w*(.15+.7*v),y0+hh+sz/2],[x0+w*(.15+.7*u),y0+hh+sz/2,x0+w*(.15+.7*v),y0-sz/2]][side];
-  const dur=70000+Math.random()*30000,ph=Math.random()*10,dir=Math.random()<.5?1:-1;
-  addFX(el,0,dur,p=>{const t=p*dur/1000+ph,x=pts[0]+(pts[2]-pts[0])*p,y=pts[1]+(pts[3]-pts[1])*p+Math.sin(t*.35)*6;
-    el.setAttribute('transform',`translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${sc.toFixed(3)})`);
-    el.setAttribute('opacity',(.88*Math.min(1,p/.06,(1-p)/.06)).toFixed(3));
-    cloud.setAttribute('transform',`rotate(${(t*2.2*dir%360).toFixed(2)}) scale(${(1+.05*Math.sin(t*.6)).toFixed(4)})`);       // the gas slowly swirls and breathes
-    glow.setAttribute('transform',`scale(${(1+.06*Math.sin(t*1.1)).toFixed(4)})`);glow.setAttribute('opacity',(.85+.15*Math.sin(t*1.1)).toFixed(3));
-    if(strip) strip.setAttribute('x',(-r-((t/P.spin)%1)*L.strip.W).toFixed(2));                                              // the surface turns
-    if(body){body.setAttribute('transform',`rotate(${(t*4*dir%360).toFixed(2)})`);corona.setAttribute('transform',`rotate(${(-t*2.5*dir%360).toFixed(2)}) scale(${(1+.04*Math.sin(t*1.7)).toFixed(4)})`);
-      flare.setAttribute('opacity',(.75+.25*Math.sin(t*2.3)*Math.sin(t*.7)).toFixed(3))}
+  const dur=70000+Math.random()*30000,ph=Math.random()*P.spin,g=cv.getContext('2d');
+  let M=null,last=null;
+  const clear=()=>{if(last)g.clearRect(last[0],last[1],last[2],last[3]);last=null};
+  // a placeholder in the SVG keeps one body at a time; removing it (end of the drift or animations off) also wipes the canvas
+  const mark=document.createElementNS(NS,'g');mark.id='planet'+(++planetSeq);LY.appendChild(mark);
+  const handle={remove(){clear();mark.remove()}};
+  addFX(handle,0,dur,p=>{
+    const cw=Math.round(cv.clientWidth*Math.min(2,devicePixelRatio||1)),ch=Math.round(cv.clientHeight*Math.min(2,devicePixelRatio||1));
+    if(cv.width!==cw||cv.height!==ch){cv.width=cw;cv.height=ch;last=null}
+    clear();if(!cw||!ch)return;
+    const k=cw/w*sc,cx=(pts[0]+(pts[2]-pts[0])*p-x0)*cw/w,cy=(pts[1]+(pts[3]-pts[1])*p-y0)*ch/hh,half=S*k/2;
+    const D=Math.max(8,Math.min(320,Math.round(2*r*k)));if(!M||M.D!==D)M=sphereMap(kind,D);
+    g.save();g.globalAlpha=.88*Math.min(1,p/.06,(1-p)/.06);g.imageSmoothingEnabled=true;
+    const put=c=>g.drawImage(c,cx-half,cy-half,2*half,2*half);
+    put(L.cloud);put(L.glow);if(L.back)put(L.back);if(L.corona)put(L.corona);
+    g.drawImage(paintSphere(kind,M,P.dir*(p*dur/1000+ph)/P.spin),cx-r*k,cy-r*k,2*r*k,2*r*k);
+    if(L.front)put(L.front);if(L.flare)put(L.flare);
+    g.restore();last=[Math.floor(cx-half)-2,Math.floor(cy-half)-2,Math.ceil(2*half)+4,Math.ceil(2*half)+4];
   });
 }
 setTimeout(planet,15000+Math.random()*20000);
