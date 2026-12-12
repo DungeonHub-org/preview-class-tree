@@ -30,7 +30,7 @@ button:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
 <body>
 <style>
 .wrap{max-width:1240px;margin:0 auto;padding:20px max(4vw,14px) 40px}
-@media(min-width:861px){.wrap{max-width:max(1000px,calc((100vh - var(--hx))*1.2203 + var(--px) + 20px + 2*max(4vw,14px)));padding-top:14px;padding-bottom:16px}header .sub{max-width:none}header>div:first-child{flex:1 1 300px;min-width:0}}
+@media(min-width:861px){.wrap{max-width:max(1000px,calc((100vh - var(--hx))*1.1163 + var(--px) + 20px + 2*max(4vw,14px)));padding-top:14px;padding-bottom:16px}header .sub{max-width:none}header>div:first-child{flex:1 1 300px;min-width:0}}
 :root{--hx:180px;--px:420px}
 header{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 24px;margin-bottom:12px}
 h1{margin:0;font-size:clamp(28px,5.5vw,48px);line-height:1.15}
@@ -67,15 +67,19 @@ h1{margin:0;font-size:clamp(28px,5.5vw,48px);line-height:1.15}
 <p class="sub">Wybierz punkt startowy i zobacz, gdzie finalnie dotrzesz. Klasę wybierasz, wydając w niej pierwszy punkt. Rozwijaj kolejne sekcje, żeby odblokowywać następne.</p>
 </div>
 <div class="ctl">
-<div class="step"><span>Pula</span><button class="sq" id="poolM" aria-label="Mniej punktów w puli">−</button><b id="pool">18</b><button class="sq" id="poolP" aria-label="Więcej punktów w puli">+</button></div>
+<div class="step"><span>Pula</span><button class="sq" id="poolM" aria-label="Mniej punktów w puli">−</button><b id="pool">20</b><button class="sq" id="poolP" aria-label="Więcej punktów w puli">+</button></div>
 <div class="step"><span>Próg przejścia</span><button class="sq" id="thM" aria-label="Niższy próg">−</button><b id="th">3</b><button class="sq" id="thP" aria-label="Wyższy próg">+</button></div>
 </div>
 </header>
 
 <style>
-.tree{position:relative;background:rgba(10,10,24,.55);border:1px solid var(--line);aspect-ratio:1440/1180;overflow:hidden}
+.tree{position:relative;background:rgba(10,10,24,.55);border:1px solid var(--line);aspect-ratio:1440/1290;overflow:hidden}
 .tbar{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:6px 8px;background:rgba(10,10,24,.7);border:1px solid var(--line);border-bottom:0}
 .zoom{display:flex;gap:6px}
+.ptsleft{position:absolute;left:50%;top:8px;transform:translateX(-50%);z-index:2;pointer-events:none;display:flex;align-items:baseline;gap:8px;padding:5px 12px 4px;background:rgba(11,11,22,.78);border:1px solid var(--line);font-family:"MC",ui-monospace,monospace;font-size:16px;line-height:1;color:var(--mut);white-space:nowrap}
+.ptsleft b{font-weight:400;color:var(--ink)}
+.ptsleft.zero b{color:#ff9aa6}
+@media(max-width:860px){.ptsleft{top:5px;padding:4px 9px 3px;font-size:13px;gap:6px}}
 .sharebar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;margin-bottom:10px;background:#16123a;border:1px solid #3a3460;color:#d9d3ff;font-size:15px}.sharebar[hidden]{display:none}
 .zb{min-width:40px;height:40px;padding:0 10px;background:rgba(17,17,31,.85);border:1px solid var(--line);color:var(--ink);font-size:20px;line-height:1}
 .zb.fit{font-size:13px}.zb:disabled{opacity:.35;cursor:default}
@@ -83,8 +87,6 @@ h1{margin:0;font-size:clamp(28px,5.5vw,48px);line-height:1.15}
 #svg:focus,#svg:focus-visible{outline:none}
 .tree>svg{position:absolute;inset:0;width:100%;height:100%;touch-action:manipulation;transform:translateZ(0);backface-visibility:hidden}
 #bgsvg{pointer-events:none}
-#svg.bhpull{animation:bhpull 6s cubic-bezier(.37,0,.63,1) infinite;will-change:transform}
-@keyframes bhpull{0%,100%{transform:scale(1)}50%{transform:scale(.955)}}
 .tree svg g.n{cursor:pointer}
 .lab{font-family:"MC",ui-monospace,monospace;font-size:18px;font-weight:400;fill:#e8e8f0;paint-order:stroke;stroke:#07070f;stroke-width:6px}
 .lab.dim{fill:#6c6c85}
@@ -107,7 +109,7 @@ h1{margin:0;font-size:clamp(28px,5.5vw,48px);line-height:1.15}
 <button class="zb ib" id="impB" aria-label="Import" title="Import"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15v5h16v-5"/><path d="M12 4v12M7 11l5 5 5-5"/></svg></button>
 <button class="zb ib" id="shB" aria-label="Udostępnij linkiem" title="Udostępnij linkiem"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button><button class="zb ib rs" id="reset" aria-label="Od nowa" title="Od nowa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.4 14.5A8 8 0 1 1 17.7 6.3"/><path d="M19 3v5h-5"/></svg></button>
 </div><div class="zoom"><button class="zb" id="zIn" aria-label="Przybliż" title="Przybliż">+</button><button class="zb" id="zOut" aria-label="Oddal" title="Oddal">−</button><button class="zb ib" id="zFit" aria-label="Pokaż całość" title="Pokaż całość"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button></div></div>
-<div class="tree"><svg id="bgsvg" viewBox="-220 -90 1440 1180" aria-hidden="true"></svg><svg id="svg" viewBox="-220 -90 1440 1180" role="group" aria-label="Drzewko klas"></svg>
+<div class="tree"><div class="ptsleft" id="ptsLeft" aria-live="polite"></div><svg id="bgsvg" viewBox="-220 -200 1440 1290" aria-hidden="true"></svg><svg id="svg" viewBox="-220 -200 1440 1290" role="group" aria-label="Drzewko klas"></svg>
 </div>
 </div>
 
@@ -129,13 +131,16 @@ h1{margin:0;font-size:clamp(28px,5.5vw,48px);line-height:1.15}
 .it span{flex:1;min-width:0}.it b{display:block;font-size:15px;font-weight:600}.it small{display:block;font-size:13px;color:var(--mut);line-height:1.35;margin-top:2px}
 .it em{font-style:normal;font-size:18px;line-height:26px;color:var(--c);min-width:1.2em;text-align:center}
 .it .ty{flex:0 0 auto;width:26px;height:26px;display:grid;place-items:center;font-size:11px;font-style:normal;font-weight:700;border:2px solid var(--c);color:var(--c);margin-top:1px;border-radius:50%}
-.it .ty.p{border-radius:5px}.it .ty svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.it .ty.p{border-radius:5px}.it .ty.g{border-radius:8px;width:22px;height:22px;margin:3px 2px 0}.it .ty.x{box-shadow:0 0 0 2px #0f0f1d,0 0 0 3.5px var(--c)}
+.pairinfo{color:#bdb39a!important}.pairinfo span{color:#ffd27a}
+.merged.off{border-color:var(--line);background:transparent}.merged.off b{color:#d8cfb8}.merged .req2{color:#ffd27a}.merged.off .req2{color:var(--mut)}.it .ty svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .it.on{border-color:var(--c)}.it.on .ty{background:var(--c);color:#0b0b16}
 .it.lock{opacity:.45;cursor:default}.it.lock em{color:var(--mut)}
 .it.mg{box-shadow:inset 3px 0 0 #ffd27a}
 .it.pv{outline:2px dashed #fff;outline-offset:-2px}
 .merged{border:1px solid #6b5a2e;padding:8px 10px;background:rgba(255,210,122,.07)}.merged b{color:#ffd27a;font-weight:600}.merged small{display:block;font-size:13px;color:#d9cfb8;line-height:1.35;margin-top:2px}
 .hint{font-size:13px;color:var(--mut);margin:0}
+.mlist.ult li{color:#e8e8f0}
 .mlist{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:4px;font-size:14px}.mlist li{color:#ffd27a}.mlist li span{color:var(--mut)}
 #brL text{paint-order:stroke;stroke:#07070f;stroke-linejoin:round;pointer-events:none}
 #brL .bi{cursor:pointer}#brL .bi:focus{outline:none}
@@ -202,8 +207,10 @@ h1{margin:0;font-size:clamp(28px,5.5vw,48px);line-height:1.15}
 // Class tree simulator – a single offline HTML file (no server, no network).
 // UI text is Polish; code, comments and data formats are English.
 {
-const APP_VERSION='0.1.4';   // pre-release   // shown in the UI and written into exported builds
-const MAX_POINTS=5;
+const APP_VERSION='0.1.15';   // pre-release   // shown in the UI and written into exported builds
+const MAX_POINTS=5;          // synergies (and the threshold scale)
+const MAX_CLASS_POINTS=6;    // classes, masteries and alternative classes (they also hold an ultimate and its upgrade)
+const MASTERY_REQ=5;         // points in the start class needed to open its mastery
 const ICON={
 Wojownik:'<path d="M14.5 17.5 3 6V3h3l11.5 11.5"/><path d="m13 19 6-6"/><path d="m16 16 4 4"/><path d="m19 21 2-2"/>',
 Mag:'<path d="M3 21 14 10"/><path d="M17 2l1.2 3.8L22 7l-3.8 1.2L17 12l-1.2-3.8L12 7l3.8-1.2Z"/><path d="M7 3v3M5.5 4.5h3"/>',
@@ -221,6 +228,8 @@ merge:'<circle cx="9" cy="12" r="5"/><circle cx="15" cy="12" r="5"/>',
 sk:'<path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/>',
 pa:'<circle cx="12" cy="12" r="3.5"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/>',
 pb:'<path d="M12 3l7.8 4.5v9L12 21l-7.8-4.5v-9Z"/><circle cx="12" cy="12" r="2.5"/>',
+ul:'<path d="M12 2l2.6 6.4L21 9l-5 4.4 1.6 6.6L12 16.4 6.4 20 8 13.4 3 9l6.4-.6Z"/>',
+up:'<path d="M7 13l5-5 5 5"/><path d="M7 19l5-5 5 5"/>',
 crown:'<path d="M3 19h18"/><path d="M4 16 3 7l5 4 4-7 4 7 5-4-1 9Z"/>',
 star:'<path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2Z"/>',
 lock:'<rect x="6" y="11" width="12" height="9" rx="1"/><path d="M8.5 11V8a3.5 3.5 0 0 1 7 0v3"/>'};
@@ -243,6 +252,7 @@ const ALT_CLASSES=[
 const MASTERIES=['Czempion','Arcymag','Sokole oko','Strażnik','Arcykapłan','Mistrz cieni'];
 const m6=i=>((i%6)+6)%6;
 const CX=500,CY=500,R1=175,R2=295,R3=450;
+const VIEWBOX_X0=-220,VIEWBOX_Y0=-200;   // tree bounds; the extra top margin keeps the points counter clear of the masteries
 const pos=(r,a)=>[CX+r*Math.cos(a*Math.PI/180),CY+r*Math.sin(a*Math.PI/180)];
 const esc=s=>String(s).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 
@@ -302,22 +312,52 @@ const ALT_SKILLS=[
 [['Rozstawienie','Tryb ostrzału: nie ruszasz się, ale masz +50% zasięgu i obrażeń; wyjście trwa 1 s.'],['Pocisk zapalający','Pole Ognia na 4 s nakłada Podpalenie co sekundę.'],['Granat dźwiękowy','Rezonans i przerwanie rzucania w obszarze 4 m.'],['Odwrót z odrzutem','Strzał pod nogi: odskakujesz o 8 m, a wrogowie obok są odrzuceni.'],['Ciężki kaliber','Ataki obszarowe +20% obrażeń i +1 stack Zgruchotania (w limicie redukcji pancerza).'],['Okopanie','W Rozstawieniu otrzymujesz −25% obrażeń z przodu.']],
 [['Pieśń bojowa','Utrzymywana aura 10 m: sojusznicy zadają +10% obrażeń.'],['Kołysanka','Usypia cel na 2 s; obrażenia go budzą (liczy się do malejącej kontroli).'],['Dysonans','Fala Dźwięku: Rezonans i przerwanie u wrogów, tarcza dla sojuszników.'],['Ballada odnowy','Leczy drużynę w 10 m przez 6 s.'],['Harmonia','Dwie różne pieśni naraz; krótsza ma +50% efektu.'],['Echo','Każdy Twój Rezonans leczy sojuszników w 8 m o 1% HP.']],
 [['Wskrzeszenie sługi','Przywołuje 2 szkielety na 30 s.'],['Drenaż życia','Kanał: obrażenia Mrokiem; leczysz się o połowę zadanych.'],['Klątwa rozkładu','Entropia na cel: blokada leczenia na 4 s (w PvP 2 s).'],['Kościany pancerz','Tarcza z kości; słudzy w pobliżu przejmują 30% Twoich obrażeń.'],['Żniwo dusz','Wróg, który zginie przy Tobie, wstaje jako sługa (maks. 4).'],['Mroczny pakt','Słudzy zadają +25% obrażeń; Mrok ignoruje 10% rezystancji istot żywych.']]];
+// Ultimate skills: one per class, mastery and alternative class, each with two upgrades of which only one can be taken.
+// Slot 6 = ultimate (needs ULT_REQ regular slots in the node), slots 7 and 8 = its upgrades (mutually exclusive).
+const ULTIMATES={
+class:[
+['Gniew wulkanu','Uderzenie w ziemię: fala ognia 8 m, Podpalenie i 3 stacki Zgruchotania.',[['Erupcja','Fala zostawia lawę na 4 s, która co sekundę nakłada Podpalenie.'],['Wstrząs','Trafieni są ogłuszeni na 1 s (malejąca kontrola).']]],
+['Konwergencja','Kula wszystkich żywiołów wybucha w obszarze i wywołuje każdą możliwą reakcję statusów na celach.',[['Osobliwość żywiołów','Przed wybuchem kula wciąga wrogów do środka.'],['Echo konwergencji','Po 2 s następuje drugi wybuch z połową siły.']]],
+['Burza strzał','Przez 4 s grad Naładowanych strzał spada na obszar 10 m; łańcuchy przeskakują między trafionymi.',[['Nadprzewodnictwo','Łańcuchy nie słabną przy przeskokach.'],['Oko burzy','Obszar podąża za celem oznaczonym jako pierwszy.']]],
+['Dzwon zagłady','Uderzenie tarczą w ziemię: Grzmot w 8 m, prowokacja na 3 s, a Ty otrzymujesz −30% obrażeń przez 6 s.',[['Twierdza','Sojusznicy w 8 m też otrzymują −20% obrażeń przez 6 s.'],['Fala uderzeniowa','Dzwon odrzuca wrogów w 6 m i przerywa wszystkie zaklęcia.']]],
+['Supernowa','Gwiazda wybucha nad drużyną: leczy sojuszników w 10 m o 40% HP i zamienia statusy żywiołów na wrogach w gwiezdne.',[['Narodziny gwiazdy','Zostaje strefa, która przez 6 s leczy sojuszników.'],['Gniew niebios','Wrogowie w zasięgu dostają obrażenia równe połowie leczenia.']]],
+['Horyzont zdarzeń','Znikasz na 1,5 s i uderzasz cel: zużywasz wszystkie jego statusy, każdy zadaje dodatkowy burst.',[['Łańcuch egzekucji','Jeśli cel zginie, efekt przeskakuje na wroga w 8 m.'],['Pustka','Cel dostaje Ubytek 15% maks. HP na 6 s.']]]],
+mast:[
+['Pojedynek czempiona','Arena 10 m na 8 s: Ty i cel nie możecie jej opuścić, a w niej zadajesz +25% obrażeń.',[['Krwawa arena','Każde trafienie w arenie leczy Cię o 4% HP.'],['Nieugięty','W arenie nie można Cię ogłuszyć ani spowolnić.']]],
+['Arkanowy kataklizm','Przez 6 s każde zaklęcie rzucasz dwa razy; drugie ma połowę siły.',[['Bez kosztu','W tym czasie zaklęcia nie zużywają many.'],['Zbieżność','Oba rzuty wywołują reakcje niezależnie od odnowienia reakcji.']]],
+['Strzał przeznaczenia','Ładowany 3 s strzał na cały zasięg widzenia; ogromne obrażenia, ignoruje 50% pancerza (w limicie redukcji).',[['Przebicie','Strzała przechodzi przez wszystkich wrogów w linii.'],['Znak śmierci','Trafiony cel przez 6 s otrzymuje +20% obrażeń od drużyny.']]],
+['Ostatni bastion','Przez 6 s Twoje HP nie spada poniżej 1, a 30% obrażeń sojuszników w 8 m trafia w Ciebie.',[['Odrodzenie','Po zakończeniu odzyskujesz 30% HP.'],['Gniew bastionu','Na końcu wybuch zadaje obrażenia równe 25% przyjętych.']]],
+['Boska interwencja','Drużyna w 15 m przez 4 s nie może zginąć i odzyskuje 5% HP na sekundę.',[['Wieczne światło','Nieumarli w zasięgu płoną Światłem przez cały czas trwania.'],['Odnowa','Na starcie zdejmuje z drużyny wszystkie negatywne statusy.']]],
+['Tysiąc ostrzy','Przez 3 s nie można Cię trafić, a Ty tniesz krytycznie wszystkich wrogów w 8 m.',[['Wieczna noc','Po zakończeniu jesteś niewidzialny przez 4 s.'],['Żniwiarz','Każde zabicie wydłuża działanie o 1 s, do +3 s.']]]],
+alt:[
+['Tysiąc dłoni','10 ciosów w 2 s, każdy daje Rytm; na końcu zużywasz Rytm i odrzucasz cel.',[['Oświecenie','Przez 6 s po użyciu Rytm nie spada, a szansa na unik rośnie o 20%.'],['Pięść niebios','Ostatni cios ogłusza na 0,3 s za stack Rytmu, maks. 1,5 s.']]],
+['Prastara forma','Na 10 s stajesz się pradawnym żywiołakiem: +60% HP, ciosy obszarowe nakładają statusy żywiołów.',[['Korzenie świata','Co 2 s korzenie unieruchamiają wrogów wokół na 0,5 s.'],['Gniew natury','Twoje ciosy wywołują reakcje między statusami na celu.']]],
+['Tytan','Przyzywasz Tytana na 12 s: ostrzeliwuje obszar i prowokuje wrogów w 8 m.',[['Rdzeń przeciążenia','Na końcu Tytan wybucha Przeciążeniem.'],['Osłona tytana','Co 3 s Tytan daje sojusznikom w 8 m tarczę.']]],
+['Nalot','Ostrzał obszaru 12 m przez 4 s: 8 ciężkich pocisków.',[['Ognisty dywan','Każdy pocisk zostawia pole Ognia na 3 s.'],['Pociski przeciwpancerne','Każdy pocisk nakłada 2 stacki Zgruchotania (w limicie redukcji pancerza).']]],
+['Symfonia','Przez 8 s wszystkie Twoje pieśni działają naraz z +30% efektu.',[['Crescendo','Efekt rośnie o 10% co 2 s.'],['Requiem','Na końcu fala leczy drużynę o 25% HP.']]],
+['Armia umarłych','Przywołuje 6 szkieletów na 15 s.',[['Plaga','Słudzy nakładają Entropię przy każdym trafieniu.'],['Kościany kolos','Zamiast szkieletów wstaje jeden kolos z prowokacją i dużym HP.']]]]};
+const ULT=6,UPA=7,UPB=8,ULT_REQ=3,REG=63,FAR_REQ=2;
+// ultimate rules: the ultimate needs ULT_REQ regular slots, an upgrade needs the ultimate, and only one upgrade is allowed
+function ultOk(id,m){if(NODES[id].t==='hyb')return m<64;const ups=(m>>UPA&1)+(m>>UPB&1);
+  if(m>>ULT&1&&pc(m&REG)<ULT_REQ)return false;if(ups>1)return false;if(ups&&!(m>>ULT&1))return false;return true}
 // every node type now has branches: classes, synergies, masteries and alternative classes
 const hasBranches=id=>!!NODES[id];
 const FLAT_SKILLS={class:CLASS_SKILLS,mast:MASTERY_SKILLS,alt:ALT_SKILLS};
 function items(id){const n=NODES[id];
-  if(n.t!=='hyb') return FLAT_SKILLS[n.t][n.i].map((x,k)=>({k,n:x[0],d:x[1],ty:k<4?'u':'p',ic:k<4?'sk':'pa'}));
+  if(n.t!=='hyb'){const U=ULTIMATES[n.t][n.i];
+    return [...FLAT_SKILLS[n.t][n.i].map((x,k)=>({k,n:x[0],d:x[1],ty:k<4?'u':'p',ic:k<4?'sk':'pa'})),
+      {k:ULT,n:U[0],d:U[1],ty:'x',ic:'ul'},{k:UPA,n:U[2][0][0],d:U[2][0][1],ty:'g',ic:'up'},{k:UPB,n:U[2][1][0],d:U[2][1][1],ty:'g',ic:'up'}]}
   const h=HYBRID_SKILLS[n.i];return [...h.A,...h.B].map((x,k)=>({k,n:x[0],d:x[1],ty:k%3?'p':'u',ic:PAIRIC[k%3],half:k<3?0:1,pair:k%3}))}
 const pc=m=>{let c=0;while(m){c+=m&1;m>>=1}return c};
 const HALF=[7,56];
 // near half of a synergy: the side reached from the start class (0 = A, 1 = B), null = out of reach
 function nearOf(id,start){const n=NODES[id];if(n.t!=='hyb'||start===null)return null;const d=m6(n.i-start);return d===0||d===1?0:d===4||d===5?1:null}
-const brOrder=(id,start)=>NODES[id].t==='hyb'&&nearOf(id,start)===1?[3,4,5,0,1,2]:[0,1,2,3,4,5];
-function defaultMask(id,n,start){let m=0;for(const k of brOrder(id,start).slice(0,n))m|=1<<k;return m}
-// the far half opens only once the whole near half is unlocked
-function farOk(id,sk,start){const m=sk[id]||0;if(!m||NODES[id].t!=='hyb')return true;const nr=nearOf(id,start);if(nr===null)return false;return !(m&HALF[1-nr])||(m&HALF[nr])===HALF[nr]}
+const brOrder=(id,start)=>NODES[id].t==='hyb'?(nearOf(id,start)===1?[3,4,5,0,1,2]:[0,1,2,3,4,5]):[0,1,2,3,4,5,ULT,UPA];
+function defaultMask(id,n,start){let m=0;for(const k of brOrder(id,start).filter(k=>k<6).slice(0,n))m|=1<<k;return m}
+// the far half opens once FAR_REQ slots of the near half are unlocked
+function farOk(id,sk,start){const m=sk[id]||0;if(!m||NODES[id].t!=='hyb')return true;const nr=nearOf(id,start);if(nr===null)return false;return !(m&HALF[1-nr])||pc(m&HALF[nr])>=FAR_REQ}
 const mergedOf=(id,m)=>NODES[id].t==='hyb'?[0,1,2].filter(j=>(m>>j&1)&&(m>>(j+3)&1)):[];
-const DEFAULT_POOL=18;   // default point pool: best balance so far
+const DEFAULT_POOL=20;   // default point pool
 let state={pool:DEFAULT_POOL,th:3,start:null,pts:{},sk:{},sel:null};
 // ---------- build validation (import, share links, browser storage) ----------
 // All external data is untrusted: JSON.parse only (never eval), a size limit,
@@ -343,7 +383,7 @@ function sanitizeBuild(o){
   for(const k of keys){
     if(!own(NODES,k)) throw 'Zapis zawiera nieznaną pozycję drzewka.';   // also rejects __proto__, constructor and similar
     const v=src[k];
-    if(!isInt(v,0,MAX_POINTS)) throw 'Liczba punktów w węźle musi być od 0 do 5.';
+    if(!isInt(v,0,NODES[k].t==='hyb'?MAX_POINTS:MAX_CLASS_POINTS)) throw 'Liczba punktów w węźle jest poza zakresem.';
     if(v>0){pts[k]=v;sum+=v}
   }
   const ssrc=own(o,'sk')?o.sk:{};
@@ -353,7 +393,7 @@ function sanitizeBuild(o){
   for(const k of skeys){
     if(!own(NODES,k)||!hasBranches(k)) throw 'Zapis zawiera nieznaną pozycję drzewka.';
     const v=ssrc[k];
-    if(!isInt(v,0,63)||pc(v)>MAX_POINTS) throw 'Nieprawidłowy wybór umiejętności w węźle.';
+    if(!isInt(v,0,NODES[k].t==='hyb'?63:511)||pc(v)>(NODES[k].t==='hyb'?MAX_POINTS:MAX_CLASS_POINTS)||!ultOk(k,v)) throw 'Nieprawidłowy wybór umiejętności w węźle.';
     if(v){if(own(pts,k)&&pts[k]!==pc(v)) throw 'Punkty nie zgadzają się z wybranymi umiejętnościami.';sk[k]=v;pts[k]=pc(v)}
   }
   for(const k of Object.keys(pts)) if(hasBranches(k)&&!sk[k]) sk[k]=defaultMask(k,pts[k],start);   // older saves without skill selections
@@ -374,7 +414,8 @@ const clean=()=>{if(!state.sk)state.sk={};if(spent()===0)state.start=null;
   for(const k of Object.keys(state.sk)) if(!state.pts[k]) delete state.sk[k];
   let ch=true;while(ch){ch=false;
     for(const k of Object.keys(state.pts)){if(!met(k,state.pts)){delete state.pts[k];delete state.sk[k];ch=true}}
-    for(const k of Object.keys(state.sk)){if(!farOk(k,state.sk,state.start)){const nr=nearOf(k,state.start);setMask(k,nr===null?0:state.sk[k]&HALF[nr]);ch=true}}}};
+    for(const k of Object.keys(state.sk)){if(!farOk(k,state.sk,state.start)){const nr=nearOf(k,state.start);setMask(k,nr===null?0:state.sk[k]&HALF[nr]);ch=true}
+      else if(!ultOk(k,state.sk[k])){setMask(k,state.sk[k]&REG);ch=true}}}};
 let shareView=null;   // copy of the user's own build while a shared build is shown (nothing is saved meanwhile)
 const save=()=>{if(shareView)return;try{localStorage.setItem(STORAGE_KEY,JSON.stringify(state));localStorage.removeItem(LEGACY_STORAGE_KEY)}catch(e){}};
 const pointsOf=id=>state.pts[id]||0;
@@ -389,7 +430,7 @@ function rule(id,pts){
     if(n.i!==s) return {ok:false,why:'Mistrzostwo tylko dla klasy startowej.'};
     const alt=Object.keys(pts).find(k=>k[0]==='a'&&pts[k]>0);
     if(alt) return {ok:false,why:'Wybrałeś klasę alternatywną ('+NODES[alt].n+'), więc mistrzostwo jest zamknięte.'};
-    return {ok:true,req:'c'+s,need:MAX_POINTS};
+    return {ok:true,req:'c'+s,need:MASTERY_REQ};
   }
   if(n.t==='hyb'){
     const d=m6(n.i-s);
@@ -409,15 +450,17 @@ function rule(id,pts){
   }
 }
 const met=(id,pts)=>{const r=rule(id,pts);return r.ok&&(!r.req||(pts[r.req]||0)>=r.need)};
-const validAll=(pts,sk)=>Object.keys(pts).every(k=>met(k,pts))&&Object.keys(sk).every(k=>farOk(k,sk,state.start));
+const validAll=(pts,sk)=>Object.keys(pts).every(k=>met(k,pts))&&Object.keys(sk).every(k=>farOk(k,sk,state.start)&&ultOk(k,sk[k]));
 const maskOf=id=>state.sk[id]||0;
+const maxPts=id=>NODES[id].t==='hyb'?MAX_POINTS:MAX_CLASS_POINTS;
 // can slot k of a branching node be unlocked?
 function itemCan(id,k){
   const n=NODES[id];
   if(n.t==='class'&&(state.start===null||(spent()===0&&state.start!==n.i))) return state.pool>0;   // the first point picks the start class
   if(state.start===null||!met(id,state.pts)) return false;
-  const m=maskOf(id);if(m>>k&1||pc(m)>=MAX_POINTS||spent()>=state.pool) return false;
-  if(NODES[id].t==='hyb'){const nr=nearOf(id,state.start);if(nr===null)return false;if((k<3?0:1)!==nr&&(m&HALF[nr])!==HALF[nr])return false}
+  const m=maskOf(id);if(m>>k&1||pc(m)>=maxPts(id)||spent()>=state.pool) return false;
+  if(NODES[id].t==='hyb'){const nr=nearOf(id,state.start);if(nr===null)return false;if((k<3?0:1)!==nr&&pc(m&HALF[nr])<FAR_REQ)return false}
+  else{if(k===ULT&&pc(m&REG)<ULT_REQ)return false;if(k>=UPA&&(!(m>>ULT&1)||(m>>(k===UPA?UPB:UPA)&1)))return false}
   return true}
 // can it be removed (nothing else may lose its requirements)?
 function itemCanOff(id,k){const m=maskOf(id);if(!(m>>k&1))return false;const nm=m&~(1<<k),sk=Object.assign({},state.sk),pts=Object.assign({},state.pts);
@@ -430,10 +473,10 @@ function toggleItem(id,k){
   claimStart(id);
   if(maskOf(id)>>k&1){if(itemCanOff(id,k))setMask(id,maskOf(id)&~(1<<k))}else if(itemCan(id,k))setMask(id,maskOf(id)|(1<<k));
   releaseStart();state.sel=id;draw()}
-function canAdd(id){if(hasBranches(id))return brOrder(id,state.start).some(k=>itemCan(id,k));return met(id,state.pts)&&pointsOf(id)<MAX_POINTS&&spent()<state.pool}
+function canAdd(id){if(hasBranches(id))return brOrder(id,state.start).some(k=>itemCan(id,k));return met(id,state.pts)&&pointsOf(id)<maxPts(id)&&spent()<state.pool}
 function canSub(id){
   if(pointsOf(id)<=0) return false;
-  if(hasBranches(id)) return [0,1,2,3,4,5].some(k=>itemCanOff(id,k));
+  if(hasBranches(id)) return items(id).some(it=>itemCanOff(id,it.k));
   const t=Object.assign({},state.pts);t[id]--; if(!t[id]) delete t[id];
   return validAll(t,state.sk);
 }
@@ -499,7 +542,7 @@ function line(ia,ib,col,st,dash){
 const edgeSt=(a,b)=>{const sa=nodeState(a),sb=nodeState(b);return (sa==='on'&&sb==='on')?'on':(sa==='on'&&sb==='avail')||(sb==='on'&&sa==='avail')?'avail':(sa==='lock'||sb==='lock')?'lock':'wait'};
 // background: most stars are static, some fade in and out (opacity only, the cheapest animation)
 const starsBg=(()=>{let s=7,o='';const R=()=>(s=(Math.imul(s,1664525)+1013904223)>>>0)/4294967296;
-  for(let i=0;i<240;i++){const cx=(R()*1440-220).toFixed(0),cy=(R()*1180-90).toFixed(0),r=(R()*1.6+.4).toFixed(1),op=(R()*.5+.15).toFixed(2),tw=R()<.18,du=(3+R()*5).toFixed(1),de=(R()*8).toFixed(1);
+  for(let i=0;i<240;i++){const cx=(R()*1440-220).toFixed(0),cy=(R()*1290-200).toFixed(0),r=(R()*1.6+.4).toFixed(1),op=(R()*.5+.15).toFixed(2),tw=R()<.18,du=(3+R()*5).toFixed(1),de=(R()*8).toFixed(1);
     o+=tw?`<circle class="tw" cx="${cx}" cy="${cy}" r="${(+r+.5).toFixed(1)}" fill="#fff" style="animation-duration:${du}s;animation-delay:-${de}s"/>`:`<circle cx="${cx}" cy="${cy}" r="${r}" fill="#fff" opacity="${op}"/>`}
   return o})();
 
@@ -553,7 +596,7 @@ function synergyFx(){
     for(let k=0;k<4;k++) o+=`<circle data-synp="${A0},${k%2?-1:1},${(k>>1)*0.5},${s.a},${s.b}" r="8" fill="${s.col}" stroke="#fff" stroke-width="2" opacity="0"/>`;
     const [mx,my]=pos(R2,A0+30),[bx,by]=pos(R2+46,A0+30),lab='+'+ATTR_SHORT[s.at];
     o+=`<circle data-pulse="2,0,2.2,.6" ${at(mx,my)} cx="${f1(mx)}" cy="${f1(my)}" r="14" fill="none" stroke="${s.col}" stroke-width="3" opacity="0"/>`;
-    bd+=`<g data-synb="${s.a},${s.b}"><circle cx="${f1(mx)}" cy="${f1(my)}" r="11" fill="${s.col}" stroke="#fff" stroke-width="2"/><text class="lab" x="${f1(bx)}" y="${f1(by+8)}" text-anchor="middle" style="fill:${s.col};font-size:17px">${lab}</text></g>`;
+    bd+=`<g><circle cx="${f1(mx)}" cy="${f1(my)}" r="11" fill="${s.col}" stroke="#fff" stroke-width="2"/><text class="lab" x="${f1(bx)}" y="${f1(by+8)}" text-anchor="middle" style="fill:${s.col};font-size:17px">${lab}</text></g>`;
   }
   return [o,bd];
 }
@@ -578,15 +621,15 @@ function nodeInner(id){
   o+='</g>';
   // label and pips go to a separate layer above all nodes so nothing covers them
   let L=`<g opacity="${s==='lock'?.55:s==='wait'?.75:1}"><text class="lab${s==='lock'?' dim':''}" x="${lx.toFixed(0)}" y="${ly.toFixed(0)}" text-anchor="${an}">${esc(n.n)}</text>`;
-  const p0=an==='start'?lx:an==='end'?lx-76:lx-38;
-  if(pointsOf(id)>0||s==='avail'||s==='wait'){const py=n.t==='class'?y+50:ly+10;for(let k=0;k<MAX_POINTS;k++){const px=(n.t==='class'?lx-38:p0)+k*16;L+=`<rect x="${px.toFixed(0)}" y="${py.toFixed(0)}" width="11" height="11" fill="${k<pointsOf(id)?(n.t==='hyb'?'#E6E6EC':n.c):'#22223a'}" stroke="#3a3a55"/>`}}
+  const mx=maxPts(id),pw=mx*16-5,p0=an==='start'?lx:an==='end'?lx-pw:lx-pw/2;
+  if(pointsOf(id)>0||s==='avail'||s==='wait'){const py=n.t==='class'?y+50:ly+10;for(let k=0;k<mx;k++){const px=(n.t==='class'?lx-pw/2:p0)+k*16;L+=`<rect x="${px.toFixed(0)}" y="${py.toFixed(0)}" width="11" height="11" fill="${k<pointsOf(id)?(n.t==='hyb'?'#E6E6EC':n.c):'#22223a'}" stroke="#3a3a55"/>`}}
   return [o,L+'</g>'];
 }
 function buildOnce(){
   let defs='<defs><filter id="trailBlur" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="2.6"/></filter>';   // soft blur for the square swirl, same feel as the canvas-blurred round wave
   defs+='<radialGradient id="bhGlow"><stop offset=".3" stop-color="#ff9a4d" stop-opacity=".45"/><stop offset=".6" stop-color="#7a4dff" stop-opacity=".25"/><stop offset="1" stop-color="#7a4dff" stop-opacity="0"/></radialGradient><radialGradient id="chargeG"><stop offset="0" stop-color="#ffe7a3" stop-opacity=".9"/><stop offset="1" stop-color="#ffe7a3" stop-opacity="0"/></radialGradient>';
   for(let i=0;i<6;i++){const h=NODES['h'+i];defs+=`<linearGradient id="gr${i}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${h.c2[0]}"/><stop offset="1" stop-color="${h.c2[1]}"/></linearGradient>`}
-  document.getElementById('bgsvg').innerHTML='<defs><linearGradient id="cometG" gradientUnits="userSpaceOnUse" x1="-110" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".85"/></linearGradient></defs><g id="bgL">'+starsBg+'</g>';
+  document.getElementById('bgsvg').innerHTML='<defs><linearGradient id="cometG" gradientUnits="userSpaceOnUse" x1="-110" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".85"/></linearGradient></defs><g id="bgL">'+starsBg+'<g id="plL"></g></g>';
   svg.innerHTML=defs+'</defs><g id="fgL"><g id="linesL"></g><g id="effL"></g><g id="coreL"></g><g id="nodesL"></g><g id="labelsL" style="pointer-events:none"></g><g id="badgeL" style="pointer-events:none"></g><g id="brL"></g></g><g id="fxL" style="pointer-events:none"></g>';
   fgL=svg.querySelector('#fgL');fxL=svg.querySelector('#fxL');linesL=svg.querySelector('#linesL');coreL=svg.querySelector('#coreL');effL=svg.querySelector('#effL');nodesL=svg.querySelector('#nodesL');labelsL=svg.querySelector('#labelsL');badgeL=svg.querySelector('#badgeL');brL=svg.querySelector('#brL');
   // lines: created once
@@ -598,41 +641,54 @@ function buildOnce(){
   for(let i=0;i<6;i++){const h1='h'+i,h2='h'+m6(i+1),[x1,y1]=NODES[h1].p,[x2,y2]=NODES[h2].p;o+=`<path data-a="${h1}" data-b="${h2}" data-arc="1" d="M${x1} ${y1}A${R2} ${R2} 0 0 1 ${x2} ${y2}" fill="none" stroke="#C9C3FF"/>`}
   linesL.innerHTML=o;
   LINES=[...linesL.querySelectorAll('[data-a]')];
-  // nodes: containers created once; they carry the gravity offset
+  // nodes: containers created once
   for(const id in NODES){const g=document.createElementNS(NS,'g');g.setAttribute('class','n');g.setAttribute('data-id',id);g.setAttribute('tabindex','0');g.setAttribute('role','button');nodesL.appendChild(g);nodeEl[id]=g;const l=document.createElementNS(NS,'g');l.setAttribute('class','nl');l.setAttribute('data-id',id);labelsL.appendChild(l);labEl[id]=l}
 }
 // branches of the focused class or synergy: laid out around the node after zooming in
 const FOCUS_ZOOM=3;
 function brColor(id,k){const n=NODES[id];return n.t!=='hyb'?n.c:CLASSES[k<3?n.i:m6(n.i+1)].c}
-function brAngles(id){const n=NODES[id];
-  if(n.t!=='hyb') return [-112,-40,40,112,152,-152];
+// the ultimate always points outward, away from the wheel; passives sit on the inner side
+const brDir=n=>n.ang;
+// slot positions as [angle relative to the base direction, radius]
+function brLayout(id){const n=NODES[id];
+  if(n.t!=='hyb') return [[-100,94],[-50,94],[50,94],[100,94],[-150,94],[150,94],[0,108],[-21,182],[21,182]];
   // half A on the side of class A (smaller angle), half B on the side of class B; pairs mirror each other
-  return [-90,-140,-40,90,140,40];}
+  return [[-90,90],[-140,90],[-40,90],[90,90],[140,90],[40,90]];}
+const slotR=it=>it.ty==='x'?21:17;
 function branchSvg(){
   if(!focusId||!hasBranches(focusId)) return '';
-  const id=focusId,n=NODES[id],[x,y]=n.p,m=maskOf(id),its=items(id),A=brAngles(id),RB=n.t!=='hyb'?94:90;
-  const r=bgsvg.getBoundingClientRect(),pxu=(r.width||600)/(VIEWBOX[2]/FOCUS_ZOOM),fs=Math.min(13,Math.max(8,13/pxu)).toFixed(1);
-  const P2=k=>{const a=(n.ang+A[k])*Math.PI/180;return [x+RB*Math.cos(a),y+RB*Math.sin(a),Math.cos(a),Math.sin(a)]};
+  const id=focusId,n=NODES[id],[x,y]=n.p,m=maskOf(id),its=items(id),LY=brLayout(id),base=n.t==='hyb'?n.ang:brDir(n);
+  const fs=labelSize(focusZ).toFixed(1);
+  const P2=k=>{const a=(base+LY[k][0])*Math.PI/180;return [x+LY[k][1]*Math.cos(a),y+LY[k][1]*Math.sin(a),Math.cos(a),Math.sin(a)]};
   const mg=mergedOf(id,m);
   let o=`<path d="M${x-4000} ${y}a4000 4000 0 1 0 8000 0a4000 4000 0 1 0 -8000 0ZM${x-(nodeR(n)+16)} ${y}a${nodeR(n)+16} ${nodeR(n)+16} 0 1 1 ${2*(nodeR(n)+16)} 0a${nodeR(n)+16} ${nodeR(n)+16} 0 1 1 ${-2*(nodeR(n)+16)} 0Z" fill="#07070f" fill-opacity=".74" fill-rule="evenodd" style="pointer-events:none"/>`;
   const r0=nodeR(n)+16;   // lines start at the node edge, not its centre, so they never cross the icon
-  for(const it of its){const [ix,iy,ca,sa]=P2(it.k),on=m>>it.k&1;o+=`<line x1="${f1(x+ca*r0)}" y1="${f1(y+sa*r0)}" x2="${f1(ix-ca*17)}" y2="${f1(iy-sa*17)}" stroke="${brColor(id,it.k)}" stroke-width="${on?3:1.5}" stroke-opacity="${on?.8:.3}" style="pointer-events:none"/>`}
+  for(const it of its){const [ix,iy,ca,sa]=P2(it.k),on=m>>it.k&1,c=brColor(id,it.k),st=`stroke="${c}" stroke-width="${on?3:1.5}" stroke-opacity="${on?.8:.3}" style="pointer-events:none"`;
+    if(it.ty==='g'){   // upgrades hang off the ultimate
+      const [ux,uy]=P2(ULT),dx=ix-ux,dy=iy-uy,d=Math.hypot(dx,dy)||1;
+      o+=`<line x1="${f1(ux+dx/d*24)}" y1="${f1(uy+dy/d*24)}" x2="${f1(ix-dx/d*16)}" y2="${f1(iy-dy/d*16)}" ${st} stroke-dasharray="${on?'':'5 4'}"/>`}
+    else o+=`<line x1="${f1(x+ca*r0)}" y1="${f1(y+sa*r0)}" x2="${f1(ix-ca*slotR(it))}" y2="${f1(iy-sa*slotR(it))}" ${st}/>`}
   for(const it of its){
     const [ix,iy,cx,cy]=P2(it.k),on=m>>it.k&1,can=on?itemCanOff(id,it.k):itemCan(id,it.k),col=brColor(id,it.k);
     const st=on?'on':can?'avail':'lock',sc=st==='lock'?'#4a4a62':col,fill=on?hexA(col,.35):'#0b0b16',op=st==='lock'?.55:1;
     const isMg=n.t==='hyb'&&mg.includes(it.pair),gold=sc;
     // merged pair: the synergy swirl fitted to the shape (a circle spins the wave, a square runs a streak along its outline)
     const cA=CLASSES[n.i].c,cB=CLASSES[m6(n.i+1)].c,sw=isMg?(it.ty==='u'?`<g data-spin="2.6" ${at(ix,iy)}>${wave(ix,iy,24,[cA,cB],7)}</g>`:trail(ix,iy,[cA,cB])):'';
-    let shp=it.ty==='u'?`<circle cx="${f1(ix)}" cy="${f1(iy)}" r="17" fill="${fill}" stroke="${gold}" stroke-width="${on?3:2}"/>`
-      :`<rect x="${f1(ix-15)}" y="${f1(iy-15)}" width="30" height="30" rx="5" fill="${fill}" stroke="${gold}" stroke-width="${on?3:2}"/>`;
-    const glyph=icon(it.ic,ix,iy,18,on?'#fff':sc);
-    const pv=previewSlot===it.k?(it.ty==='u'?`<circle cx="${f1(ix)}" cy="${f1(iy)}" r="25" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="4 4" stroke-opacity=".9"/>`:`<rect x="${f1(ix-23)}" y="${f1(iy-23)}" width="46" height="46" rx="11" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="4 4" stroke-opacity=".9"/>`):'';
+    // shapes match the panel: circle = skill, double circle = ultimate, rounded square = passive, small square = upgrade
+    const sw2=on?3:2;let shp;
+    if(it.ty==='x') shp=`<circle cx="${f1(ix)}" cy="${f1(iy)}" r="26" fill="none" stroke="${gold}" stroke-width="1.5" stroke-opacity="${on?.9:.5}"/><circle cx="${f1(ix)}" cy="${f1(iy)}" r="21" fill="${fill}" stroke="${gold}" stroke-width="${sw2}"/>`;
+    else if(it.ty==='u') shp=`<circle cx="${f1(ix)}" cy="${f1(iy)}" r="17" fill="${fill}" stroke="${gold}" stroke-width="${sw2}"/>`;
+    else if(it.ty==='g') shp=`<rect x="${f1(ix-13)}" y="${f1(iy-13)}" width="26" height="26" rx="8" fill="${fill}" stroke="${gold}" stroke-width="${sw2}"/>`;
+    else shp=`<rect x="${f1(ix-15)}" y="${f1(iy-15)}" width="30" height="30" rx="5" fill="${fill}" stroke="${gold}" stroke-width="${sw2}"/>`;
+    const glyph=icon(it.ic,ix,iy,it.ty==='x'?22:it.ty==='g'?16:18,on?'#fff':sc);
+    const round=it.ty==='u'||it.ty==='x',pr=it.ty==='x'?31:it.ty==='g'?20:23;
+    const pv=previewSlot===it.k?(round?`<circle cx="${f1(ix)}" cy="${f1(iy)}" r="${pr+2}" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="4 4" stroke-opacity=".9"/>`:`<rect x="${f1(ix-pr)}" y="${f1(iy-pr)}" width="${2*pr}" height="${2*pr}" rx="10" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="4 4" stroke-opacity=".9"/>`):'';
     // label: outward from the node; when merged, the merged name sits at half A and half B shows none
     let lab=it.n,lc=on?'#e8e8f0':st==='lock'?'#7a7a92':'#c9c9d8';
     if(isMg){if(it.half===1)lab='';else{lab=HYBRID_SKILLS[n.i].merged[it.pair][0];lc='#ffd27a'}}
-    const an=cx>.35?'start':cx<-.35?'end':'middle',lx=ix+(an==='start'?26:an==='end'?-26:0),ly=iy+(an==='middle'?(cy>0?32:-24):5);
+    const off=it.ty==='x'?32:26,an=cx>.35?'start':cx<-.35?'end':'middle',lx=ix+(an==='start'?off:an==='end'?-off:0),ly=iy+(an==='middle'?(cy>0?off+6:-off+2):5);
     const L=lab?`<text x="${f1(lx)}" y="${f1(ly)}" text-anchor="${an}" style="font-size:${fs}px;fill:${lc};stroke-width:${(fs/3.5).toFixed(1)}px">${esc(lab)}</text>`:'';
-    o+=`<g class="bi" data-it="${it.k}" tabindex="0" role="button" aria-label="${esc(it.n)}${on?', odblokowana':can?', dostępna':', zablokowana'}${isMg?', scalona':''}" opacity="${op}"><circle cx="${f1(ix)}" cy="${f1(iy)}" r="24" fill="transparent"/>${sw}${pv}${shp}${glyph}${L}</g>`;
+    o+=`<g class="bi" data-it="${it.k}" tabindex="0" role="button" aria-label="${esc(it.n)}${on?', odblokowana':can?', dostępna':', zablokowana'}${isMg?', scalona':''}" opacity="${op}"><circle cx="${f1(ix)}" cy="${f1(iy)}" r="${it.ty==='x'?28:24}" fill="transparent"/>${sw}${pv}${shp}${glyph}${L}</g>`;
   }
   return o;
 }
@@ -650,7 +706,18 @@ function zoomTo(z,cx,cy,ms){cancelAnimationFrame(zAnim);const z0=view.z,x0=view.
     view.z=z0+(z-z0)*e;view.cx=x0+(cx-x0)*e;view.cy=y0+(cy-y0)*e;zBusy=p<1;applyZoom();if(p<1)zAnim=requestAnimationFrame(stp)};
   zBusy=true;zAnim=requestAnimationFrame(stp)}
 let zBusy=false;
-function focusNode(id){if(focusId!==id)previewSlot=null;focusId=id;syncFitButton();const [x,y]=NODES[id].p;zoomTo(FOCUS_ZOOM,x,y);drawBranches();
+// label size in tree units for a given zoom: about 13 px on screen, kept between 8 and 13 units
+function labelSize(z){const w=bgsvg.getBoundingClientRect().width||600,pxu=w/(VIEWBOX[2]/z);return Math.min(13,Math.max(8,13/pxu))}
+let focusZ=FOCUS_ZOOM;
+// zoom and centre that fit every slot of the node together with its labels (estimated text width)
+function focusFit(id){const n=NODES[id],[x,y]=n.p,its=items(id),LY=brLayout(id),base=n.t==='hyb'?n.ang:brDir(n);let z=FOCUS_ZOOM,c=[x,y];
+  for(let pass=0;pass<3;pass++){const fs=labelSize(z),off=26;let x0=x-60,x1=x+60,y0=y-60,y1=y+60;
+    for(const it of its){const a=(base+LY[it.k][0])*Math.PI/180,ix=x+LY[it.k][1]*Math.cos(a),iy=y+LY[it.k][1]*Math.sin(a),cx=Math.cos(a),cy=Math.sin(a),w=it.n.length*fs*.56+off+6;
+      x0=Math.min(x0,ix-30);x1=Math.max(x1,ix+30);y0=Math.min(y0,iy-34);y1=Math.max(y1,iy+34);
+      if(cx>.35)x1=Math.max(x1,ix+w);else if(cx<-.35)x0=Math.min(x0,ix-w);else{x0=Math.min(x0,ix-w/2);x1=Math.max(x1,ix+w/2);if(cy>0)y1=Math.max(y1,iy+off+fs+8);else y0=Math.min(y0,iy-off-fs)}}
+    z=Math.min(FOCUS_ZOOM,VIEWBOX[2]/(x1-x0+24),VIEWBOX[3]/(y1-y0+24));c=[(x0+x1)/2,(y0+y1)/2]}
+  return [z,c]}
+function focusNode(id){if(focusId!==id)previewSlot=null;focusId=id;syncFitButton();const [z,c]=focusFit(id);focusZ=z;zoomTo(z,c[0],c[1]);drawBranches();
   if(innerWidth<861){const tb=document.querySelector('.tbar'),r=tb.getBoundingClientRect();if(Math.abs(r.top)>4)scrollBy({top:r.top,behavior:state.anim===false?'auto':'smooth'})}}
 function unfocus(){if(!focusId)return;focusId=null;previewSlot=null;drawBranches();syncFitButton()}
 // leave the branch preview and zoom back out to the whole tree
@@ -684,7 +751,7 @@ function drawTree(){
   if(eb!==lastBadge){badgeL.innerHTML=eb;lastBadge=eb;dirty=true}
   for(const id in NODES){
     const [html,lab]=nodeInner(id);
-    if(html!==lastNode[id]){nodeEl[id].innerHTML=html;lastNode[id]=html;nodeEl[id].setAttribute('aria-label',`${NODES[id].n}, ${pointsOf(id)} z ${MAX_POINTS} punktów`);dirty=true}
+    if(html!==lastNode[id]){nodeEl[id].innerHTML=html;lastNode[id]=html;nodeEl[id].setAttribute('aria-label',`${NODES[id].n}, ${pointsOf(id)} z ${maxPts(id)} punktów`);dirty=true}
     if(lab!==lastLab[id]){labEl[id].innerHTML=lab;lastLab[id]=lab}
   }
   if(dirty) cache=null;   // only when animated elements were added or removed
@@ -695,7 +762,6 @@ function drawTree(){
 // Everything that moves in the tree is computed here from one clock and written as attributes.
 // Redrawing the tree therefore never restarts an animation, nothing flickers at the end of a cycle,
 // and lines always move together with nodes.
-const gvec=id=>{if(id==='core')return [0,0];const [x,y]=NODES[id].p,dx=CX-x,dy=CY-y,d=Math.hypot(dx,dy)||1,amp=Math.min(20,Math.max(8,3500/d));return [dx/d*amp,dy/d*amp]};
 const num=el=>[+el.dataset.ox,+el.dataset.oy];
 function buildCache(){
   const q=sel=>[...fgL.querySelectorAll(sel)];
@@ -705,34 +771,16 @@ function buildCache(){
     pulse:q('[data-pulse]').map(el=>[el,...el.dataset.pulse.split(',').map(Number),...num(el)]),
     breath:q('[data-breath]').map(el=>[el,...el.dataset.breath.split(',').map(Number),...num(el)]),
     grow:fgL.querySelector('[data-grow]'),
-    synp:q('[data-synp]').map(el=>{const v=el.dataset.synp.split(',');return [el,+v[0],+v[1],+v[2],gvec(v[3]),gvec(v[4])]}),
-    synb:q('[data-synb]').map(el=>{const v=el.dataset.synb.split(',');const a=gvec(v[0]),b=gvec(v[1]);return [el,[(a[0]+b[0])/2,(a[1]+b[1])/2]]}),
-    nodes:[...q('g.n'),...q('g.nl')].map(g=>[g,gvec(g.dataset.id)]),
-    lines:q('line[data-a]').map(l=>[l,posOf(l.dataset.a),posOf(l.dataset.b),gvec(l.dataset.a),gvec(l.dataset.b)]),
-    arcs:q('path[data-a]').map(a=>[a,posOf(a.dataset.a),posOf(a.dataset.b),gvec(a.dataset.a),gvec(a.dataset.b)]),
-    still:false,moved:true,g:-1};   // moved:true = clear any stale offsets on the first frame
+    synp:q('[data-synp]').map(el=>{const v=el.dataset.synp.split(',');return [el,+v[0],+v[1],+v[2]]}),
+    still:false};
 }
 const sc=(s,ox,oy)=>`matrix(${s.toFixed(4)} 0 0 ${s.toFixed(4)} ${(ox*(1-s)).toFixed(2)} ${(oy*(1-s)).toFixed(2)})`;
-function gravity(f){
-  for(const [g,v] of cache.nodes) g.setAttribute('transform',f?`translate(${(v[0]*f).toFixed(2)} ${(v[1]*f).toFixed(2)})`:'');
-  for(const [l,a,b,va,vb] of cache.lines){l.setAttribute('x1',(a[0]+va[0]*f).toFixed(2));l.setAttribute('y1',(a[1]+va[1]*f).toFixed(2));l.setAttribute('x2',(b[0]+vb[0]*f).toFixed(2));l.setAttribute('y2',(b[1]+vb[1]*f).toFixed(2))}
-  for(const [p,a,b,va,vb] of cache.arcs) p.setAttribute('d',`M${(a[0]+va[0]*f).toFixed(2)} ${(a[1]+va[1]*f).toFixed(2)}A${R2} ${R2} 0 0 1 ${(b[0]+vb[0]*f).toFixed(2)} ${(b[1]+vb[1]*f).toFixed(2)}`);
-}
-const BHP=6;   // period of the black hole pulse and pull (s)
+const BHP=6;   // period of the black hole pulse (s)
 let lastT=0,treeVisible=true;
-// The black hole pull has two modes:
-//  - vector (desktop): nodes and lines move every frame, crisp and jitter free; the centre pulls harder than the rim,
-//  - layer (phone or weak hardware): the whole tree is scaled by the GPU compositor, light on the CPU.
-// If vector mode cannot keep up, it switches to layer mode by itself.
-const PCQ=matchMedia('(min-width:861px),(hover:hover) and (pointer:fine)');
-let bhLite=false,bhDt=[];
 try{new IntersectionObserver(e=>{treeVisible=e[0].isIntersecting}).observe(document.querySelector('.tree'))}catch(e){}
 function tick(now){
   requestAnimationFrame(tick);
-  const vec=state.bh&&state.anim!==false&&!bhLite&&PCQ.matches;
-  if(!fgL||!treeVisible||now-lastT<(vec?0:32)) return;   // 30 fps is usually enough; the vector pull runs at the full display rate
-  if(vec&&lastT&&now-lastT<200){bhDt.push(now-lastT);if(bhDt.length>60)bhDt.shift();
-    if(bhDt.length===60){const m=[...bhDt].sort((a,b)=>a-b)[30];if(m>28){bhLite=true;bhDt=[]}}}
+  if(!fgL||!treeVisible||now-lastT<32) return;   // the motion is slow, 30 fps is plenty
   lastT=now;
   if(!cache) buildCache();
   if(state.anim===false&&FX.length){for(const f of FX)f.el.remove();FX.length=0}
@@ -744,10 +792,7 @@ function tick(now){
       for(const [el] of cache.breath) el.removeAttribute('transform');
       if(cache.grow) cache.grow.removeAttribute('transform');
       for(const [el] of cache.synp) el.setAttribute('opacity','0');
-      for(const [el] of cache.synb) el.removeAttribute('transform');
-      if(cache.moved){gravity(0);cache.g=-1}
-      fgL.removeAttribute('transform');fxL.removeAttribute('transform');svg.classList.remove('bhpull');
-      cache.still=true;cache.moved=false;
+      cache.still=true;
     }
     return;
   }
@@ -756,23 +801,17 @@ function tick(now){
   for(const [el,p,b] of cache.trail) el.setAttribute('stroke-dashoffset',(b-100*((t/p)%1)).toFixed(2));
   for(const [el,p,ox,oy] of cache.spin) el.setAttribute('transform',`rotate(${(360*((t/p)%1)).toFixed(2)} ${ox} ${oy})`);
   for(const [el,p,off,mx,op0,ox,oy] of cache.pulse){const fr=((t/p)+off)%1,e=1-(1-fr)*(1-fr);el.setAttribute('transform',sc(1+(mx-1)*e,ox,oy));el.setAttribute('opacity',(op0*(1-fr)).toFixed(3))}
-  let gNow=0;
   if(state.bh){
     const born=bhBorn?Math.min(1,(now-bhBorn)/1500):1,grow=1-Math.pow(1-born,3),tb=(now-bhBorn)/1000;
     const f=(1-Math.cos(TAU*((tb%BHP)/BHP)))/2;
-    if(vec){if(svg.classList.contains('bhpull'))svg.classList.remove('bhpull');
-      const g=f*grow*.5;gNow=g;gravity(g);cache.g=g;cache.moved=true}
-    else{if(cache.moved){gravity(0);cache.moved=false;cache.g=0}
-      if(!svg.classList.contains('bhpull')){svg.style.animationDelay='-'+(tb%BHP).toFixed(3)+'s';svg.classList.add('bhpull')}}
     if(cache.grow) cache.grow.setAttribute('transform',grow<1?sc(grow,CX,CY):'');
     for(const [el,p,amp,withOp,ox,oy] of cache.breath){el.setAttribute('transform',sc(1+amp*f,ox,oy));if(withOp)el.setAttribute('opacity',(.75+.25*f).toFixed(3))}
-  }else{if(svg.classList.contains('bhpull'))svg.classList.remove('bhpull');if(cache.moved){gravity(0);cache.moved=false;cache.g=0}if(fgL.hasAttribute('transform')){fgL.removeAttribute('transform');fxL.removeAttribute('transform')}}
-  for(const [el,A0,dir,off,va,vb] of cache.synp){
+  }
+  for(const [el,A0,dir,off] of cache.synp){
     const fr=((t/1.6)+off)%1,tt=dir>0?fr*0.5:1-fr*0.5,[x,y]=pos(R2,A0+60*tt);
-    el.setAttribute('cx',(x+(va[0]+(vb[0]-va[0])*tt)*gNow).toFixed(1));el.setAttribute('cy',(y+(va[1]+(vb[1]-va[1])*tt)*gNow).toFixed(1));
+    el.setAttribute('cx',x.toFixed(1));el.setAttribute('cy',y.toFixed(1));
     el.setAttribute('opacity',Math.sin(Math.PI*fr).toFixed(3));
   }
-  for(const [el,v] of cache.synb) el.setAttribute('transform',gNow?`translate(${(v[0]*gNow).toFixed(1)} ${(v[1]*gNow).toFixed(1)})`:'');
 }
 requestAnimationFrame(tick);
 
@@ -780,13 +819,18 @@ requestAnimationFrame(tick);
 function itemsPanel(id){
   const n=NODES[id],its=items(id),m=maskOf(id),mg=mergedOf(id,m);
   const row=it=>{const on=m>>it.k&1,can=on?itemCanOff(id,it.k):itemCan(id,it.k),st=on?'on':can?'avail':'lock';
-    return `<button class="it ${st}${n.t==='hyb'&&mg.includes(it.pair)?' mg':''}${previewSlot===it.k&&state.sel===id?' pv':''}" data-k="${it.k}" style="--c:${brColor(id,it.k)}" ${st==='lock'?'aria-disabled="true"':''}><i class="ty ${it.ty}"><svg viewBox="0 0 24 24" aria-hidden="true">${ICON[it.ic]}</svg></i><span><b>${esc(it.n)}</b><small>${esc(it.d)}</small></span><em>${on?'✓':can?'+':'·'}</em></button>`};
+    return `<button class="it ${st}${n.t==='hyb'&&mg.includes(it.pair)?' mg':''}${previewSlot===it.k&&state.sel===id?' pv':''}" data-k="${it.k}" style="--c:${brColor(id,it.k)}" ${st==='lock'?'aria-disabled="true"':''}><i class="ty ${it.ty}"><svg viewBox="0 0 24 24" aria-hidden="true">${ICON[it.ic]}</svg></i><span><b>${esc(it.n)}</b><small>${esc(it.d)}</small>${n.t==='hyb'?`<small class="pairinfo">Para: ${esc(its[(it.k+3)%6].n)} → <span>${esc(HYBRID_SKILLS[n.i].merged[it.pair][0])}</span></small>`:''}</span><em>${on?'✓':can?'+':'·'}</em></button>`};
   const hint=`<p class="hint">Dotknij pozycji, aby ją podejrzeć; dotknij dwukrotnie, aby ją odblokować albo oddać.</p>`;
-  if(n.t!=='hyb') return `<div class="items">${hint}<div class="kind">Umiejętności</div>${its.slice(0,4).map(row).join('')}<div class="kind">Pasywne</div>${its.slice(4).map(row).join('')}</div>`;
+  if(n.t!=='hyb'){const hasU=m>>ULT&1;
+    return `<div class="items">${hint}<div class="kind">Umiejętności</div>${its.slice(0,4).map(row).join('')}<div class="kind">Pasywne</div>${its.slice(4,6).map(row).join('')}`+
+    `<div class="kind">Umiejętność ostateczna${pc(m&REG)>=ULT_REQ?'':` (po wydaniu ${ULT_REQ} punktów w tym węźle)`}</div>${row(its[6])}`+
+    `<div class="kind">Ulepszenie ostatecznej · wybierz jedno${hasU?'':' (po odblokowaniu ostatecznej)'}</div>${its.slice(7).map(row).join('')}</div>`}
   const nr=nearOf(id,state.start),near=nr===null?0:nr,cl=[CLASSES[n.i].n,CLASSES[m6(n.i+1)].n],full=(m&HALF[near])===HALF[near];
   let o=`<div class="items">${hint}<div class="kind">Od klasy ${esc(cl[near])}${nr===null?'':' · bliższa połowa'}</div>${its.slice(near*3,near*3+3).map(row).join('')}`;
-  o+=`<div class="kind">Od klasy ${esc(cl[1-near])} · dalsza połowa${full?'':' (otwiera się po 3 pozycjach bliższej)'}</div>${its.slice((1-near)*3,(1-near)*3+3).map(row).join('')}`;
-  o+=`<div class="kind">Scalone</div>`+(mg.length?mg.map(j=>`<div class="merged"><b>${esc(HYBRID_SKILLS[n.i].merged[j][0])}</b><small>${esc(HYBRID_SKILLS[n.i].merged[j][1])}</small></div>`).join(''):`<p class="hint">Pozycje z tą samą ikoną z obu połówek łączą się we wzmocnioną wersję.</p>`);
+  o+=`<div class="kind">Od klasy ${esc(cl[1-near])} · dalsza połowa${full?'':' (otwiera się po 2 pozycjach bliższej)'}</div>${its.slice((1-near)*3,(1-near)*3+3).map(row).join('')}`;
+  // every possible merge is listed up front; the active ones light up
+  o+=`<div class="kind">Możliwe scalenia (${mg.length}/3)</div><p class="hint">Pozycje z tą samą ikoną z obu połówek łączą się we wzmocnioną wersję.</p>`+[0,1,2].map(j=>{const on=mg.includes(j),H=HYBRID_SKILLS[n.i];
+    return `<div class="merged${on?'':' off'}"><b>${esc(H.merged[j][0])}</b><small>${esc(H.merged[j][1])}</small><small class="req2">${on?'Aktywne':`Wymaga: ${esc(its[j].n)} + ${esc(its[j+3].n)}`}</small></div>`}).join('');
   return o+'</div>';
 }
 function drawPanel(){
@@ -796,14 +840,14 @@ function drawPanel(){
   let req;
   if(!r.ok) req=`<p class="req no">${esc(r.why)}</p>`;
   else if(r.req&&pointsOf(r.req)<r.need) req=`<p class="req no">Wymaga ${r.need} pkt w: ${esc(NODES[r.req].n)} (masz ${pointsOf(r.req)}).</p>`;
-  else if(spent()>=state.pool&&pointsOf(id)<MAX_POINTS) req=`<p class="req no">Pula wyczerpana.</p>`;
-  else req=`<p class="req ok">${pointsOf(id)>=MAX_POINTS?'Węzeł wypełniony.':'Dostępny.'}</p>`;
+  else if(spent()>=state.pool&&pointsOf(id)<maxPts(id)) req=`<p class="req no">Pula wyczerpana.</p>`;
+  else req=`<p class="req ok">${pointsOf(id)>=maxPts(id)?'Węzeł wypełniony.':'Dostępny.'}</p>`;
   const col=n.t==='hyb'?'#E6E6EC':n.c;
   panel.innerHTML=`<div class="kind">${esc(n.kind)}</div><h2 style="color:${col}">${esc(n.n)}</h2>${req}<p class="desc">${esc(n.d)}</p>
   <div class="chips">${n.el?`<span class="chip">Żywioł: ${esc(n.el)}</span>`:''}${n.t==='alt'?`<span class="chip">Zalecane atrybuty: ${n.at.map(esc).join(' i/lub ')}</span>`:n.at.map(a=>`<span class="chip">Atrybut: ${esc(a)}</span>`).join('')}</div>
   <div class="inv"><button class="sq" id="bSub" aria-label="Odejmij punkt" ${canSub(id)?'':'disabled'}>−</button>
-  <div class="pips" style="--c:${col}">${Array.from({length:MAX_POINTS},(_,k)=>`<i class="${k<pointsOf(id)?'on':''}"></i>`).join('')}</div>
-  <button class="sq" id="bAdd" aria-label="Dodaj punkt" ${(canAdd(id)||(n.t==='class'&&(state.start===null||spent()===0)))?'':'disabled'}>+</button><span class="px" style="font-size:20px">${pointsOf(id)}/${MAX_POINTS}</span></div>${hasBranches(id)?itemsPanel(id):''}`;
+  <div class="pips" style="--c:${col}">${Array.from({length:maxPts(id)},(_,k)=>`<i class="${k<pointsOf(id)?'on':''}"></i>`).join('')}</div>
+  <button class="sq" id="bAdd" aria-label="Dodaj punkt" ${(canAdd(id)||(n.t==='class'&&(state.start===null||spent()===0)))?'':'disabled'}>+</button><span class="px" style="font-size:20px">${pointsOf(id)}/${maxPts(id)}</span></div>${hasBranches(id)?itemsPanel(id):''}`;
   document.getElementById("bSub").onclick=()=>sub(id);document.getElementById("bAdd").onclick=()=>add(id);
   for(const b of panel.querySelectorAll('button.it')) b.onclick=()=>{const st=panel.scrollTop;slotTap(id,+b.dataset.k);panel.scrollTop=st};
 }
@@ -859,11 +903,15 @@ function drawSum(){
   sum.innerHTML=`<div class="row"><div><div class="kind">Pozostało punktów</div><div class="big px" style="color:${left?'#e8e8f0':'#ff9aa6'}">${left}</div></div><div style="text-align:right"><div class="kind">Wydane</div><div class="px" style="font-size:26px">${spent()} / ${state.pool}</div></div></div>
   <div class="kind" style="margin-top:14px">Gdzie trafiasz${dk?' · '+esc(dk):''}</div><h2 class="dest">${esc(dest)}</h2>
   ${emblem(syn)}
+  ${(()=>{const L=[];for(const id of Object.keys(state.sk)){const m=state.sk[id];if(NODES[id].t==='hyb'||!(m>>ULT&1))continue;const U=ULTIMATES[NODES[id].t][NODES[id].i],up=m>>UPA&1?U[2][0][0]:m>>UPB&1?U[2][1][0]:'';
+    L.push(`<li>${esc(U[0])}${up?' + '+esc(up):''} <span>· ${esc(NODES[id].n)}</span></li>`)}return L.length?`<div class="kind" style="margin-top:12px">Umiejętności ostateczne</div><ul class="mlist ult">${L.join('')}</ul>`:''})()}
   ${(()=>{const L=[];for(let i=0;i<6;i++){const id='h'+i;for(const j of mergedOf(id,maskOf(id)))L.push(`<li>${esc(HYBRID_SKILLS[i].merged[j][0])} <span>· ${esc(NODES[id].n)}</span></li>`)}return L.length?`<div class="kind" style="margin-top:12px">Scalone umiejętności</div><ul class="mlist">${L.join('')}</ul>`:''})()}
-  ${order.length?`<ul class="path">${order.map(k=>`<li><span>${esc(NODES[k].n)}</span><span>${state.pts[k]}/${MAX_POINTS}</span></li>`).join('')}</ul>`:'<p class="empty">Ścieżka pojawi się po wydaniu pierwszego punktu.</p>'}
+  ${order.length?`<ul class="path">${order.map(k=>`<li><span>${esc(NODES[k].n)}</span><span>${state.pts[k]}/${maxPts(k)}</span></li>`).join('')}</ul>`:'<p class="empty">Ścieżka pojawi się po wydaniu pierwszego punktu.</p>'}
   ${order.length?`<div class="kind" style="margin-top:14px">Profil atrybutów</div><div class="bars">${Object.keys(ATTR_COLORS).map(a=>`<div class="bar"><span>${a}</span><div><i style="width:${((attr[a]||0)/tot*100).toFixed(0)}%;background:${ATTR_COLORS[a]}"></i></div><b>${Math.round((attr[a]||0)/tot*100)}%</b></div>`).join('')}</div>`:''}`;
 }
-function draw(){document.body.classList.toggle('still',state.anim===false);const ab=document.getElementById('anim'),al='Animacje: '+(state.anim===false?'wyłączone':'włączone');ab.classList.toggle('off',state.anim===false);ab.setAttribute('aria-label',al);ab.title=al;ab.setAttribute('aria-pressed',state.anim!==false);pool.textContent=state.pool;th.textContent=state.th;poolM.disabled=state.pool<=Math.max(5,spent());thM.disabled=state.th<=1;thP.disabled=state.th>=MAX_POINTS;drawTree();drawPanel();drawSum();save()}
+function drawPointsLeft(){const el=document.getElementById('ptsLeft');if(!el)return;const left=state.pool-spent();
+  el.classList.toggle('zero',left<=0);el.innerHTML=`<span>Do wydania</span><b>${left}</b><span>/ ${state.pool}</span>`}
+function draw(){document.body.classList.toggle('still',state.anim===false);const ab=document.getElementById('anim'),al='Animacje: '+(state.anim===false?'wyłączone':'włączone');ab.classList.toggle('off',state.anim===false);ab.setAttribute('aria-label',al);ab.title=al;ab.setAttribute('aria-pressed',state.anim!==false);pool.textContent=state.pool;th.textContent=state.th;poolM.disabled=state.pool<=Math.max(5,spent());thM.disabled=state.th<=1;thP.disabled=state.th>=MAX_POINTS;drawTree();drawPanel();drawSum();drawPointsLeft();save()}
 
 const svg=document.getElementById('svg'),panel=document.getElementById('panel'),sum=document.getElementById('sum');
 const pool=document.getElementById('pool'),th=document.getElementById('th');
@@ -965,14 +1013,27 @@ function bytesToB64url(by){let bin='';for(const x of by)bin+=String.fromCharCode
 // Short link v2, read only (22 characters, 16 bytes): version(4) | pool-5 (6) | threshold-1 (3) | start (3) | classes and synergies: 12 × 6-bit slot mask | masteries and alternative classes: 12 × 3 bits.
 const ORDER_BR=['c','h'].flatMap(t=>[0,1,2,3,4,5].map(i=>t+i)),ORDER_PT=['m','a'].flatMap(t=>[0,1,2,3,4,5].map(i=>t+i));
 const SHORT_LEN2=22;
-// Short link v3 (27 characters, 20 bytes): version(4) | pool-5 (6) | threshold-1 (3) | start (3) | 24 nodes × 6-bit slot mask (c, h, m, a).
+// Short link v3, read only (27 characters, 20 bytes): version(4) | pool-5 (6) | threshold-1 (3) | start (3) | 24 nodes × 6-bit slot mask (c, h, m, a).
 const ORDER_ALL=['c','h','m','a'].flatMap(t=>[0,1,2,3,4,5].map(i=>t+i)),SHORT_LEN3=27;
+// Short link v4 (36 characters, 27 bytes): version(4) | pool-5 (6) | threshold-1 (3) | start (3) | per node a slot mask: 6 bits for synergies, 9 bits (slots + ultimate + 2 upgrades) for the rest.
+const SHORT_LEN4=36,maskBits=k=>k[0]==='h'?6:9;
 function encodeShort(){
-  const by=new Uint8Array(20);let pos=0;
+  const by=new Uint8Array(27);let pos=0;
   const put=(v,n)=>{for(let i=n-1;i>=0;i--){if((v>>i)&1)by[pos>>3]|=0x80>>(pos&7);pos++}};
-  put(3,4);put(state.pool-5,6);put(state.th-1,3);put(state.start===null?7:state.start,3);
-  for(const k of ORDER_ALL) put(state.sk[k]||0,6);
+  put(4,4);put(state.pool-5,6);put(state.th-1,3);put(state.start===null?7:state.start,3);
+  for(const k of ORDER_ALL) put(state.sk[k]||0,maskBits(k));
   return bytesToB64url(by);
+}
+function decodeShort4(code){
+  if(code.length!==SHORT_LEN4||!/^[A-Za-z0-9_-]+$/.test(code)) throw 'Link jest uszkodzony.';
+  let bin;try{bin=atob(code.replace(/-/g,'+').replace(/_/g,'/'))}catch(e){throw 'Link jest uszkodzony.'}
+  if(bin.length!==27) throw 'Link jest uszkodzony.';
+  let pos=0;const get=n=>{let v=0;for(let i=0;i<n;i++){v=(v<<1)|((bin.charCodeAt(pos>>3)>>(7-(pos&7)))&1);pos++}return v};
+  if(get(4)!==4) throw 'Link pochodzi z innej wersji symulatora.';
+  const pool=get(6)+5,th=get(3)+1,st=get(3),sk={};
+  if(st===6) throw 'Link jest uszkodzony.';
+  for(const k of ORDER_ALL){const v=get(maskBits(k));if(v)sk[k]=v}
+  return checkBuild(sanitizeBuild({pool,th,start:st===7?null:st,pts:{},sk}));
 }
 function decodeShort3(code){
   if(code.length!==SHORT_LEN3||!/^[A-Za-z0-9_-]+$/.test(code)) throw 'Link jest uszkodzony.';
@@ -1015,7 +1076,7 @@ function readShareHash(){
   const h=location.hash||'';
   if(!h.startsWith('#b=')) return;
   const code=h.slice(3);
-  let b;try{b=code.length===SHORT_LEN3?decodeShort3(code):code.length===SHORT_LEN2?decodeShort2(code):code.length===SHORT_LEN?decodeShort(code):parseBuildText(b64urlDecode(code))}catch(err){shareErr=typeof err==='string'?err:'Link jest uszkodzony.';clearHash();showShareErr();return}
+  let b;try{b=code.length===SHORT_LEN4?decodeShort4(code):code.length===SHORT_LEN3?decodeShort3(code):code.length===SHORT_LEN2?decodeShort2(code):code.length===SHORT_LEN?decodeShort(code):parseBuildText(b64urlDecode(code))}catch(err){shareErr=typeof err==='string'?err:'Link jest uszkodzony.';clearHash();showShareErr();return}
   if(!shareView) shareView={pool:state.pool,th:state.th,start:state.start,pts:state.pts,sk:state.sk,sel:state.sel};
   applyBuild(b);$('shareBar').hidden=false;$('shKeep').hidden=false;$('shBack').textContent='Wróć do mojego';
   $('shareBar').firstElementChild.textContent='Oglądasz build z linku ('+buildInfo(b)+'). Twój zapis jest nietknięty.';
@@ -1049,10 +1110,50 @@ function spawn(bg,x0,y0,ang,dist,delay){
     g.setAttribute('transform',`translate(${(x0+(x1-x0)*e).toFixed(1)} ${(y0+(y1-y0)*e).toFixed(1)}) rotate(${a})`);
     g.setAttribute('opacity',(p<.2?p/.2:p>.7?(1-p)/.3:1).toFixed(3))});
 }
+// black hole centre in background coordinates (the background does not zoom, the tree does)
+function bhOnBg(){const w=VIEWBOX[2]/view.z,h=VIEWBOX[3]/view.z;
+  return [VIEWBOX[0]+(CX-(view.cx-w/2))/w*VIEWBOX[2],VIEWBOX[1]+(CY-(view.cy-h/2))/h*VIEWBOX[3],view.z]}
+// Comets near the black hole follow real gravity: the path is integrated once at spawn (tree units, seconds),
+// then replayed. Close passes fall in and vanish behind the disk; the rest swing by on a bent path and leave the view.
+const BH_GM=1.5e7,BH_EPS=18,BH_CAPTURE=32,COMET_R0=1000,TAIL_S=.42,TAIL_N=16;
+// comets start outside the whole tree view and end only after leaving it again (box relative to the black hole, with a margin)
+const VIEW_BOX_BH=[VIEWBOX_X0-CX-60,VIEWBOX_Y0-CY-60,VIEWBOX_X0+1440-CX+60,VIEWBOX_Y0+1290-CY+60];
+function cometPath(th,b,v0){
+  const dt=1/120,ux=-Math.cos(th),uy=-Math.sin(th),px=-uy,py=ux;
+  let x=-ux*COMET_R0+px*b,y=-uy*COMET_R0+py*b,vx=ux*v0,vy=uy*v0,t=0;const P=[[x,y]];let captured=false,seen=false;const [L,T,R,B]=VIEW_BOX_BH;
+  while(t<14){const r2=x*x+y*y+BH_EPS*BH_EPS,r=Math.sqrt(r2),a=-BH_GM/(r2*r);
+    vx+=a*x*dt;vy+=a*y*dt;x+=vx*dt;y+=vy*dt;t+=dt;P.push([x,y]);
+    if(Math.hypot(x,y)<BH_CAPTURE){captured=true;break}
+    const inside=x>L&&x<R&&y>T&&y<B;if(inside)seen=true;else if(seen)break}
+  return {P,dt,T:t,captured}}
+function spawnBent(bg,th,b,v0,delay){
+  const path=cometPath(th,b,v0),hr=1.3+Math.random()*1.2,total=path.T+TAIL_S;
+  const g=document.createElementNS(NS,'g');let o='';
+  for(let i=0;i<TAIL_N;i++){const k=(i+1)/TAIL_N;o+=`<line stroke="${i>TAIL_N*.6?'#fff':'#cfe0ff'}" stroke-opacity="${(.85*k*k).toFixed(3)}" stroke-width="${(hr*(.25+.95*k)).toFixed(2)}" stroke-linecap="round"/>`}
+  g.innerHTML=o+`<circle r="${(hr*2.6).toFixed(1)}" fill="#ffd9a8" opacity=".3"/><circle r="${hr.toFixed(1)}" fill="#fff"/>`;
+  bg.appendChild(g);
+  const segs=[...g.querySelectorAll('line')],heads=[...g.querySelectorAll('circle')];
+  const at=t=>{const f=Math.min(path.P.length-1,Math.max(0,t/path.dt)),i=Math.floor(f),j=Math.min(path.P.length-1,i+1),w=f-i;
+    return [path.P[i][0]+(path.P[j][0]-path.P[i][0])*w,path.P[i][1]+(path.P[j][1]-path.P[i][1])*w]};
+  addFX(g,delay,total*1000,p=>{
+    const now=p*total,[bx,by,z]=bhOnBg(),sc=([x,y])=>[bx+x*z,by+y*z],head=Math.min(now,path.T);
+    // curved tail: samples of the path over the last TAIL_S seconds, brighter and thicker towards the head
+    let prev=sc(at(Math.max(0,now-TAIL_S)));
+    for(let i=0;i<TAIL_N;i++){const q=sc(at(Math.min(head,Math.max(0,now-TAIL_S+TAIL_S*(i+1)/TAIL_N)))),L=segs[i];
+      L.setAttribute('x1',prev[0].toFixed(1));L.setAttribute('y1',prev[1].toFixed(1));L.setAttribute('x2',q[0].toFixed(1));L.setAttribute('y2',q[1].toFixed(1));prev=q}
+    const [hx,hy]=sc(at(head)),gone=now>path.T;
+    for(const c of heads){c.setAttribute('cx',hx.toFixed(1));c.setAttribute('cy',hy.toFixed(1));c.setAttribute('opacity',gone?'0':c===heads[0]?'.3':'1')}
+    g.setAttribute('opacity',(now<.15?now/.15:1).toFixed(3));
+  });
+}
 function comet(){
   setTimeout(comet,3500+Math.random()*7500);
   const bg=document.getElementById('bgL');
   if(!bg||state.anim===false||document.hidden||!treeVisible) return;
+  if(state.bh){   // with a black hole every comet (or shower) is bent by its gravity: some fall in, the rest fly past
+    const n=Math.random()<.4?2+Math.floor(Math.random()*3):1,th=Math.random()*TAU,side=Math.random()<.5?-1:1,b0=420*Math.pow(Math.random(),1.3),v0=360+Math.random()*50;let delay=0;
+    for(let k=0;k<n;k++){spawnBent(bg,th+(k?(Math.random()-.5)*.08:0),side*(b0+(k?Math.random()*70-20:0)),v0,delay);delay+=200+Math.random()*350}
+    return}
   const x0=-200+Math.random()*1400,y0=-80+Math.random()*1150,ang=Math.random()*360,dist=260+Math.random()*320;
   const n=Math.random()<.4?2+Math.floor(Math.random()*4):1;   // 40% chance of a shower of 2–5 comets
   const rad=ang*Math.PI/180,px=-Math.sin(rad),py=Math.cos(rad);
@@ -1064,6 +1165,96 @@ function comet(){
   }
 }
 setTimeout(comet,1500);
+// ---------- drifting planets: rare, slow, behind comets and in front of the star field ----------
+// Each kind is painted once on a canvas (blurred gas cloud, glow flare, body) and reused as an image.
+const PLANETS={
+  jupiter:{r:44,glow:'#ffd9a0',gr:2.1,ga:.15,cloud:['#c98a4b','#8a6bd1','#d8b98a']},
+  saturn:{r:32,glow:'#ffe7b0',gr:2.2,ga:.13,cloud:['#d9c27a','#7fb0d8','#c9a06a']},
+  neptune:{r:30,glow:'#7fb4ff',gr:2.2,ga:.16,cloud:['#3a6fd8','#5fa8ff','#6a5ad0']},
+  pluto:{r:14,glow:'#dfe9ff',gr:2.4,ga:.15,cloud:['#8fa8d8','#b8a0d0']},
+  reddwarf:{r:24,glow:'#ff5a3a',gr:3,ga:.36,cloud:['#ff4d2e','#b0306a','#ff8a4a'],star:true},
+  sun:{r:40,glow:'#ffc24d',gr:3.1,ga:.4,cloud:['#ffb03a','#ff6a2a','#ffe08a'],star:true}};
+const PCACHE={};
+function seeded(n){let x=n*9301+49297;return()=>((x=(x*9301+49297)%233280)/233280)}
+function planetImg(kind){
+  if(PCACHE[kind]) return PCACHE[kind];
+  const P=PLANETS[kind],r=P.r,size=Math.ceil(Math.max(r*(kind==='saturn'?7.6:6.8),2*r*P.gr+24)),k=3,cv=document.createElement('canvas');cv.width=cv.height=size*k;
+  const g=cv.getContext('2d'),c=size/2,blur=typeof g.filter==='string',rnd=seeded(kind.length*17+r);
+  g.scale(k,k);
+  const rgba=(h,a)=>{const v=parseInt(h.slice(1),16);return `rgba(${v>>16},${(v>>8)&255},${v&255},${a})`};
+  // 1. gas cloud: soft overlapping puffs around the body
+  if(blur)g.filter='blur(7px)';
+  for(let i=0;i<9;i++){const a=rnd()*Math.PI*2,d=r*(.5+rnd()*1.1),x=c+Math.cos(a)*d,y=c+Math.sin(a)*d*.7,rr=r*(.7+rnd()*.95),col=P.cloud[i%P.cloud.length];
+    const gr=g.createRadialGradient(x,y,0,x,y,rr);gr.addColorStop(0,rgba(col,.16));gr.addColorStop(1,rgba(col,0));g.fillStyle=gr;g.beginPath();g.arc(x,y,rr,0,Math.PI*2);g.fill()}
+  // 2. flare: wide glow that shows how bright the body is
+  const fl=g.createRadialGradient(c,c,r*.5,c,c,r*P.gr);fl.addColorStop(0,rgba(P.glow,P.ga));fl.addColorStop(.35,rgba(P.glow,P.ga*.35));fl.addColorStop(1,rgba(P.glow,0));
+  g.fillStyle=fl;g.beginPath();g.arc(c,c,r*P.gr,0,Math.PI*2);g.fill();
+  if(blur)g.filter='none';
+  const shade=()=>{const sh=g.createRadialGradient(c-r*.38,c-r*.38,r*.1,c,c,r*1.02);sh.addColorStop(0,'rgba(255,255,255,.18)');sh.addColorStop(.55,'rgba(0,0,0,0)');sh.addColorStop(1,'rgba(0,0,0,.6)');g.fillStyle=sh;g.beginPath();g.arc(c,c,r,0,Math.PI*2);g.fill()};
+  const bands=(cols,h)=>{g.save();g.beginPath();g.arc(c,c,r,0,Math.PI*2);g.clip();g.fillStyle=cols[0];g.fillRect(c-r,c-r,2*r,2*r);if(blur)g.filter='blur(1.2px)';let y=c-r,i=0;while(y<c+r){const bh=r*h*(.6+rnd()*.9);g.fillStyle=cols[i++%cols.length];g.fillRect(c-r-4,y,2*r+8,bh+1);y+=bh}if(blur)g.filter='none';g.restore()};
+  if(kind==='jupiter'){
+    bands(['#d9bd92','#b98a5e','#efe2c6','#a8714b','#e6cfa6','#c29468'],.16);
+    g.save();g.beginPath();g.arc(c,c,r,0,Math.PI*2);g.clip();g.fillStyle='rgba(176,72,48,.9)';g.beginPath();g.ellipse(c+r*.32,c+r*.28,r*.26,r*.14,0,0,Math.PI*2);g.fill();g.restore();
+    shade()}
+  if(kind==='saturn'){
+    const tilt=-.38,rings=part=>{g.save();g.translate(c,c);g.rotate(tilt);g.beginPath();g.rect(-r*3,part?0:-r*3,r*6,r*3);g.clip();
+      for(const [rx,w,a] of [[2.05,.22,.55],[1.75,.3,.75],[1.45,.18,.45]]){g.strokeStyle=`rgba(226,205,150,${a})`;g.lineWidth=r*w;g.beginPath();g.ellipse(0,0,r*rx,r*rx*.26,0,0,Math.PI*2);g.stroke()}g.restore()};
+    rings(0);bands(['#e8d6a2','#d4bd84','#efe3bd','#c9ad72'],.22);shade();rings(1)}
+  if(kind==='neptune'){
+    bands(['#3d6fd6','#4a82e6','#365fc4','#5591ee','#2f56b8'],.2);
+    g.save();g.beginPath();g.arc(c,c,r,0,Math.PI*2);g.clip();
+    g.fillStyle='rgba(18,30,90,.75)';g.beginPath();g.ellipse(c-r*.25,c+r*.12,r*.24,r*.13,-.15,0,Math.PI*2);g.fill();   // Great Dark Spot
+    if(blur)g.filter='blur(1px)';g.strokeStyle='rgba(235,245,255,.75)';g.lineCap='round';
+    for(const [x,y,l,w] of [[-.05,.02,.32,2.2],[.2,-.32,.36,1.8],[-.42,-.18,.22,1.6],[.3,.42,.26,1.6]]){g.lineWidth=w;g.beginPath();g.moveTo(c+r*x,c+r*y);g.quadraticCurveTo(c+r*(x+l/2),c+r*(y-.04),c+r*(x+l),c+r*y);g.stroke()}   // methane cloud streaks
+    if(blur)g.filter='none';g.restore();shade()}
+  if(kind==='pluto'){
+    g.fillStyle='#c9b7a2';g.beginPath();g.arc(c,c,r,0,Math.PI*2);g.fill();
+    g.save();g.beginPath();g.arc(c,c,r,0,Math.PI*2);g.clip();
+    for(let i=0;i<6;i++){g.fillStyle=`rgba(120,92,74,${.25+rnd()*.3})`;g.beginPath();g.arc(c-r+rnd()*2*r,c-r+rnd()*2*r,r*(.18+rnd()*.3),0,Math.PI*2);g.fill()}
+    g.fillStyle='rgba(245,238,226,.85)';g.beginPath();g.arc(c+r*.12,c+r*.08,r*.34,0,Math.PI*2);g.arc(c+r*.42,c+r*.1,r*.3,0,Math.PI*2);g.fill();g.restore();shade()}
+  if(P.star){
+    const hot=kind==='sun',body=g.createRadialGradient(c-r*.15,c-r*.15,0,c,c,r);
+    body.addColorStop(0,hot?'#fffdf0':'#fff0d8');body.addColorStop(.5,hot?'#ffe066':'#ffb070');body.addColorStop(.85,hot?'#ffa024':'#ff5a32');body.addColorStop(1,hot?'#f06a10':'#c2281f');
+    if(hot){
+      // corona: soft irregular halo made of overlapping blurred ellipses
+      if(blur)g.filter='blur(5px)';
+      for(let i=0;i<10;i++){const a=rnd()*Math.PI,cr=g.createRadialGradient(c,c,r*.9,c,c,r*(1.35+rnd()*.35));cr.addColorStop(0,'rgba(255,190,70,.38)');cr.addColorStop(1,'rgba(255,150,40,0)');
+        g.fillStyle=cr;g.beginPath();g.ellipse(c,c,r*(1.3+rnd()*.4),r*(1.15+rnd()*.25),a,0,Math.PI*2);g.fill()}
+      // prominences: soft flame tongues licking off the limb
+      g.filter=blur?'blur(2.4px)':'none';
+      for(let i=0;i<5;i++){const a=rnd()*Math.PI*2,l=r*(.16+rnd()*.14),w=r*(.07+rnd()*.06);
+        g.save();g.translate(c+Math.cos(a)*r*.98,c+Math.sin(a)*r*.98);g.rotate(a);
+        const fg=g.createLinearGradient(0,0,l,0);fg.addColorStop(0,'rgba(255,140,40,.75)');fg.addColorStop(1,'rgba(255,90,30,0)');
+        g.fillStyle=fg;g.beginPath();g.ellipse(l*.45,0,l*.6,w,0,0,Math.PI*2);g.fill();g.restore()}
+      g.filter='none'}
+    g.fillStyle=body;g.beginPath();g.arc(c,c,r,0,Math.PI*2);g.fill();
+    // granulation: faint cells, clipped to the disk
+    g.save();g.beginPath();g.arc(c,c,r,0,Math.PI*2);g.clip();if(blur)g.filter='blur(.8px)';
+    for(let i=0;i<(hot?50:18);i++){const a=rnd()*Math.PI*2,d=Math.sqrt(rnd())*r*.95;g.fillStyle=`rgba(255,250,225,${.05+rnd()*.07})`;
+      g.beginPath();g.arc(c+Math.cos(a)*d,c+Math.sin(a)*d,r*(.05+rnd()*.07),0,Math.PI*2);g.fill()}
+    if(hot){g.filter=blur?'blur(1px)':'none';for(const [x,y,q] of [[.28,-.2,.07],[.36,-.12,.045]]){g.fillStyle='rgba(170,70,10,.35)';g.beginPath();g.arc(c+r*x,c+r*y,r*q,0,Math.PI*2);g.fill()}}   // two small sunspots
+    g.filter='none';g.restore();
+    // lens flare streaks
+    for(const [w,h,a] of [[r*3.6,r*.07,.26],[r*.07,r*2.1,.14]]){const lg=g.createLinearGradient(c-w/2,c-h/2,w>h?c+w/2:c-w/2,w>h?c-h/2:c+h/2);
+      lg.addColorStop(0,rgba(P.glow,0));lg.addColorStop(.5,`rgba(255,255,240,${a})`);lg.addColorStop(1,rgba(P.glow,0));g.fillStyle=lg;g.fillRect(c-w/2,c-h/2,w,h)}}
+  return PCACHE[kind]={url:cv.toDataURL('image/png'),size};
+}
+function planet(){
+  setTimeout(planet,50000+Math.random()*60000);
+  const L=document.getElementById('plL');
+  if(!L||L.childElementCount||state.anim===false||document.hidden||!treeVisible) return;
+  const kinds=['jupiter','saturn','neptune','pluto','reddwarf','sun'],kind=kinds[Math.floor(Math.random()*kinds.length)],im=planetImg(kind),sc=.75+Math.random()*.4,sz=im.size*sc;
+  const [x0,y0,w,h]=VIEWBOX,side=Math.floor(Math.random()*4),u=Math.random(),v=Math.random();
+  // enter from one edge, leave through the opposite one
+  const pts=[[x0-sz/2,y0+h*(.15+.7*u),x0+w+sz/2,y0+h*(.15+.7*v)],[x0+w+sz/2,y0+h*(.15+.7*u),x0-sz/2,y0+h*(.15+.7*v)],
+             [x0+w*(.15+.7*u),y0-sz/2,x0+w*(.15+.7*v),y0+h+sz/2],[x0+w*(.15+.7*u),y0+h+sz/2,x0+w*(.15+.7*v),y0-sz/2]][side];
+  const el=document.createElementNS(NS,'image');el.setAttribute('href',im.url);el.setAttribute('width',sz.toFixed(0));el.setAttribute('height',sz.toFixed(0));el.setAttribute('opacity','0');
+  L.appendChild(el);
+  addFX(el,0,70000+Math.random()*30000,p=>{const x=pts[0]+(pts[2]-pts[0])*p-sz/2,y=pts[1]+(pts[3]-pts[1])*p-sz/2;
+    el.setAttribute('x',x.toFixed(1));el.setAttribute('y',y.toFixed(1));el.setAttribute('opacity',(.85*Math.min(1,p/.06,(1-p)/.06)).toFixed(3))});
+}
+setTimeout(planet,15000+Math.random()*20000);
+
 // after the black hole: constellations appear in the background
 function constellation(){
   setTimeout(constellation,5000+Math.random()*6000);drawConst()}
@@ -1085,15 +1276,15 @@ function drawConst(){
 setTimeout(constellation,2500);
 // ---------- zoom and pan (the star background stays put) ----------
 const bgsvg=document.getElementById('bgsvg');
-const VIEWBOX=[-220,-90,1440,1180],view={z:1,cx:VIEWBOX[0]+VIEWBOX[2]/2,cy:VIEWBOX[1]+VIEWBOX[3]/2};
+const VIEWBOX=[VIEWBOX_X0,VIEWBOX_Y0,1440,1290],view={z:1,cx:VIEWBOX[0]+VIEWBOX[2]/2,cy:VIEWBOX[1]+VIEWBOX[3]/2};
 function applyZoom(){
   view.z=Math.min(4,Math.max(1,view.z));
   const w=VIEWBOX[2]/view.z,h=VIEWBOX[3]/view.z;
-  view.cx=Math.min(VIEWBOX[0]+VIEWBOX[2]-w/2,Math.max(VIEWBOX[0]+w/2,view.cx));view.cy=Math.min(VIEWBOX[1]+VIEWBOX[3]-h/2,Math.max(VIEWBOX[1]+h/2,view.cy));
+  const mg=focusId?150:0;   // a branch preview near the rim may look past the tree edge so its ultimate fits
+  view.cx=Math.min(VIEWBOX[0]+VIEWBOX[2]-w/2+mg,Math.max(VIEWBOX[0]+w/2-mg,view.cx));view.cy=Math.min(VIEWBOX[1]+VIEWBOX[3]-h/2+mg,Math.max(VIEWBOX[1]+h/2-mg,view.cy));
   svg.setAttribute('viewBox',`${(view.cx-w/2).toFixed(1)} ${(view.cy-h/2).toFixed(1)} ${w.toFixed(1)} ${h.toFixed(1)}`);
-  svg.style.transformOrigin=`${((CX-(view.cx-w/2))/w*100).toFixed(3)}% ${((CY-(view.cy-h/2))/h*100).toFixed(3)}%`;
   svg.classList.toggle('zoomed',view.z>1.01);
-  if(focusId&&!zBusy&&view.z<1.9) unfocus();
+  if(focusId&&!zBusy&&view.z<Math.min(1.9,focusZ*.75)) unfocus();
   document.getElementById('zOut').disabled=view.z<=1.01;document.getElementById('zFit').disabled=!focusId&&view.z<=1.01;document.getElementById('zIn').disabled=view.z>=3.99;
 }
 // screen point -> tree coordinates
